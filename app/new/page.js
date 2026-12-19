@@ -15,6 +15,7 @@ const LocationPicker = dynamic(() => import("@/components/LocationPicker"), { ss
 
 const WARN_BELOW = 0.3;
 const BLOCK_BELOW = 0.15;
+const CHECK_TIMEOUT = 12000; // ตรวจนานกว่านี้ถือว่าตรวจไม่ได้
 const PHONE_RE = /^[0-9+\- ]{9,15}$/;
 
 export default function NewPostPage() {
@@ -25,16 +26,28 @@ export default function NewPostPage() {
     description: "", reward: "", contact_name: "", phone: "", line_id: "", happened_at: "",
   });
   const [photo, setPhoto] = useState(null);
-  // ตรวจรูปในเครื่อง: ต่ำกว่า WARN_BELOW ขึ้นเตือน ต่ำกว่า BLOCK_BELOW ลงประกาศไม่ได้ (ตรวจไม่ได้ = ไม่บล็อก)
+  // สถานะการตรวจรูป: checking = กำลังตรวจ, ok = เห็นสัตว์, low = ไม่ค่อยเห็น, blocked = ไม่เห็นเลย, unknown = ตรวจไม่ได้
+  const [photoCheck, setPhotoCheck] = useState("");
+  const [photoOk, setPhotoOk] = useState(false); // ผู้ใช้ยืนยันเองเมื่อระบบตรวจไม่ได้
   const scoreRef = useRef(null);
   useEffect(() => {
     setPhotoWarn(false);
+    setPhotoOk(false);
     scoreRef.current = null;
-    if (!photo?.preview) return;
+    if (!photo?.preview) return setPhotoCheck("");
     let alive = true;
-    const job = animalScore(photo.preview);
+    setPhotoCheck("checking");
+    // ถ้าโมเดลโหลดไม่ขึ้นหรือช้าผิดปกติ ถือว่าตรวจไม่ได้ แล้วให้ผู้ใช้ยืนยันเองแทน
+    const job = Promise.race([
+      animalScore(photo.preview),
+      new Promise((res) => setTimeout(() => res(null), CHECK_TIMEOUT)),
+    ]);
     scoreRef.current = job;
-    job.then((p) => { if (alive && p !== null && p < WARN_BELOW) setPhotoWarn(true); });
+    job.then((p) => {
+      if (!alive) return;
+      setPhotoCheck(p === null ? "unknown" : p < BLOCK_BELOW ? "blocked" : p < WARN_BELOW ? "low" : "ok");
+      if (p !== null && p < WARN_BELOW) setPhotoWarn(true);
+    });
     return () => { alive = false; };
   }, [photo]);
   const [placePhoto, setPlacePhoto] = useState(null); // รูปสถานที่
@@ -69,15 +82,22 @@ export default function NewPostPage() {
     if (f.line_id.trim() && !/^[A-Za-z0-9._@-]{1,40}$/.test(f.line_id.trim())) return setErr(t("err_line"));
     if (!PHONE_RE.test(f.phone.trim())) return setErr(t("err_phone"));
     try {
-      if (photo && scoreRef.current) {
+      if (photo) {
         setStep(t("step_check_photo"));
-        const sc = await scoreRef.current;
-        if (sc !== null && sc < BLOCK_BELOW) {
-          setStep("");
-          setPhotoWarn(true);
+        // ถ้าไม่มีงานตรวจค้างอยู่ (เช่น effect ยังไม่ทัน) ให้ตรวจเดี๋ยวนั้นเลย จะได้ไม่มีทางหลุด
+        const sc = await (scoreRef.current || Promise.race([
+          animalScore(photo.preview),
+          new Promise((res) => setTimeout(() => res(null), CHECK_TIMEOUT)),
+        ]));
+        setStep("");
+        const stop = (key, state) => {
+          setPhotoCheck(state);
           document.getElementById("photo")?.scrollIntoView({ block: "center", behavior: "smooth" });
-          return setErr(t("photo_blocked"));
-        }
+          setErr(t(key));
+        };
+        if (sc !== null && sc < BLOCK_BELOW) { setPhotoWarn(true); return stop("photo_blocked", "blocked"); }
+        // ตรวจไม่ได้ (โมเดลโหลดไม่ขึ้น/ช้าเกินไป) ต้องให้เจ้าของประกาศยืนยันเองก่อน
+        if (sc === null && !photoOk) return stop("photo_confirm_err", "unknown");
       }
       let photo_url = null;
       if (photo) { setStep(t("step_upload")); photo_url = await uploadPhoto(photo.blob); }
@@ -122,7 +142,15 @@ export default function NewPostPage() {
       <section className="panel">
         <h3>{t("photos")}</h3>
         <ImagePicker id="photo" value={photo} onChange={setPhoto} label={t("add_pet_photo")} />
-        {photoWarn && <p className="photo-warn" role="status">{t("photo_not_animal")}</p>}
+        {photoCheck === "checking" && <p className="photo-state" role="status">{t("photo_checking")}</p>}
+        {photoCheck === "ok" && <p className="photo-state ok" role="status">{t("photo_ok")}</p>}
+        {photoWarn && <p className="photo-warn" role="status">{t(photoCheck === "blocked" ? "photo_blocked" : "photo_not_animal")}</p>}
+        {photoCheck === "unknown" && (
+          <label className="photo-confirm">
+            <input type="checkbox" checked={photoOk} onChange={(e) => setPhotoOk(e.target.checked)} />
+            <span>{t("photo_confirm")}</span>
+          </label>
+        )}
         <span className="hint">{t("photo_hint")}</span>
       </section>
 
