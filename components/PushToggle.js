@@ -9,7 +9,7 @@ const SUB = {
   unsupported: "push_unsupported", err: "push_err",
 };
 
-export default function PushToggle({ postId, token }) {
+export default function PushToggle({ postId, token, urgent = false }) {
   const [state, setState] = useState("loading");
   const [busy, setBusy] = useState(false);
 
@@ -34,14 +34,15 @@ export default function PushToggle({ postId, token }) {
   }
 
   if (state === "loading") return null;
+  const push = urgent && state === "off";
   return (
-    <div className={`push-card ${state}`}>
+    <div className={`push-card ${state}${push ? " urgent" : ""}`}>
       <svg className="push-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
         <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" />
       </svg>
       <div className="push-text">
-        <strong>{t(state === "on" ? "push_on" : "push_title")}</strong>
-        <span>{t(SUB[state] || "push_sub")}</span>
+        <strong>{t(state === "on" ? "push_on" : push ? "push_new_title" : "push_title")}</strong>
+        <span>{t(push ? "push_new_sub" : SUB[state] || "push_sub")}</span>
       </div>
       {(state === "off" || state === "err") && (
         <button type="button" className="btn small primary" onClick={onEnable} disabled={busy}>

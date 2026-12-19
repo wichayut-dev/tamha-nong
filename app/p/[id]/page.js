@@ -181,7 +181,7 @@ export default function PostPage() {
             </div>
           )}
 
-          {token && post.status !== "home" && <PushToggle postId={post.id} token={token} />}
+          {token && post.status !== "home" && <PushToggle postId={post.id} token={token} urgent={isNew} />}
 
           <p style={{ margin: 0, whiteSpace: "pre-wrap" }}><Tr>{cleanDesc(post)}</Tr></p>
 
