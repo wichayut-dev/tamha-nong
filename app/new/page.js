@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import dynamic from "next/dynamic";
 import ImagePicker from "@/components/ImagePicker";
@@ -13,6 +13,8 @@ import { animalScore } from "@/lib/photo-check";
 
 const LocationPicker = dynamic(() => import("@/components/LocationPicker"), { ssr: false, loading: () => <div className="picker-map skeleton" style={{ height: 300, aspectRatio: "auto" }} /> });
 
+const WARN_BELOW = 0.2;
+const BLOCK_BELOW = 0.12;
 const PHONE_RE = /^[0-9+\- ]{9,15}$/;
 
 export default function NewPostPage() {
@@ -23,12 +25,16 @@ export default function NewPostPage() {
     description: "", reward: "", contact_name: "", phone: "", line_id: "", happened_at: "",
   });
   const [photo, setPhoto] = useState(null);
-  // ตรวจรูปในเครื่อง ถ้าดูไม่เหมือนสัตว์ ขึ้นเตือนให้เช็ก (ไม่บล็อกการลงประกาศ)
+  // ตรวจรูปในเครื่อง: ต่ำกว่า WARN_BELOW ขึ้นเตือน ต่ำกว่า BLOCK_BELOW ลงประกาศไม่ได้ (ตรวจไม่ได้ = ไม่บล็อก)
+  const scoreRef = useRef(null);
   useEffect(() => {
     setPhotoWarn(false);
+    scoreRef.current = null;
     if (!photo?.preview) return;
     let alive = true;
-    animalScore(photo.preview).then((p) => { if (alive && p !== null && p < 0.2) setPhotoWarn(true); });
+    const job = animalScore(photo.preview);
+    scoreRef.current = job;
+    job.then((p) => { if (alive && p !== null && p < WARN_BELOW) setPhotoWarn(true); });
     return () => { alive = false; };
   }, [photo]);
   const [placePhoto, setPlacePhoto] = useState(null); // รูปสถานที่
@@ -63,6 +69,16 @@ export default function NewPostPage() {
     if (f.line_id.trim() && !/^[A-Za-z0-9._@-]{1,40}$/.test(f.line_id.trim())) return setErr(t("err_line"));
     if (!PHONE_RE.test(f.phone.trim())) return setErr(t("err_phone"));
     try {
+      if (photo && scoreRef.current) {
+        setStep(t("step_check_photo"));
+        const sc = await scoreRef.current;
+        if (sc !== null && sc < BLOCK_BELOW) {
+          setStep("");
+          setPhotoWarn(true);
+          document.getElementById("photo")?.scrollIntoView({ block: "center", behavior: "smooth" });
+          return setErr(t("photo_blocked"));
+        }
+      }
       let photo_url = null;
       if (photo) { setStep(t("step_upload")); photo_url = await uploadPhoto(photo.blob); }
       let place_photo_url = null;
