@@ -11,6 +11,7 @@ import {
 } from "@/lib/supabase";
 import { AREAS, FUR, STATUS, areaName, petTitle, safePhoto, timeAgo } from "@/lib/data";
 import TimeAgo from "@/components/TimeAgo";
+import { enableAdminPush } from "@/lib/push-client";
 
 export default function AdminPage() {
   const [session, setSession] = useState(undefined);
@@ -147,6 +148,12 @@ function Dashboard({ email }) {
           <span className="meta">เข้าสู่ระบบในชื่อ {email}</span>
         </div>
         <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+          <button className="btn small primary" onClick={async () => {
+            try {
+              const r = await enableAdminPush();
+              show(r === "on" ? "เครื่องนี้จะได้รับแจ้งเตือนเมื่อมีประกาศใหม่หรือมีคนแจ้งโพสต์" : r === "denied" ? "การแจ้งเตือนถูกปิดอยู่ เปิดได้ที่การตั้งค่าเบราว์เซอร์" : "ยังไม่ได้อนุญาตการแจ้งเตือน");
+            } catch (e) { show("เปิดแจ้งเตือนไม่สำเร็จ: " + e.message); }
+          }}>แจ้งเตือนเข้ามือถือนี้</button>
           <button className="btn small" onClick={exportCsv} disabled={!posts?.length}>ดาวน์โหลด CSV</button>
           <Link href="/" className="btn small">ดูหน้าเว็บ</Link>
           <button className="btn small" onClick={() => supabase.auth.signOut()}>ออกจากระบบ</button>

@@ -9,6 +9,7 @@ import SetupNotice from "@/components/SetupNotice";
 import { createPost, isConfigured, uploadPhoto } from "@/lib/supabase";
 import { AREAS, FUR, areaName, furName, jitterAround, nearestArea, saveToken } from "@/lib/data";
 import { t } from "@/lib/i18n";
+import { animalScore } from "@/lib/photo-check";
 
 const LocationPicker = dynamic(() => import("@/components/LocationPicker"), { ssr: false, loading: () => <div className="picker-map skeleton" style={{ height: 300, aspectRatio: "auto" }} /> });
 
@@ -16,11 +17,20 @@ const PHONE_RE = /^[0-9+\- ]{9,15}$/;
 
 export default function NewPostPage() {
   const router = useRouter();
+  const [photoWarn, setPhotoWarn] = useState(false);
   const [f, setF] = useState({
     status: "lost", species: "dog", species_other: "", name: "", fur: "golden", area: "town",
     description: "", reward: "", contact_name: "", phone: "", line_id: "", happened_at: "",
   });
   const [photo, setPhoto] = useState(null);
+  // ตรวจรูปในเครื่อง ถ้าดูไม่เหมือนสัตว์ ขึ้นเตือนให้เช็ก (ไม่บล็อกการลงประกาศ)
+  useEffect(() => {
+    setPhotoWarn(false);
+    if (!photo?.preview) return;
+    let alive = true;
+    animalScore(photo.preview).then((p) => { if (alive && p !== null && p < 0.2) setPhotoWarn(true); });
+    return () => { alive = false; };
+  }, [photo]);
   const [placePhoto, setPlacePhoto] = useState(null); // รูปสถานที่
   const [loc, setLoc] = useState(null); // หมุดที่ผู้ใช้ปัก
   const [err, setErr] = useState("");
@@ -96,6 +106,7 @@ export default function NewPostPage() {
       <section className="panel">
         <h3>{t("photos")}</h3>
         <ImagePicker id="photo" value={photo} onChange={setPhoto} label={t("add_pet_photo")} />
+        {photoWarn && <p className="photo-warn" role="status">{t("photo_not_animal")}</p>}
         <span className="hint">{t("photo_hint")}</span>
       </section>
 

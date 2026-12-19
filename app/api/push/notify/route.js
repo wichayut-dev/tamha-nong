@@ -22,18 +22,22 @@ export async function POST(req) {
   let b;
   try { b = await req.json(); } catch { return Response.json({ ok: false }, { status: 400 }); }
 
-  const url = typeof b.url === "string" && /^\/p\/[0-9a-f-]{36}$/.test(b.url) ? b.url : "/";
+  const url = typeof b.url === "string" && /^\/(p\/[0-9a-f-]{36}|admin)$/.test(b.url) ? b.url : "/";
   const payload = JSON.stringify({
     title: String(b.title || "ตามหาน้อง ภูเก็ต").slice(0, 80),
     body: String(b.body || "").slice(0, 160),
     url,
     tag: url,
   });
-  const subs = (Array.isArray(b.subs) ? b.subs : []).slice(0, 20)
+  const subs = (Array.isArray(b.subs) ? b.subs : []).slice(0, 500)
     .filter((s) => s && typeof s.endpoint === "string" && typeof s.p256dh === "string" && typeof s.auth === "string");
 
-  const results = await Promise.allSettled(subs.map((s) => sendPush(s, payload)));
-  const out = results.map((r) => (r.status === "fulfilled" ? r.value.status : -1));
+  // ส่งทีละ 50 เครื่อง ไม่ให้ยิงพร้อมกันเยอะเกิน
+  const out = [];
+  for (let i = 0; i < subs.length; i += 50) {
+    const results = await Promise.allSettled(subs.slice(i, i + 50).map((s) => sendPush(s, payload)));
+    out.push(...results.map((r) => (r.status === "fulfilled" ? r.value.status : -1)));
+  }
   console.log("[push] sent", out.join(","));
   return Response.json({ ok: true, sent: out.filter((s) => s >= 200 && s < 300).length, statuses: out });
 }
