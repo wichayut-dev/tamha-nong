@@ -14,6 +14,7 @@ import { AREAS, STATUS, areaName, eventAt, eventVerb, furName, fullDateTime, isS
 import { t } from "@/lib/i18n";
 import TimeAgo from "@/components/TimeAgo";
 import PushToggle from "@/components/PushToggle";
+import MatchList from "@/components/MatchList";
 
 const LocationPicker = dynamic(() => import("@/components/LocationPicker"), { ssr: false });
 const PostMiniMap = dynamic(() => import("@/components/PostMiniMap"), { ssr: false, loading: () => <div className="mini-map skeleton" /> });
@@ -213,7 +214,10 @@ export default function PostPage() {
                 <button className="btn small" onClick={() => copy(post.line_id, t("line_copied"))}>{t("copy")}</button>
               </div>
             )}
+            <p className="scam-warn">{t("scam_warn")}</p>
           </section>
+
+          <MatchList post={post} />
 
           <div className="btns">
             {token && post.status !== "home" && (
