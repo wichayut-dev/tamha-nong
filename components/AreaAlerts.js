@@ -66,9 +66,11 @@ export default function AreaAlerts() {
             ))}
           </div>
           <div className="aa-act">
-            <button type="button" className="btn small primary" onClick={save} disabled={busy}>
-              {busy ? t("sending") : pick.length ? t("aa_save", { n: pick.length }) : t("aa_off")}
-            </button>
+            {(pick.length > 0 || saved.length > 0) && (
+              <button type="button" className="btn small primary" onClick={save} disabled={busy}>
+                {busy ? t("sending") : pick.length ? t("aa_save", { n: pick.length }) : t("aa_off")}
+              </button>
+            )}
             <button type="button" className="btn small ghost" onClick={() => { setPick(saved); setOpen(false); setMsg(""); }}>{t("cancel")}</button>
           </div>
           {msg && <p className="hint err">{msg}</p>}
