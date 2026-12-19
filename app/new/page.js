@@ -9,12 +9,10 @@ import SetupNotice from "@/components/SetupNotice";
 import { createPost, isConfigured, uploadPhoto } from "@/lib/supabase";
 import { AREAS, FUR, areaName, furName, jitterAround, nearestArea, saveToken } from "@/lib/data";
 import { t } from "@/lib/i18n";
-import { animalScore } from "@/lib/photo-check";
+import { checkPhoto } from "@/lib/photo-check";
 
 const LocationPicker = dynamic(() => import("@/components/LocationPicker"), { ssr: false, loading: () => <div className="picker-map skeleton" style={{ height: 300, aspectRatio: "auto" }} /> });
 
-const WARN_BELOW = 0.3;
-const BLOCK_BELOW = 0.15;
 const CHECK_TIMEOUT = 12000; // ตรวจนานกว่านี้ถือว่าตรวจไม่ได้
 const PHONE_RE = /^[0-9+\- ]{9,15}$/;
 
@@ -26,30 +24,30 @@ export default function NewPostPage() {
     description: "", reward: "", contact_name: "", phone: "", line_id: "", happened_at: "",
   });
   const [photo, setPhoto] = useState(null);
-  // สถานะการตรวจรูป: checking = กำลังตรวจ, ok = เห็นสัตว์, low = ไม่ค่อยเห็น, blocked = ไม่เห็นเลย, unknown = ตรวจไม่ได้
+  // สถานะการตรวจรูป: checking = กำลังตรวจ, ok/warn/blocked = ผลตรวจ, unknown = ตรวจไม่ได้
   const [photoCheck, setPhotoCheck] = useState("");
   const [photoOk, setPhotoOk] = useState(false); // ผู้ใช้ยืนยันเองเมื่อระบบตรวจไม่ได้
-  const scoreRef = useRef(null);
+  const resultRef = useRef(null);
   useEffect(() => {
     setPhotoWarn(false);
     setPhotoOk(false);
-    scoreRef.current = null;
+    resultRef.current = null;
     if (!photo?.preview) return setPhotoCheck("");
     let alive = true;
     setPhotoCheck("checking");
-    // ถ้าโมเดลโหลดไม่ขึ้นหรือช้าผิดปกติ ถือว่าตรวจไม่ได้ แล้วให้ผู้ใช้ยืนยันเองแทน
+    // โมเดลโหลดไม่ขึ้นหรือช้าผิดปกติ ถือว่าตรวจไม่ได้ แล้วให้ผู้ใช้ยืนยันเองแทน
     const job = Promise.race([
-      animalScore(photo.preview),
+      checkPhoto(photo.preview, f.species),
       new Promise((res) => setTimeout(() => res(null), CHECK_TIMEOUT)),
     ]);
-    scoreRef.current = job;
-    job.then((p) => {
+    resultRef.current = job;
+    job.then((r) => {
       if (!alive) return;
-      setPhotoCheck(p === null ? "unknown" : p < BLOCK_BELOW ? "blocked" : p < WARN_BELOW ? "low" : "ok");
-      if (p !== null && p < WARN_BELOW) setPhotoWarn(true);
+      setPhotoCheck(r === null ? "unknown" : r.verdict === "block" ? "blocked" : r.verdict);
+      if (r && r.verdict !== "ok") setPhotoWarn(true);
     });
     return () => { alive = false; };
-  }, [photo]);
+  }, [photo, f.species]);
   const [placePhoto, setPlacePhoto] = useState(null); // รูปสถานที่
   const [loc, setLoc] = useState(null); // หมุดที่ผู้ใช้ปัก
   const [err, setErr] = useState("");
@@ -84,9 +82,9 @@ export default function NewPostPage() {
     try {
       if (photo) {
         setStep(t("step_check_photo"));
-        // ถ้าไม่มีงานตรวจค้างอยู่ (เช่น effect ยังไม่ทัน) ให้ตรวจเดี๋ยวนั้นเลย จะได้ไม่มีทางหลุด
-        const sc = await (scoreRef.current || Promise.race([
-          animalScore(photo.preview),
+        // ถ้ายังไม่มีผลตรวจค้างอยู่ ให้ตรวจเดี๋ยวนั้นเลย จะได้ไม่มีทางหลุด
+        const r = await (resultRef.current || Promise.race([
+          checkPhoto(photo.preview, f.species),
           new Promise((res) => setTimeout(() => res(null), CHECK_TIMEOUT)),
         ]));
         setStep("");
@@ -95,9 +93,9 @@ export default function NewPostPage() {
           document.getElementById("photo")?.scrollIntoView({ block: "center", behavior: "smooth" });
           setErr(t(key));
         };
-        if (sc !== null && sc < BLOCK_BELOW) { setPhotoWarn(true); return stop("photo_blocked", "blocked"); }
+        if (r && r.verdict === "block") { setPhotoWarn(true); return stop("photo_blocked", "blocked"); }
         // ตรวจไม่ได้ (โมเดลโหลดไม่ขึ้น/ช้าเกินไป) ต้องให้เจ้าของประกาศยืนยันเองก่อน
-        if (sc === null && !photoOk) return stop("photo_confirm_err", "unknown");
+        if (r === null && !photoOk) return stop("photo_confirm_err", "unknown");
       }
       let photo_url = null;
       if (photo) { setStep(t("step_upload")); photo_url = await uploadPhoto(photo.blob); }
