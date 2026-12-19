@@ -13,8 +13,8 @@ import { animalScore } from "@/lib/photo-check";
 
 const LocationPicker = dynamic(() => import("@/components/LocationPicker"), { ssr: false, loading: () => <div className="picker-map skeleton" style={{ height: 300, aspectRatio: "auto" }} /> });
 
-const WARN_BELOW = 0.2;
-const BLOCK_BELOW = 0.12;
+const WARN_BELOW = 0.3;
+const BLOCK_BELOW = 0.15;
 const PHONE_RE = /^[0-9+\- ]{9,15}$/;
 
 export default function NewPostPage() {
