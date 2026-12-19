@@ -96,6 +96,8 @@ export default function NewPostPage() {
         if (r && r.verdict === "block") { setPhotoWarn(true); return stop("photo_blocked", "blocked"); }
         // ตรวจไม่ได้ (โมเดลโหลดไม่ขึ้น/ช้าเกินไป) ต้องให้เจ้าของประกาศยืนยันเองก่อน
         if (r === null && !photoOk) return stop("photo_confirm_err", "unknown");
+        // รูปน่าสงสัย ลงได้แต่ต้องติ๊กยืนยันก่อน ไม่ใช่เตือนแล้วผ่านเลย
+        if (r && r.verdict === "warn" && !photoOk) { setPhotoWarn(true); return stop("photo_confirm_warn_err", "warn"); }
       }
       let photo_url = null;
       if (photo) { setStep(t("step_upload")); photo_url = await uploadPhoto(photo.blob); }
@@ -143,10 +145,10 @@ export default function NewPostPage() {
         {photoCheck === "checking" && <p className="photo-state" role="status">{t("photo_checking")}</p>}
         {photoCheck === "ok" && <p className="photo-state ok" role="status">{t("photo_ok")}</p>}
         {photoWarn && <p className="photo-warn" role="status">{t(photoCheck === "blocked" ? "photo_blocked" : "photo_not_animal")}</p>}
-        {photoCheck === "unknown" && (
+        {(photoCheck === "unknown" || photoCheck === "warn") && (
           <label className="photo-confirm">
             <input type="checkbox" checked={photoOk} onChange={(e) => setPhotoOk(e.target.checked)} />
-            <span>{t("photo_confirm")}</span>
+            <span>{t(photoCheck === "warn" ? "photo_confirm_warn" : "photo_confirm")}</span>
           </label>
         )}
         <span className="hint">{t("photo_hint")}</span>
