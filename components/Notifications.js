@@ -154,7 +154,7 @@ export function Bell() {
           <div className="bell-list">
             {items.length ? items.map((n) => (
               <Link key={n.id} href={n.href} className={`bell-item${n.read ? "" : " unread"}${n.mine ? " mine" : ""}`} onClick={() => setOpen(false)}>
-                <span className={`dot ${n.kind}`} />
+                <span className="bi-th">{n.post ? <PetPhoto post={n.post} size={44} thumb /> : null}<span className={`dot ${n.kind}`} /></span>
                 <div>
                   <strong>{nTitle(n)}</strong>
                   <span>{n.body}</span>

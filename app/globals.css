@@ -1734,3 +1734,9 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 .h-chip[aria-pressed="true"] .h-chip-ico { background: rgba(255,255,255,.25) !important; color: inherit !important; }
 .quick-sp { display: flex; gap: 8px; margin-top: 8px; }
 :root[data-theme="dark"] .h-chip .h-chip-ico { background: var(--sp-soft) !important; color: var(--sp) !important; } :root[data-theme="dark"] .h-chip[aria-pressed="true"] .h-chip-ico { background: rgba(255,255,255,.3) !important; color: inherit !important; }
+
+/* v31 รูปน้องในรายการแจ้งเตือน */
+.bell-item { grid-template-columns: 44px 1fr !important; align-items: center; }
+.bi-th { position: relative; width: 44px; height: 44px; background: var(--surface2); }
+.bi-th img, .bi-th > :first-child { width: 44px !important; height: 44px !important; object-fit: cover; display: block; }
+.bi-th .dot { position: absolute; right: -3px; bottom: -3px; width: 12px; height: 12px; border: 2px solid var(--surface); }
