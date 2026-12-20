@@ -10,7 +10,7 @@ import WhenPicker, { toLocalInput } from "@/components/WhenPicker";
 import SetupNotice from "@/components/SetupNotice";
 import { useToast } from "@/components/Toast";
 import { addSighting, deletePost, getPost, isConfigured, markHome, reportPost, subscribePosts, uploadPhoto } from "@/lib/supabase";
-import { AREAS, STATUS, breedName, areaName, eventAt, eventVerb, furName, fullDateTime, isSample, cleanDesc, seenAt, getToken, gmapsAreaUrl, gmapsUrl, nearestArea, petTitle, safePhoto, speciesName } from "@/lib/data";
+import { AREAS, STATUS, breedName, areaName, eventAt, eventVerb, furName, fullDateTime, isSample, cleanDesc, seenAt, getToken, gmapsAreaUrl, gmapsUrl, nearestArea, petTitle, safePhoto, speciesName, lineUrl } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import TimeAgo from "@/components/TimeAgo";
 import PushToggle from "@/components/PushToggle";
@@ -213,7 +213,10 @@ export default function PostPage() {
             {post.line_id && (
               <div className="contact-line">
                 <span>LINE: <strong>{post.line_id}</strong></span>
-                <button className="btn small" onClick={() => copy(post.line_id, t("line_copied"))}>{t("copy")}</button>
+                <div style={{ display: "flex", gap: 8 }}>
+                  {lineUrl(post.line_id) && <a className="btn small line-btn" href={lineUrl(post.line_id)} target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.5 6-3.5 8.2-6.1C21.6 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8Zm-3.6 10.3H6.4a.5.5 0 0 1-.5-.5V8.7a.5.5 0 0 1 1 0v3.6h1.5a.5.5 0 0 1 0 1Zm1.6-.5a.5.5 0 0 1-1 0V8.7a.5.5 0 0 1 1 0Zm4.6 0a.5.5 0 0 1-.9.3l-2-2.8v2.5a.5.5 0 0 1-1 0V8.7a.5.5 0 0 1 .9-.3l2 2.8V8.7a.5.5 0 0 1 1 0Zm3.3-2.6a.5.5 0 0 1 0 1h-1.5v1h1.5a.5.5 0 0 1 0 1h-2a.5.5 0 0 1-.5-.5V8.7c0-.3.2-.5.5-.5h2a.5.5 0 0 1 0 1h-1.5v1Z"/></svg> {t("line_add")}</a>}
+                  <button className="btn small" onClick={() => copy(post.line_id, t("line_copied"))}>{t("copy")}</button>
+                </div>
               </div>
             )}
             <p className="scam-warn">{t("scam_warn")}</p>

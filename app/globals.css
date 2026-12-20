@@ -1705,3 +1705,11 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 :root[data-theme="dark"] .x-latest-head .meta, :root[data-theme="dark"] .pc-meta { color: #b9cae0; }
 :root[data-theme="dark"] .x-latest-head .meta { font-size: 14px; }
 @media (max-width: 600px) { .h-chip .h-chip-ico svg { width: 18px; height: 18px; } }
+
+/* v29 ปุ่ม LINE บนการ์ดและหน้ารายละเอียด */
+.pc-line, .line-btn { display: inline-flex; align-items: center; gap: 6px; background: #06c755 !important; color: #fff !important; border-color: #06c755 !important; font-weight: 600; text-decoration: none; }
+.pc-line { padding: 6px 10px; font-size: 13.5px; white-space: nowrap; }
+.pc-line svg, .line-btn svg { width: 17px; height: 17px; flex: none; }
+.pc-line:hover, .line-btn:hover { filter: brightness(1.06); }
+@media (max-width: 600px) { .pc-line { justify-content: center; } }
+.pc-line { position: relative; z-index: 2; }
