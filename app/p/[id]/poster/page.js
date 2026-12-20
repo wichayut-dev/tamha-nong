@@ -129,7 +129,7 @@ export default function Poster() {
           )}
         </div>
       )}
-      <p className="hint no-print">{t("print_hint")}</p>
+      <p className="hint no-print print-btn">{t("print_hint")}</p>
 
       <article className={`poster ${lost ? "is-lost" : "is-found"}`}>
         <header className="ps-head">
