@@ -1,4 +1,4 @@
-import { FUR, safePhoto } from "@/lib/data";
+import { FUR, safePhoto, thumbPhoto } from "@/lib/data";
 
 // ภาพการ์ตูนหมา/แมว ใช้แทนเมื่อไม่มีรูปถ่าย
 export default function PetAvatar({ species, fur, size = 80 }) {
@@ -45,11 +45,12 @@ export default function PetAvatar({ species, fur, size = 80 }) {
   );
 }
 
-export function PetPhoto({ post, size }) {
-  const src = safePhoto(post.photo_url);
+export function PetPhoto({ post, size, thumb = false }) {
+  const full = safePhoto(post.photo_url);
+  const src = thumb ? thumbPhoto(post) : full;
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt="" loading="lazy" referrerPolicy="no-referrer" className={/-cut\.(jpg|png|webp)$/.test(src) ? "cut" : undefined} />;
+    return <img src={src} onError={src !== full ? (e) => { e.currentTarget.onerror = null; e.currentTarget.src = full; } : undefined} alt="" loading="lazy" referrerPolicy="no-referrer" className={/-cut\.(jpg|png|webp)$/.test(src) ? "cut" : undefined} />;
   }
   return <PetAvatar species={post.species} fur={post.fur} size={size} />;
 }

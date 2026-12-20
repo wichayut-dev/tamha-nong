@@ -6,8 +6,8 @@ import dynamic from "next/dynamic";
 import ImagePicker from "@/components/ImagePicker";
 import WhenPicker, { toLocalInput } from "@/components/WhenPicker";
 import SetupNotice from "@/components/SetupNotice";
-import { createPost, isConfigured, uploadPhoto } from "@/lib/supabase";
-import { AREAS, FUR, areaName, furName, jitterAround, nearestArea, saveToken , BREEDS, breedName } from "@/lib/data";
+import { createPost, isConfigured, uploadPhoto , uploadPhotoWithThumb } from "@/lib/supabase";
+import { AREAS, FUR, areaName, furName, jitterAround, nearestArea, saveToken , BREEDS, breedName , resizeImage } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { checkPhoto } from "@/lib/photo-check";
 
@@ -124,7 +124,9 @@ export default function NewPostPage() {
         if (r && r.verdict === "warn" && !photoOk) { setPhotoWarn(true); return stop("photo_confirm_warn_err", "warn"); }
       }
       let photo_url = null;
-      if (photo) { setStep(t("step_upload")); photo_url = await uploadPhoto(photo.blob); }
+      if (photo) { setStep(t("step_upload")); let thumb = null;
+        try { thumb = await resizeImage(photo.blob, 480, 0.75); } catch {}
+        photo_url = await uploadPhotoWithThumb(photo.blob, thumb); }
       let place_photo_url = null;
       if (placePhoto) { setStep(t("step_upload_place")); place_photo_url = await uploadPhoto(placePhoto.blob); }
       setStep(t("step_save"));
