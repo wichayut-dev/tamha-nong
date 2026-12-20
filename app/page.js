@@ -1,7 +1,7 @@
 "use client";
 import AreaAlerts from "@/components/AreaAlerts";
 import Link from "next/link";
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState, Fragment } from "react";
 import PetCard from "@/components/PetCard";
 import dynamic from "next/dynamic";
 const HeroMap = dynamic(() => import("@/components/HeroMap"), { ssr: false, loading: () => <div className="hm-map skeleton" /> });
@@ -116,7 +116,7 @@ export default function FeedPage() {
         <img className="h-island" src="/phuket-island.svg" alt="" width="600" height="630" />
         <img className="h-art" src="/hero-art.webp" alt="" width="560" height="554" />
         <div className="h-text">
-          <h1 className="h-title">{t("hero_tag2").split(" ").map((w, i) => <span key={i} className="h-w">{w} </span>)}</h1>
+          <h1 className="h-title">{t("hero_tag2").split(" ").map((w, i) => <Fragment key={i}><span className="h-w">{w}</span>{" "}</Fragment>)}</h1>
           {!posts ? <p className="h-stat">{t("loading")}</p> : counts.real ? (
             <ul className="h-nums">
               <li><b>{counts.lost}</b><span>{t("status.lost")}</span></li>
