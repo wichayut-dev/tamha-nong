@@ -10,9 +10,9 @@ A lost-and-found pet board for Phuket. Post once, instead of copy-pasting into e
 
 <img src="docs/home-mobile.jpg" alt="On a phone" width="300">
 
-| Report a lost pet | Report a found pet | Map |
-|---|---|---|
-| ![Report a lost pet](docs/new-post.jpg) | ![Report a found pet](docs/new-found.jpg) | ![Map](docs/map.jpg) |
+| Report a pet | Map |
+|---|---|
+| ![Report a pet](docs/new-post.jpg) | ![Map](docs/map.jpg) |
 
 ## Why I built this
 
