@@ -1809,3 +1809,31 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
   .pcard .pc-status { font-size: 11.5px; padding: 2px 7px; top: 6px; left: 6px; }
   .x-latest-head { flex-wrap: wrap; gap: 8px; }
 }
+
+/* v37 ลดความเป็น "เว็บเกม": ฟอนต์เรียบ สีหลักสีเดียว ไม่มีเงาเรือง */
+:root { --font-display: var(--font-body); }
+h1, h2, h3, .page-title, .h-title, .brand, .h-cta b, .h-nums b { font-family: var(--font-body), system-ui, sans-serif !important; letter-spacing: 0 !important; }
+.h-title { font-weight: 700 !important; text-shadow: none !important; -webkit-text-stroke: 0 !important; paint-order: normal !important; }
+h2, h3, .page-title { font-weight: 700 !important; }
+.h-nums b { font-weight: 700 !important; }
+
+/* ตัวเลขในแบนเนอร์: สีเดียว */
+.h-nums li b, .h-nums li:nth-child(n) b { color: var(--accent) !important; }
+:root[data-theme="dark"] .h-nums li b { color: #9cc8ff !important; }
+
+/* ปุ่มในแบนเนอร์: ปุ่มหลักสีน้ำเงิน ปุ่มรองขอบน้ำเงิน ไม่มีเงา */
+.h-btn { box-shadow: none !important; filter: none !important; text-shadow: none !important; }
+.h-btn.lost { background: var(--accent) !important; color: #fff !important; border: 1px solid var(--accent) !important; }
+.h-btn.found { background: #fff !important; color: var(--accent) !important; border: 1px solid var(--accent) !important; }
+:root[data-theme="dark"] .h-btn.found { background: transparent !important; color: #9cc8ff !important; border-color: #9cc8ff !important; }
+.h-cta { box-shadow: none !important; }
+
+/* ชิปชนิดสัตว์: พื้นเทาอ่อนเหมือนกันหมด ไฮไลต์เฉพาะตัวที่เลือกด้วยสีหลัก */
+.h-chip, .h-chip.sp-all, .h-chip.sp-dog, .h-chip.sp-cat, .h-chip.sp-rabbit, .h-chip.sp-bird, .h-chip.sp-other { --sp: var(--accent); --sp-soft: var(--surface2, #eef3f8); }
+:root[data-theme="dark"] .h-chip { --sp: #9cc8ff; --sp-soft: #1a2c45; }
+.h-chip[aria-pressed="true"] { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+:root[data-theme="dark"] .h-chip[aria-pressed="true"] { background: #9cc8ff !important; color: #0b1626 !important; }
+
+/* เอาเงาเรืองทั่วเว็บออก */
+.btn, .h-btn, .pc-line, .near-btn, .h-chip, .pcard, .x-panel, .h-cta, .tabs .plus, .fab { box-shadow: none !important; }
+.btn.warm, .btn.primary { box-shadow: none !important; filter: none !important; }
