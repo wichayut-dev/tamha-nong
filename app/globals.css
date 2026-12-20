@@ -1672,3 +1672,12 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 :root[data-theme="dark"] .chip[aria-pressed="true"], :root[data-theme="dark"] .seg button[aria-pressed="true"] { background: #e4eefb !important; color: #0b1626 !important; border-color: #e4eefb !important; }
 /* มือถือ/แท็บเล็ตสั่งพิมพ์จากเว็บไม่ได้ ใช้ "บันทึกเป็นรูป" แทน */
 @media (pointer: coarse), (max-width: 760px) { .print-btn { display: none !important; } }
+
+/* v27 เห็นรูปน้องเต็มตัวไม่ถูกตัด ทั้งการ์ดและหน้ารายละเอียด (ช่องว่างเติมด้วยรูปเดียวกันแบบเบลอ) */
+.pc-photo { aspect-ratio: 1 / 1 !important; }
+.pc-photo img, .pc-photo img.cut { position: relative; z-index: 1; width: 100% !important; height: 100% !important; object-fit: contain !important; object-position: center !important; }
+.detail .photo, .photo:has(> .pc-blur) { position: relative; overflow: hidden; display: grid; place-items: center; background: #e3eef9; }
+.photo > .pc-blur { position: absolute; inset: -16px; background-size: cover; background-position: center; filter: blur(18px); opacity: .6; }
+.photo > img { position: relative; z-index: 1; width: 100% !important; height: auto !important; max-height: 78vh; object-fit: contain !important; aspect-ratio: auto !important; }
+:root[data-theme="dark"] .photo:has(> .pc-blur) { background: #0f1e33; }
+@media (max-width: 600px) { .pc-photo { aspect-ratio: auto !important; min-height: 150px; } .photo > img { max-height: 70vh; } }

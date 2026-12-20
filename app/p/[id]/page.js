@@ -109,6 +109,7 @@ export default function PostPage() {
       <div className="detail">
         <div className="media">
           <div className="photo">
+            {safePhoto(post.photo_url) && <span className="pc-blur" style={{ backgroundImage: `url("${safePhoto(post.photo_url)}")` }} />}
             <PetPhoto post={post} size={190} />
             <span className={`pill ${post.status}`}>{STATUS[post.status]}</span>
           </div>
