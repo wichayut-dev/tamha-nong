@@ -13,6 +13,13 @@ export function Logo({ size = 44 }) {
   );
 }
 
+const I = {
+  home: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5Z" /></svg>,
+  map: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>,
+  lost: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>,
+  found: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11Z" /></svg>,
+};
+
 export default function Header() {
   const path = usePathname();
   const isAdmin = path.startsWith("/admin");
@@ -31,19 +38,20 @@ export default function Header() {
           <span className="admin-tag">{t("admin_tag")}</span>
         ) : (
           <nav className="nav" aria-label={t("nav_main")}>
-            <Link href="/" aria-current={cur("/")}>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 3 10.5V21h6v-6h6v6h6V10.5Z" /></svg>
-              {t("nav_posts")}
-            </Link>
-            <Link href="/map" aria-current={cur("/map")}>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>
-              {t("nav_map")}
-            </Link>
-            <Link href="/new" className="cta">{t("nav_new")}</Link>
+            <Link href="/" aria-current={cur("/")}>{I.home}{t("nav_posts")}</Link>
+            <Link href="/map" aria-current={cur("/map")}>{I.map}{t("nav_map")}</Link>
+            <Link href="/new?type=lost" className="nav-lost">{I.lost}{t("cta_lost_t")}</Link>
+            <Link href="/new?type=found" className="nav-found">{I.found}{t("cta_found_t")}</Link>
           </nav>
         )}
-        {!isAdmin && <LangSwitch />}
-        {!isAdmin && <Bell />}
+        {!isAdmin && <div className="top-tools"><LangSwitch /><Bell /></div>}
+        {!isAdmin && (
+          <div className="side-card" aria-hidden="true">
+            <b>{t("side_card")}</b>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/hero-art.webp" alt="" width="140" height="138" />
+          </div>
+        )}
       </div>
     </header>
   );

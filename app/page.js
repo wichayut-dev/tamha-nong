@@ -73,78 +73,77 @@ export default function FeedPage() {
   );
   const goResults = (e) => { e.preventDefault(); document.getElementById("board-title")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
+  const spIcon = {
+    all: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg>,
+    dog: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4c-1.7 0-3 2.5-3 5 0 1.3.8 2 1.8 2 .6 0 1.1-.2 1.4-.6C5.1 11 5 11.5 5 12c0 4 3.1 8 7 8s7-4 7-8c0-.5-.1-1-.2-1.6.3.4.8.6 1.4.6 1 0 1.8-.7 1.8-2 0-2.5-1.3-5-3-5-1.3 0-2.3.8-2.9 1.6A7.6 7.6 0 0 0 12 5c-1.1 0-2.2.2-3.1.6C8.3 4.8 7.3 4 5 4Zm4.5 8a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 15c.8 0 1.5.4 1.5.9S12.8 17 12 17s-1.5-.6-1.5-1.1.7-.9 1.5-.9Z" /></svg>,
+    cat: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3l4.5 4h7L20 3v9a8 8 0 0 1-16 0Zm5.5 9a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm5 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 15.2l-1.2 1h2.4Z" /></svg>,
+    other: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 3c1.1 0 2 1.8 2 4v3.1a4 4 0 0 1 4 0V7c0-2.2.9-4 2-4s2 1.8 2 4v5.6A6 6 0 0 1 12 21a6 6 0 0 1-6-8.4V7c0-2.2.9-4 2-4Z" /></svg>,
+  };
+  const spChip = (value, label) => (
+    <button key={value} type="button" className="h-chip" aria-pressed={species === value} onClick={() => setSpecies(value)}>
+      <span className="h-chip-ico">{spIcon[value]}</span>{label}
+    </button>
+  );
+
   return (
     <>
-      <section className="x-hero">
-        <img className="x-hero-art" src="/hero-art.webp" alt="" width="560" height="554" />
-        <div className="x-hero-text">
-          <h1 className="x-title">ตามหาน้อง<span>{t("brand_sub")}</span></h1>
-          <p className="x-tag">{t("hero_tag")}</p>
-          <p className="x-stat">
+      <form className="h-search" role="search" onSubmit={goResults}>
+        <div className="x-input">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+          <input id="q" type="search" placeholder={t("search_ph")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("search_aria")} />
+        </div>
+        <button type="submit" className="x-go">{t("btn_search")}</button>
+      </form>
+
+      <section className="h-banner">
+        <svg className="h-sea" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 150 C 180 120 260 70 420 96 S 640 170 760 140 S 980 60 1200 110 V300 H0Z" fill="#9ed3f3" />
+          <path d="M0 200 C 200 175 360 220 560 196 S 900 170 1200 205 V300 H0Z" fill="#5fb3e6" />
+          <path d="M0 250 C 240 232 420 262 640 246 S 1000 236 1200 256 V300 H0Z" fill="#3f98d8" />
+        </svg>
+        <img className="h-island" src="/phuket-island.svg" alt="" width="600" height="630" />
+        <img className="h-art" src="/hero-art.webp" alt="" width="560" height="554" />
+        <div className="h-text">
+          <h1 className="h-title">ตามหาน้อง<span>{t("brand_sub")}</span></h1>
+          <p className="h-tag">“{t("hero_tag2")}”</p>
+          <p className="h-stat">
             {!posts ? t("loading") : counts.real
               ? t("hb_stat", { lost: counts.lost, found: counts.found, home: counts.home })
               : t(posts.length ? "hb_none_real" : "hb_none")}
           </p>
         </div>
-        <div className="x-cta">
-          <Link href="/new?type=lost" className="x-cta-card lost">
-            <svg className="x-cta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Z" /><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" strokeLinecap="round" /></svg>
-            <b>{t("cta_lost_t")}</b>
-            <span className="x-cta-d">{t("hb_lost_d")}</span>
-            <span className="x-cta-btn">{t("cta_lost_btn")}</span>
+        <div className="h-cta">
+          <b>{t("cta_head")}</b>
+          <Link href="/new?type=lost" className="h-btn lost">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            {t("cta_lost_t")}
           </Link>
-          <Link href="/new?type=found" className="x-cta-card found">
-            <svg className="x-cta-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z" /><circle cx="10" cy="12" r=".9" fill="currentColor" /><circle cx="14" cy="12" r=".9" fill="currentColor" /><circle cx="12" cy="14.6" r="1.3" fill="currentColor" /></svg>
-            <b>{t("cta_found_t")}</b>
-            <span className="x-cta-d">{t("hb_found_d")}</span>
-            <span className="x-cta-btn">{t("cta_found_btn")}</span>
+          <Link href="/new?type=found" className="h-btn found">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg>
+            {t("cta_found_t")}
           </Link>
         </div>
       </section>
 
-      <section className="x-tools">
-        <div className="x-panel x-search">
-          <div className="x-tabs" role="list">
-            <span className="x-tab on" role="listitem">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-              {t("tab_search")}
-            </span>
-            <Link href="/map" className="x-tab" role="listitem">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" /><circle cx="12" cy="10" r="2.2" /></svg>
-              {t("nav_map")}
-            </Link>
-          </div>
-          <form className="x-query" role="search" onSubmit={goResults}>
-            <div className="x-input">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
-              <input id="q" type="search" placeholder={t("search_ph")} value={q} onChange={(e) => setQ(e.target.value)} aria-label={t("search_aria")} />
-            </div>
-            <button type="submit" className="x-go">{t("btn_search")}</button>
-          </form>
-          <div className="x-filters">
-            {sel(area, setArea, [["all", t("all_areas")], ...Object.keys(AREAS).map((k) => [k, areaName(k)])], t("all_areas"))}
-            {sp("dog", t("species.dog"), <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2" /><circle cx="10" cy="6" r="2" /><circle cx="14" cy="6" r="2" /><circle cx="18" cy="10" r="2" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg>)}
-            {sp("cat", t("species.cat"), <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 4l4 4h8l4-4v9a8 8 0 0 1-16 0Z" /></svg>)}
-            {sp("other", t("species.other"), null)}
-            {sel(status, setStatus, [
-              ["all", t("all_status")],
-              ["lost", `${t("status.lost")}${posts ? " " + counts.all.lost : ""}`],
-              ["found", `${t("status.found")}${posts ? " " + counts.all.found : ""}`],
-              ["home", `${t("status.home")}${posts ? " " + counts.all.home : ""}`],
-            ], t("all_status"))}
-          </div>
-          <AreaAlerts />
+      <div className="h-filters">
+        <div className="h-chips">
+          {spChip("all", t("all"))}
+          {spChip("dog", t("species.dog"))}
+          {spChip("cat", t("species.cat"))}
+          {spChip("other", t("species.other"))}
         </div>
-        <aside className="x-panel x-map" aria-label={t("feed_aria")}>
-          <div className="x-map-head">
-            <span>{t("map_teaser")}</span>
-            <Link href="/map">{t("open_full_map")}</Link>
-          </div>
-          <HeroMap posts={posts} />
-          <div className="hb-legend"><span><i className="lost" />{t("status.lost")}</span><span><i className="found" />{t("status.found")}</span><span><i className="ring" />{t("legend_new")}</span></div>
-        </aside>
-      </section>
+        <div className="h-selects">
+          {sel(area, setArea, [["all", t("all_areas")], ...Object.keys(AREAS).map((k) => [k, areaName(k)])], t("all_areas"))}
+          {sel(status, setStatus, [
+            ["all", t("all_status")],
+            ["lost", `${t("status.lost")}${posts ? " " + counts.all.lost : ""}`],
+            ["found", `${t("status.found")}${posts ? " " + counts.all.found : ""}`],
+            ["home", `${t("status.home")}${posts ? " " + counts.all.home : ""}`],
+          ], t("all_status"))}
+        </div>
+      </div>
 
+      <div className="h-main">
       <section className="x-latest" aria-labelledby="board-title">
         <div className="x-latest-head">
           <h2 id="board-title">
@@ -166,6 +165,27 @@ export default function FeedPage() {
           </div>
         ) : null}
       </section>
+      <aside className="h-side">
+        <div className="x-panel x-map" aria-label={t("feed_aria")}>
+          <div className="x-map-head">
+            <span>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>
+              {t("map_title_h")}
+            </span>
+            <Link href="/map">{t("open_full_map")}</Link>
+          </div>
+          <HeroMap posts={posts} />
+          <div className="hb-legend"><span><i className="lost" />{t("status.lost")}</span><span><i className="found" />{t("status.found")}</span><span><i className="ring" />{t("legend_new")}</span></div>
+        </div>
+        <AreaAlerts />
+      </aside>
+      </div>
+
+      <ul className="h-trust">
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5Zm-1.2 14.2-3.5-3.5 1.4-1.4 2.1 2.1 4.8-4.8 1.4 1.4Z" /></svg>{t("trust_1")}</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm7 0a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM9 13c-3.3 0-7 1.7-7 4v3h14v-3c0-2.3-3.7-4-7-4Zm7 0c-.5 0-1 0-1.5.1 1.5.9 2.5 2.2 2.5 3.9v3h5v-3c0-2.2-3-4-6-4Z" /></svg>{t("trust_2")}</li>
+        <li><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11Z" /></svg>{t("trust_3")}</li>
+      </ul>
     </>
   );
 }
