@@ -1124,7 +1124,7 @@ a.x-tab:hover { background: rgba(47,224,197,.1); }
 .x-select select { appearance: none; -webkit-appearance: none; font: inherit; font-size: 14.5px; color: var(--ink); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 999px; padding: 9px 38px 9px 16px; cursor: pointer; }
 .x-select::after { content: ""; position: absolute; right: 16px; top: 50%; width: 7px; height: 7px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: translateY(-70%) rotate(45deg); pointer-events: none; }
 .x-select select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.x-select option { background: #0c2a2d; color: var(--ink); }
+.x-select option { background: var(--surface); color: var(--ink); }
 .x-pill { display: inline-flex; align-items: center; gap: 7px; font: inherit; font-size: 14.5px; color: var(--ink); background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 999px; padding: 9px 16px; cursor: pointer; }
 .x-pill svg { width: 17px; height: 17px; }
 .x-pill:hover { border-color: rgba(47,224,197,.5); }
@@ -1222,7 +1222,7 @@ a.x-tab:hover { background: rgba(47,224,197,.1); }
 input:not([type=checkbox]):not([type=radio]), select, textarea { background: rgba(255,255,255,.05) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
 input:focus, select:focus, textarea:focus { border-color: var(--accent) !important; outline: 0; box-shadow: 0 0 0 3px rgba(47,224,197,.18) !important; }
 input::placeholder, textarea::placeholder { color: #6f9893 !important; }
-select option { background: #0c2a2d; color: var(--ink); }
+select option { background: var(--surface); color: var(--ink); }
 .panel, .facts, .contact-card, .inline-form, .sheet, .kpi, .login, .notice, .place-photo, .poster-cta, .push-card, .bell-panel, .lang-menu, .matches { background: var(--glass) !important; color: var(--ink); border: 1px solid rgba(47,224,197,.18) !important; }
 .btn { background: rgba(255,255,255,.06) !important; color: var(--ink) !important; border: 1px solid var(--line) !important; }
 .btn:hover { border-color: var(--accent) !important; }
@@ -1604,3 +1604,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent) !importa
 :root[data-theme="dark"] .x-map-head a { background: var(--accent-soft); color: #9cc8ff; }
 :root[data-theme="dark"] .hm-tiles, :root[data-theme="dark"] .leaflet-tile-pane { filter: brightness(.75) saturate(.8); }
 :root[data-theme="dark"] .tab .plus { border-color: var(--surface) !important; }
+/* รายการตัวเลือกใน dropdown ให้ตามโหมดสว่าง/มืด */
+select option, select optgroup, .x-select option { background: var(--surface) !important; color: var(--ink) !important; }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] select, :root[data-theme="dark"] input, :root[data-theme="dark"] textarea { color-scheme: dark; }
+.lang-menu .lang-opt { color: var(--ink) !important; background: transparent; }
+.lang-menu .lang-opt:hover, .lang-menu .lang-opt[aria-selected="true"], .lang-menu .lang-opt[aria-checked="true"] { background: var(--accent-soft) !important; }
