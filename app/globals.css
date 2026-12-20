@@ -1745,3 +1745,14 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 .h-chip .h-chip-ico img { width: 34px; height: 34px; object-fit: contain; display: block; }
 .h-chip:not(.sp-all) .h-chip-ico { overflow: visible; }
 @media (max-width: 600px) { .h-chip .h-chip-ico img { width: 28px; height: 28px; } }
+
+/* v33 ลดความเกะกะหน้าแรก */
+.side-card { display: none !important; }
+.side .nav-lost, .side .nav-found, nav .nav-lost, nav .nav-found { display: none !important; }
+.h-title .h-w { margin-inline: 0 !important; }
+.h-nums li.zero { opacity: .55; }
+.h-nums li.zero b { color: inherit !important; }
+.h-alerts { max-width: 760px !important; }
+.h-alerts .area-alerts { padding: 8px 12px !important; min-height: 0 !important; }
+.h-alerts .area-alerts p { margin: 0 !important; font-size: 13.5px; }
+.nav a.nav-lost, .nav a.nav-found { display: none !important; }

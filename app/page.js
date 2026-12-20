@@ -111,9 +111,9 @@ export default function FeedPage() {
           <h1 className="h-title">{t("hero_tag2").split(" ").map((w, i) => <Fragment key={i}><span className="h-w">{w}</span>{" "}</Fragment>)}</h1>
           {!posts ? <p className="h-stat">{t("loading")}</p> : counts.real ? (
             <ul className="h-nums">
-              <li><b>{counts.lost}</b><span>{t("status.lost")}</span></li>
-              <li><b>{counts.found}</b><span>{t("status.found")}</span></li>
-              <li><b>{counts.home}</b><span>{t("status.home")}</span></li>
+              <li className={counts.lost ? undefined : "zero"}><b>{counts.lost}</b><span>{t("status.lost")}</span></li>
+              <li className={counts.found ? undefined : "zero"}><b>{counts.found}</b><span>{t("status.found")}</span></li>
+              <li className={counts.home ? undefined : "zero"}><b>{counts.home}</b><span>{t("status.home")}</span></li>
             </ul>
           ) : <p className="h-stat">{t(posts.length ? "hb_none_real" : "hb_none")}</p>}
         </div>
