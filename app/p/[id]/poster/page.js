@@ -19,6 +19,18 @@ function loadQr() {
   });
 }
 
+// แอปที่ติดตั้งบนหน้าจอโฮม (โดยเฉพาะ iPhone) สั่งพิมพ์ไม่ได้ จึงเปิดหน้านี้ในเบราว์เซอร์แล้วสั่งพิมพ์ให้เอง
+function doPrint() {
+  const standalone = window.matchMedia?.("(display-mode: standalone)").matches || window.navigator.standalone;
+  if (standalone) {
+    const u = new URL(window.location.href);
+    u.searchParams.set("print", "1");
+    window.open(u.toString(), "_blank");
+    return;
+  }
+  window.print();
+}
+
 export default function Poster() {
   const { id } = useParams();
   const [p, setP] = useState(null);
@@ -37,6 +49,14 @@ export default function Poster() {
     const before = Math.min(bw / iw, bh / ih), after = Math.min(bw / ih, bh / iw);
     setRs(after / before);
   }, [rot, fit]);
+
+  // เปิดมาจากแอปด้วย ?print=1 → รอรูปและ QR โหลดเสร็จแล้วสั่งพิมพ์ให้เลย
+  useEffect(() => {
+    if (!p || !qr) return;
+    if (new URLSearchParams(window.location.search).get("print") !== "1") return;
+    const tm = setTimeout(() => window.print(), 1200);
+    return () => clearTimeout(tm);
+  }, [p, qr]);
 
   useEffect(() => {
     getPost(id).then(setP).catch((e) => setErr(e.message));
@@ -57,7 +77,7 @@ export default function Poster() {
     <div className="poster-page">
       <div className="poster-tools no-print">
         <Link href={`/p/${id}`} className="btn">{t("back_post")}</Link>
-        <button className="btn primary" onClick={() => window.print()}>{t("print")}</button>
+        <button className="btn primary" onClick={doPrint}>{t("print")}</button>
       </div>
       {photo && (
         <div className="poster-fit no-print" role="group" aria-label={t("fit_aria")}>
