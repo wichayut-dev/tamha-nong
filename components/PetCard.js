@@ -18,21 +18,19 @@ export default function PetCard({ post }) {
         <PetPhoto post={post} size={96} thumb />
         <span className="pc-status">{STATUS[post.status]}</span>
         {isSample(post) && <span className="pc-sample">{t("sample")}</span>}
-        {seen > 0 && post.status !== "home" && <span className="pc-seen">{t("card_seen", { n: seen })}</span>}
       </Link>
       <div className="pc-body">
         <h3><Link href={href}><Tr>{petTitle(post)}</Tr></Link></h3>
+        <div className="pc-pills">
+          {Number.isFinite(post._km) && <span className="pill-km">{t("km_away", { d: post._km < 10 ? post._km.toFixed(1) : Math.round(post._km) })}</span>}
+          {eventVerb(post) && <span className="pill-time">{eventVerb(post)} <TimeAgo iso={eventAt(post)} /></span>}
+          {seen > 0 && post.status !== "home" && <span className="pill-seen">{t("card_seen", { n: seen })}</span>}
+        </div>
         <div className="pc-meta">
           <span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" /><circle cx="12" cy="10" r="2.2" /></svg>
             {areaName(post.area)}
           </span>
-          {eventVerb(post) && (
-            <span>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2" /><path d="M4 10h16M9 3v4M15 3v4" /></svg>
-              {eventVerb(post)} <TimeAgo iso={eventAt(post)} />
-            </span>
-          )}
         </div>
         {post.reward && post.status === "lost" && <div className="pc-reward">{t("card_reward", { r: "" }).trim()} <Tr>{post.reward}</Tr></div>}
       </div>

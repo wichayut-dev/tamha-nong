@@ -9,6 +9,7 @@ import SetupNotice from "@/components/SetupNotice";
 import { isConfigured, listPosts, subscribePosts } from "@/lib/supabase";
 import { AREAS, FUR, areaName, postBreed, speciesGroup, furName, isSample } from "@/lib/data";
 import { t } from "@/lib/i18n";
+import { distanceKm } from "@/lib/match";
 
 // แยกกลุ่มสัตว์สำหรับปุ่มกรอง: กระต่าย/นก มาจากชนิด "อื่นๆ" ที่พิมพ์ชื่อสัตว์ไว้
 export default function FeedPage() {
@@ -46,6 +47,20 @@ export default function FeedPage() {
     return c;
   }, [posts]);
 
+  // ตำแหน่งของผู้ใช้ (กด "ใกล้ฉัน" ครั้งเดียว จำไว้ในเครื่อง) ใช้บอกระยะทางและเรียงจากใกล้ไปไกล
+  const [me, setMe] = useState(null);
+  const [locBusy, setLocBusy] = useState(false);
+  useEffect(() => { try { const v = JSON.parse(localStorage.getItem("tamha-me") || "null"); if (v?.lat) setMe(v); } catch {} }, []);
+  const findMe = () => {
+    if (me) { setMe(null); try { localStorage.removeItem("tamha-me"); } catch {} return; }
+    if (!navigator.geolocation) return;
+    setLocBusy(true);
+    navigator.geolocation.getCurrentPosition(
+      (g) => { const v = { lat: g.coords.latitude, lng: g.coords.longitude }; setMe(v); setLocBusy(false); try { localStorage.setItem("tamha-me", JSON.stringify(v)); } catch {} },
+      () => setLocBusy(false),
+      { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
+  };
+
   const shown = useMemo(() => {
     if (!posts) return [];
     const s = q.trim().toLowerCase();
@@ -55,8 +70,9 @@ export default function FeedPage() {
         (species === "all" || speciesGroup(p) === species) &&
         (area === "all" || p.area === area) &&
         (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other, postBreed(p), p.breed, t("species." + p.species), p.species, FUR[p.fur]?.[0], furName(p.fur)].join(" ").toLowerCase().includes(s))
-    );
-  }, [posts, status, species, area, q]);
+    ).map((p) => (me ? { ...p, _km: distanceKm(me, p) } : p))
+     .sort((a, b) => (me ? (a._km ?? 1e9) - (b._km ?? 1e9) : 0));
+  }, [posts, status, species, area, q, me]);
 
   if (!isConfigured) return <SetupNotice />;
 
@@ -163,7 +179,13 @@ export default function FeedPage() {
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg>
             {t("latest")}
           </h2>
-          <span className="meta">{posts ? t("n_posts", { n: shown.length }) : t("loading")}</span>
+          <span className="x-head-r">
+            <button type="button" className={`near-btn${me ? " on" : ""}`} onClick={findMe} disabled={locBusy} aria-pressed={!!me}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7" /></svg>
+              {locBusy ? t("near_finding") : me ? t("near_on") : t("near_me")}
+            </button>
+            <span className="meta">{posts ? t("n_posts", { n: shown.length }) : t("loading")}</span>
+          </span>
         </div>
 
         {error && <div className="notice error">{t("load_fail", { e: error })} <button className="btn small" onClick={load}>{t("retry")}</button></div>}
