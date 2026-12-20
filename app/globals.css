@@ -1648,3 +1648,4 @@ select option, select optgroup, .x-select option { background: var(--surface) !i
   .h-side { order: -1; }
   .x-map .hm-map { height: 180px !important; }
 }
+.aa-all { font-weight: 700; border-color: var(--accent) !important; }

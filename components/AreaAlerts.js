@@ -45,7 +45,7 @@ export default function AreaAlerts() {
         </svg>
         <p>
           {saved.length
-            ? t("aa_on", { areas: saved.map(areaName).join(", ") })
+            ? t("aa_on", { areas: saved.length === Object.keys(AREAS).length ? t("aa_whole") : saved.map(areaName).join(", ") })
             : t("aa_title")}
         </p>
         {!open && support === "ok" && (
@@ -59,6 +59,10 @@ export default function AreaAlerts() {
       {open && (
         <div className="aa-pick">
           <div className="aa-areas" role="group" aria-label={t("aa_pick")}>
+            <button type="button" className="chip aa-all" aria-pressed={pick.length === Object.keys(AREAS).length}
+              onClick={() => setPick((p) => (p.length === Object.keys(AREAS).length ? [] : Object.keys(AREAS)))}>
+              {t("aa_all")}
+            </button>
             {Object.keys(AREAS).map((k) => (
               <button key={k} type="button" className="chip" aria-pressed={pick.includes(k)} onClick={() => toggle(k)}>
                 {areaName(k)}
