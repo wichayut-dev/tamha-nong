@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Bell } from "./Notifications";
 import { LangSwitch } from "./LangProvider";
 import { t } from "@/lib/i18n";
@@ -21,10 +22,22 @@ const I = {
   found: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11Z" /></svg>,
 };
 
+// ถ้าอยู่หน้าลงประกาศอยู่แล้ว ลิงก์จะไม่โหลดหน้าใหม่ จึงบอกหน้าฟอร์มให้สลับประเภทเอง
+const pickType = (type) => { try { window.dispatchEvent(new CustomEvent("tamha:post-type", { detail: type })); } catch {} };
+
 export default function Header() {
   const path = usePathname();
   const isAdmin = path.startsWith("/admin");
   const cur = (href) => (path === href ? "page" : undefined);
+  // ไฮไลต์เมนูแจ้งหาย/แจ้งพบตามประเภทที่กำลังกรอกอยู่ในหน้าลงประกาศ
+  const [ptype, setPtype] = useState(null);
+  useEffect(() => {
+    if (path !== "/new") return setPtype(null);
+    setPtype(new URLSearchParams(window.location.search).get("type") === "found" ? "found" : "lost");
+    const on = (e) => setPtype(e.detail);
+    window.addEventListener("tamha:post-type", on);
+    return () => window.removeEventListener("tamha:post-type", on);
+  }, [path]);
   return (
     <header className="top">
       <div className="wrap">
@@ -41,8 +54,8 @@ export default function Header() {
           <nav className="nav" aria-label={t("nav_main")}>
             <Link href="/" aria-current={cur("/")}>{I.home}{t("nav_posts")}</Link>
             <Link href="/map" aria-current={cur("/map")}>{I.map}{t("nav_map")}</Link>
-            <Link href="/new?type=lost" className="nav-lost">{I.lost}{t("cta_lost_t")}</Link>
-            <Link href="/new?type=found" className="nav-found">{I.found}{t("cta_found_t")}</Link>
+            <Link href="/new?type=lost" className="nav-lost" aria-current={ptype === "lost" ? "page" : undefined} onClick={() => pickType("lost")}>{I.lost}{t("cta_lost_t")}</Link>
+            <Link href="/new?type=found" className="nav-found" aria-current={ptype === "found" ? "page" : undefined} onClick={() => pickType("found")}>{I.found}{t("cta_found_t")}</Link>
           </nav>
         )}
         {!isAdmin && <div className="top-tools"><ThemeToggle /><LangSwitch /><Bell /></div>}

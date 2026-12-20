@@ -57,6 +57,13 @@ export default function NewPostPage() {
   const [bad, setBad] = useState(""); // id ของช่องบังคับที่ยังไม่ได้กรอก
   const [step, setStep] = useState(""); // ข้อความสถานะระหว่างบันทึก
 
+  // กดเมนู "แจ้งสัตว์เลี้ยงหาย/แจ้งพบสัตว์เลี้ยง" ขณะอยู่หน้านี้ ให้สลับประเภทตาม
+  useEffect(() => {
+    const on = (e) => { if (e.detail === "lost" || e.detail === "found") { setF((s) => ({ ...s, status: e.detail })); window.scrollTo({ top: 0, behavior: "smooth" }); } };
+    window.addEventListener("tamha:post-type", on);
+    return () => window.removeEventListener("tamha:post-type", on);
+  }, []);
+
   // เลือกประเภทจากปุ่มหน้าแรก และเติมข้อมูลติดต่อที่เคยกรอกไว้
   useEffect(() => {
     const type = new URLSearchParams(window.location.search).get("type");

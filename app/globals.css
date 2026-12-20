@@ -1610,3 +1610,6 @@ select option, select optgroup, .x-select option { background: var(--surface) !i
 :root[data-theme="dark"] select, :root[data-theme="dark"] input, :root[data-theme="dark"] textarea { color-scheme: dark; }
 .lang-menu .lang-opt { color: var(--ink) !important; background: transparent; }
 .lang-menu .lang-opt:hover, .lang-menu .lang-opt[aria-selected="true"], .lang-menu .lang-opt[aria-checked="true"] { background: var(--accent-soft) !important; }
+.top .nav a.nav-lost[aria-current="page"] { background: linear-gradient(90deg, #f0607a, #e9465f) !important; color: #fff !important; }
+.top .nav a.nav-found[aria-current="page"] { background: linear-gradient(90deg, #36bd72, #26a65f) !important; color: #fff !important; }
+.top .nav a.nav-lost[aria-current="page"] svg, .top .nav a.nav-found[aria-current="page"] svg { color: #fff !important; }
