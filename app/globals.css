@@ -1756,3 +1756,12 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 .h-alerts .area-alerts { padding: 8px 12px !important; min-height: 0 !important; }
 .h-alerts .area-alerts p { margin: 0 !important; font-size: 13.5px; }
 .nav a.nav-lost, .nav a.nav-found { display: none !important; }
+
+/* v34 ฉากทะเลภูเก็ตกลางคืนเป็นพื้นหลังแบนเนอร์ (โหมดมืด) */
+:root[data-theme="dark"] .h-banner {
+  background:
+    linear-gradient(90deg, rgba(8,20,40,.35) 0%, rgba(8,20,40,.15) 40%, rgba(8,20,40,.15) 60%, rgba(8,20,40,.35) 100%),
+    url("/banner-night.webp") center 22% / cover no-repeat, #0f2c4f !important;
+}
+:root[data-theme="dark"] .h-banner .h-sea { display: none; }
+@media (max-width: 600px) { :root[data-theme="dark"] .h-banner { background-position: center, 55% 40%, 0 0 !important; } }
