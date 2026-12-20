@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Tr from "./Tr";
 import { PetPhoto } from "./PetAvatar";
-import { STATUS, thumbPhoto, areaName, eventAt, eventVerb, isSample, petTitle, lineUrl } from "@/lib/data";
+import { STATUS, thumbPhoto, areaName, eventAt, eventVerb, isSample, petTitle, lineUrl, rewardText } from "@/lib/data";
 import TimeAgo from "./TimeAgo";
 import { t } from "@/lib/i18n";
 
@@ -32,7 +32,7 @@ export default function PetCard({ post }) {
             {areaName(post.area)}
           </span>
         </div>
-        {post.reward && post.status === "lost" && <div className="pc-reward">{t("card_reward", { r: "" }).trim()} <Tr>{post.reward}</Tr></div>}
+        {post.reward && post.status === "lost" && <div className="pc-reward">{t("card_reward", { r: "" }).trim()} <Tr>{rewardText(post.reward)}</Tr></div>}
       </div>
       <div className="pc-foot">
         <a className="pc-phone" href={`tel:${post.phone}`}>

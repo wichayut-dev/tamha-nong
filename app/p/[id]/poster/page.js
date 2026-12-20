@@ -5,7 +5,7 @@ import Tr from "@/components/Tr";
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import { getPost } from "@/lib/supabase";
-import { areaName, cleanDesc, eventAt, fullDateTime, petTitle, safePhoto, speciesName } from "@/lib/data";
+import { areaName, cleanDesc, eventAt, fullDateTime, petTitle, safePhoto, speciesName, rewardText } from "@/lib/data";
 import { t } from "@/lib/i18n";
 
 function loadQr() {
@@ -153,7 +153,7 @@ export default function Poster() {
             <li><b>{t("ps_when")}</b> {fullDateTime(eventAt(p))}</li>
             {p.description && <li className="ps-desc"><Tr>{cleanDesc(p)}</Tr></li>}
           </ul>
-          {p.reward && lost && <div className="ps-reward">{t("ps_reward", { r: "" }).trim()} <Tr>{p.reward}</Tr></div>}
+          {p.reward && lost && <div className="ps-reward">{t("ps_reward", { r: "" }).trim()} <Tr>{rewardText(p.reward)}</Tr></div>}
         </div>
         <footer className="ps-foot">
           <div className="ps-call">

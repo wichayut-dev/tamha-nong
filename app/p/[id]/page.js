@@ -10,7 +10,7 @@ import WhenPicker, { toLocalInput } from "@/components/WhenPicker";
 import SetupNotice from "@/components/SetupNotice";
 import { useToast } from "@/components/Toast";
 import { addSighting, deletePost, getPost, isConfigured, markHome, reportPost, subscribePosts, uploadPhoto } from "@/lib/supabase";
-import { AREAS, STATUS, postBreed, areaName, eventAt, eventVerb, furName, fullDateTime, isSample, cleanDesc, seenAt, getToken, gmapsAreaUrl, gmapsUrl, nearestArea, petTitle, safePhoto, speciesName, lineUrl } from "@/lib/data";
+import { AREAS, STATUS, postBreed, areaName, eventAt, eventVerb, furName, fullDateTime, isSample, cleanDesc, seenAt, getToken, gmapsAreaUrl, gmapsUrl, nearestArea, petTitle, safePhoto, speciesName, lineUrl, rewardText } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { checkPhoto } from "@/lib/photo-check";
 import TimeAgo from "@/components/TimeAgo";
@@ -210,7 +210,7 @@ export default function PostPage() {
               <dt>{t("f_area")}</dt><dd>{areaName(post.area)}</dd>
               {eventVerb(post) && <><dt>{t(post.status === "found" ? "f_when_found" : "f_when_lost")}</dt><dd>{fullDateTime(eventAt(post))}</dd></>}
               <dt>{t("f_posted")}</dt><dd>{fullDateTime(post.created_at)}</dd>
-              {post.reward && <><dt>{t("f_reward")}</dt><dd style={{ color: "var(--lost)" }}><Tr>{post.reward}</Tr></dd></>}
+              {post.reward && <><dt>{t("f_reward")}</dt><dd style={{ color: "var(--lost)" }}><Tr>{rewardText(post.reward)}</Tr></dd></>}
             </dl>
             <a className="btn gmaps" href={gmapsUrl(post.lat, post.lng)} target="_blank" rel="noopener noreferrer">
               <GmapsIcon /> {t(post.status === "found" ? "nav_to_found" : "nav_to_lost")}

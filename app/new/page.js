@@ -161,7 +161,7 @@ export default function NewPostPage() {
   if (pending) return (
     <section className="form-page pending-page">
       <h2 className="page-title">{t("pending_title")}</h2>
-      <p>{t("pending_body")}</p>
+      <p>{t(photoReview === "ok" || !photo ? "pending_body_other" : "pending_body")}</p>
       <p className="meta">{t("pending_note")}</p>
       <a className="btn" href="/">{t("back_home")}</a>
     </section>
