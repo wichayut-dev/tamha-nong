@@ -23,6 +23,7 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - **No accounts.** Posting should take a minute while you are worried. Each post gets a random edit token that stays in the owner's browser; only its hash is stored.
 - **The browser never writes to tables directly.** Row Level Security blocks it, and every write goes through a database function with rate limits.
 - **Phone alerts without a library.** Web Push encryption (RFC 8291) and VAPID signing (RFC 8292) are written with `node:crypto` and checked against the RFC test vector.
+- **Photo check in the browser, review on the server.** Before upload, TensorFlow.js runs MobileNet on six views of the photo and checks that the chosen species (dog or cat) is clearly in it. The browser's verdict is only a hint: the database hides any post whose photo did not pass until an admin approves it, so a modified client cannot skip the review.
 
 ## Features
 
@@ -37,7 +38,14 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - Admin page: edit, hide, delete, review reports, export CSV
 - Installable on phones as a PWA
 - 4 languages: Thai, English, 中文, Русский. Text people type in their posts (pet name, description, reward) is machine-translated with the free MyMemory API and cached in the browser
-- Home page designed as a community notice board: posts look like paper flyers with tape and tear-off phone tabs; the counters only count real posts, not samples
+- Light and dark mode, with a theme toggle that remembers your choice
+- Photo check: TensorFlow.js + MobileNet in the browser flags photos that are not a dog or cat (drawings, people, objects); those posts wait for admin approval, and the admin gets a phone alert
+- Area alerts: pick the areas you care about (or the whole island) and get a phone alert when a pet goes missing or is found there
+- Automatic matching: each new lost or found post is compared with open posts of the opposite type (species, colour, area or distance, date), and likely matches get a phone alert
+- Breed picker (32 dog and cat breeds), required fields checked both in the form and in the database
+- Search by name, species, breed, colour or area; filter by species, area and status
+- Small thumbnails are generated in the browser for the home page, cutting image traffic about 15–20× for phone photos
+- Save the poster as an image on phones (share sheet), where printing to PDF is not available
 
 **Tech stack:** Next.js 15 · React 19 · Supabase (PostgreSQL, Storage, Realtime, Auth) · Leaflet + OpenStreetMap · Vercel
 
@@ -99,6 +107,7 @@ public/         icons and sample images
 
 ## Roadmap
 
-- Alerts when a pet goes missing near you
+- Recover edit rights for a post from another device (secret link)
+- Ask owners "found yet?" after a week and close stale posts
+- LINE contact button on cards
 - CAPTCHA (Cloudflare Turnstile)
-
