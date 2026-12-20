@@ -1681,3 +1681,27 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 .photo > img { position: relative; z-index: 1; width: 100% !important; height: auto !important; max-height: 78vh; object-fit: contain !important; aspect-ratio: auto !important; }
 :root[data-theme="dark"] .photo:has(> .pc-blur) { background: #0f1e33; }
 @media (max-width: 600px) { .pc-photo { aspect-ratio: auto !important; min-height: 150px; } .photo > img { max-height: 70vh; } }
+
+/* v28 การ์ดเต็มแถว / แบนเนอร์เน้นตัวเลข / ชิปเป็นไอคอนเส้น / ตัวอักษรรองชัดขึ้นในโหมดมืด */
+.x-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important; }
+.x-grid > * { max-width: 360px; }
+.h-title .h-w { display: inline-block !important; white-space: nowrap; font-size: 1em !important; color: inherit !important; margin-inline: .14em; }
+.h-title { font-size: clamp(26px, 2.1vw, 38px) !important; line-height: 1.15 !important; text-wrap: wrap; }
+.h-nums { list-style: none; margin: 18px auto 0; padding: 0; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+.h-nums li { min-width: 96px; padding: 8px 16px 9px; background: rgba(255,255,255,.92); color: var(--ink); text-align: center; box-shadow: 0 4px 12px rgba(20,50,95,.14); }
+.h-nums b { display: block; font-family: var(--font-display), sans-serif; font-size: 34px; font-weight: 600; line-height: 1.05; color: var(--accent); }
+.h-nums li:nth-child(1) b { color: #e9465f; } .h-nums li:nth-child(2) b { color: #1f9d58; }
+.h-nums span { font-size: 14px; font-weight: 600; }
+:root[data-theme="dark"] .h-nums li { background: rgba(8,22,42,.72); color: #e4eefb; box-shadow: none; border: 1px solid rgba(255,255,255,.16); }
+:root[data-theme="dark"] .h-nums li:nth-child(1) b { color: #ff8195; } :root[data-theme="dark"] .h-nums li:nth-child(2) b { color: #55d98f; } :root[data-theme="dark"] .h-nums li:nth-child(3) b { color: #7db8f7; }
+:root[data-theme="dark"] .h-title { color: #fff; text-shadow: 0 3px 14px rgba(0,0,0,.45); }
+.h-stat { font-size: 15px !important; font-weight: 600; }
+@media (max-width: 600px) { .h-nums { margin-top: 10px; gap: 6px; } .h-nums li { min-width: 0; flex: 1; padding: 6px 8px 7px; } .h-nums b { font-size: 24px; } .h-nums span { font-size: 12.5px; } .h-title { font-size: clamp(18px, 5.2vw, 24px) !important; } .h-island { opacity: .28; } }
+.h-chip .h-chip-ico, .h-chip.sp-all .h-chip-ico { background: var(--accent-soft) !important; color: var(--accent); font-size: 0; }
+.h-chip .h-chip-ico svg { width: 22px; height: 22px; }
+.h-chip.sp-all, .h-chip.sp-dog, .h-chip.sp-cat, .h-chip.sp-rabbit, .h-chip.sp-bird, .h-chip.sp-other { background: var(--surface); border-color: var(--line); }
+.h-chip[aria-pressed="true"] .h-chip-ico { color: #fff; background: rgba(255,255,255,.2) !important; }
+:root[data-theme="dark"] { --muted: #b4c6df; }
+:root[data-theme="dark"] .x-latest-head .meta, :root[data-theme="dark"] .pc-meta { color: #b9cae0; }
+:root[data-theme="dark"] .x-latest-head .meta { font-size: 14px; }
+@media (max-width: 600px) { .h-chip .h-chip-ico svg { width: 18px; height: 18px; } }
