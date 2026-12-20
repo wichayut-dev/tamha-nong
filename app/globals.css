@@ -1533,3 +1533,74 @@ input:focus, select:focus, textarea:focus { border-color: var(--accent) !importa
   .h-art { grid-column: 1; grid-row: 1; } .h-text { grid-column: 2; grid-row: 1; } .h-cta { grid-column: 4; grid-row: 1; position: relative; z-index: 1; }
 }
 @media (min-width: 1241px) { .h-banner { grid-template-columns: minmax(210px, .9fr) minmax(0, 1.25fr) auto minmax(220px, .85fr); } .h-island { height: 300px; margin: -30px -10px -30px -20px; } }
+
+/* ================================================================
+   v23 — ทุกอย่างเป็นสี่เหลี่ยม (มุมมนเล็กน้อย) / ปุ่มเลือกชนิดแบบการ์ตูน / ปุ่มมุมขวาบน / โหมดมืด
+   ================================================================ */
+.x-panel, .pcard, .form-page, .panel, .contact-card, .inline-form, .sheet, .kpi, .login, .notice, .place-photo, .poster-cta,
+.push-card, .bell-panel, .lang-menu, .matches, .x-empty, .drop, .picker-map, .submit-bar, .x-map .hm-map, .skeleton, .x-skel,
+.h-banner, .h-cta, .h-trust, .side-card, textarea { border-radius: 12px !important; }
+.x-go, .x-input, .x-select select, .x-pill, .pc-more, .nav a, .lang-btn, .bell, .theme-btn, .btn, .seg button, .chip, .h-chip, .h-btn,
+.x-map-head a, .h-stat, input:not([type=checkbox]):not([type=radio]), select, .tab .plus { border-radius: 8px !important; }
+.x-input input:not([type=checkbox]):not([type=radio]) { border-radius: 0 !important; }
+.pc-status, .pc-seen, .pc-sample { border-radius: 6px !important; }
+.h-chip-ico { border-radius: 6px !important; }
+.h-cta { transform: none; }
+
+/* ปุ่มเลือกชนิด: ไอคอนสัตว์สีสด พื้นปุ่มสีอ่อนตามชนิด */
+.h-chip { padding: 6px 16px 6px 6px; gap: 10px; border: 1px solid transparent; box-shadow: 0 2px 6px rgba(20,50,95,.06); }
+.h-chip-ico { width: 36px; height: 36px; font-size: 24px; line-height: 1; background: #fff !important; }
+.h-chip.sp-all { background: #e6f0fc; } .h-chip.sp-dog { background: #fdf1e4; } .h-chip.sp-cat { background: #eef1f6; }
+.h-chip.sp-rabbit { background: #fdeef1; } .h-chip.sp-bird { background: #ebf6e6; } .h-chip.sp-other { background: #fff2e2; }
+.h-chip:hover { border-color: #b9d5f2; }
+.h-chip[aria-pressed="true"] { background: var(--navy) !important; color: #fff; border-color: var(--navy); }
+.h-chip[aria-pressed="true"] .h-chip-ico { background: rgba(255,255,255,.18) !important; }
+
+/* ปุ่มโหมด / ภาษา / แจ้งเตือน */
+.theme-btn { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; }
+.theme-btn svg { width: 20px; height: 20px; }
+.theme-btn:hover, .lang-btn:hover, .bell:hover { border-color: var(--accent) !important; }
+@media (min-width: 1100px) {
+  .top-tools { position: fixed; top: 18px; right: 28px; z-index: 1100; margin: 0 !important; }
+  .h-search { max-width: min(640px, calc(100% - 200px)); }
+  .bell-panel { left: auto !important; right: 0 !important; }
+}
+
+/* ---------- โหมดมืด ---------- */
+:root[data-theme="dark"] {
+  --bg:#0b1626; --surface:#12223a; --surface2:#172a46; --line:#25405f; --ink:#e4eefb; --muted:#9bb2cf;
+  --accent:#4a9af0; --accent-2:#4a9af0; --accent-soft:#16304f; --navy:#dbe8fb; --glass:#12223a;
+  --sea:#4a9af0; --sea-soft:#16304f; --paper:#12223a; --paper-ink:#e4eefb;
+  --lost:#f2667c; --lost-soft:#3b1c26; --found:#3cc47a; --found-soft:#143526; --home:#5aa4f0; --home-soft:#16304f;
+  color-scheme: dark;
+}
+:root[data-theme="dark"] body { background: linear-gradient(180deg, #0d1c31 0, #0b1626 420px) !important; color: var(--ink); }
+:root[data-theme="dark"] :is(.top, .tabs, .x-panel, .pcard, .form-page, .panel, .contact-card, .push-card, .bell-panel, .lang-menu, .matches, .notice, .x-empty, .h-trust, .x-input, .theme-btn, .lang-btn, .bell, .btn, .seg button, .chip, .pc-more, .x-select select, input:not([type=checkbox]):not([type=radio]), select, textarea) {
+  background: var(--surface) !important; color: var(--ink) !important; border-color: var(--line) !important; box-shadow: none !important;
+}
+:root[data-theme="dark"] .x-input input:not([type=checkbox]):not([type=radio]) { background: transparent !important; }
+:root[data-theme="dark"] .x-select option, :root[data-theme="dark"] select option { background: #12223a; color: var(--ink); }
+:root[data-theme="dark"] .x-go { background: var(--accent) !important; color: #fff !important; }
+:root[data-theme="dark"] .nav a { color: var(--ink) !important; }
+:root[data-theme="dark"] .nav a[aria-current="page"] { color: #fff !important; }
+:root[data-theme="dark"] .h-banner { background: radial-gradient(120% 90% at 60% 40%, #1f4f84 0%, #173d68 50%, #0f2c4f 100%) !important; box-shadow: none; }
+:root[data-theme="dark"] .h-sea { opacity: .35; }
+:root[data-theme="dark"] .h-title { color: #fff; text-shadow: 0 4px 14px rgba(0,0,0,.4); }
+:root[data-theme="dark"] .h-title span { color: #7fbaff; }
+:root[data-theme="dark"] .h-tag { color: #dbe8fb; }
+:root[data-theme="dark"] .h-stat { background: rgba(255,255,255,.12); color: #dbe8fb; }
+:root[data-theme="dark"] .h-cta { background: #12223a; }
+:root[data-theme="dark"] .h-cta b { color: var(--ink); }
+:root[data-theme="dark"] .h-chip { background: var(--surface) !important; color: var(--ink); border-color: var(--line); }
+:root[data-theme="dark"] .h-chip-ico { background: #1c3352 !important; }
+:root[data-theme="dark"] .h-chip[aria-pressed="true"] { background: var(--accent) !important; color: #fff; border-color: var(--accent); }
+:root[data-theme="dark"] .side-card { background: linear-gradient(180deg, #16304f, #12223a); color: var(--ink); }
+:root[data-theme="dark"] .pc-photo { background: #0f1e33; }
+:root[data-theme="dark"] .pc-seen { background: #12223a; color: #ffd38a; }
+:root[data-theme="dark"] .pc-more { color: #9cc8ff !important; }
+:root[data-theme="dark"] .submit-bar { background: rgba(11,22,38,.96) !important; }
+:root[data-theme="dark"] .drop { background: var(--surface2) !important; border-color: var(--line) !important; }
+:root[data-theme="dark"] .seg button[aria-pressed="true"], :root[data-theme="dark"] .chip[aria-pressed="true"] { background: var(--accent-soft) !important; color: #9cc8ff !important; border-color: var(--accent) !important; }
+:root[data-theme="dark"] .x-map-head a { background: var(--accent-soft); color: #9cc8ff; }
+:root[data-theme="dark"] .hm-tiles, :root[data-theme="dark"] .leaflet-tile-pane { filter: brightness(.75) saturate(.8); }
+:root[data-theme="dark"] .tab .plus { border-color: var(--surface) !important; }

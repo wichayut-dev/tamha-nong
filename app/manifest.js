@@ -7,8 +7,8 @@ export default function manifest() {
     scope: "/",
     display: "standalone",
     orientation: "portrait",
-    background_color: "#061a1c",
-    theme_color: "#061a1c",
+    background_color: "#eef6fd",
+    theme_color: "#1e6fd0",
     lang: "th",
     categories: ["lifestyle", "social"],
     icons: [

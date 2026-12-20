@@ -25,13 +25,19 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#061a1c",
-  colorScheme: "dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#eef6fd" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b1626" },
+  ],
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="th" className={`${display.variable} ${body.variable}`}>
+    <html lang="th" className={`${display.variable} ${body.variable}`} suppressHydrationWarning>
+      <head>
+        {/* ตั้งโหมดสว่าง/มืดก่อนวาดหน้า กันหน้ากะพริบ */}
+        <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("tamha-theme");if(t!=="dark"&&t!=="light")t=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";document.documentElement.dataset.theme=t}catch(e){}` }} />
+      </head>
       <body>
         <LangProvider>
           <NotificationsProvider>

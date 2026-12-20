@@ -4,6 +4,7 @@ import { usePathname } from "next/navigation";
 import { Bell } from "./Notifications";
 import { LangSwitch } from "./LangProvider";
 import { t } from "@/lib/i18n";
+import ThemeToggle from "./ThemeToggle";
 
 // โลโก้ตัวการ์ตูนคนส่องกล้องตามหาน้อง (ไฟล์ public/logo-mark.png)
 export function Logo({ size = 44 }) {
@@ -44,7 +45,7 @@ export default function Header() {
             <Link href="/new?type=found" className="nav-found">{I.found}{t("cta_found_t")}</Link>
           </nav>
         )}
-        {!isAdmin && <div className="top-tools"><LangSwitch /><Bell /></div>}
+        {!isAdmin && <div className="top-tools"><ThemeToggle /><LangSwitch /><Bell /></div>}
         {!isAdmin && (
           <div className="side-card" aria-hidden="true">
             <b>{t("side_card")}</b>

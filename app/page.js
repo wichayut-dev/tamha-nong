@@ -10,6 +10,15 @@ import { isConfigured, listPosts, subscribePosts } from "@/lib/supabase";
 import { AREAS, FUR, areaName, breedName, furName, isSample } from "@/lib/data";
 import { t } from "@/lib/i18n";
 
+// แยกกลุ่มสัตว์สำหรับปุ่มกรอง: กระต่าย/นก มาจากชนิด "อื่นๆ" ที่พิมพ์ชื่อสัตว์ไว้
+const RABBIT_RE = /กระต่าย|rabbit|bunny|兔|кролик/i;
+const BIRD_RE = /นก|bird|parrot|鸟|птиц|попуга/i;
+function speciesGroup(p) {
+  if (p.species !== "other") return p.species;
+  const s = p.species_other || "";
+  return RABBIT_RE.test(s) ? "rabbit" : BIRD_RE.test(s) ? "bird" : "other";
+}
+
 export default function FeedPage() {
   const [posts, setPosts] = useState(null);
   const [error, setError] = useState(null);
@@ -50,7 +59,7 @@ export default function FeedPage() {
     return posts.filter(
       (p) =>
         (status === "all" || p.status === status) &&
-        (species === "all" || p.species === species) &&
+        (species === "all" || speciesGroup(p) === species) &&
         (area === "all" || p.area === area) &&
         (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other, breedName(p.species, p.breed), p.breed].join(" ").toLowerCase().includes(s))
     );
@@ -73,15 +82,10 @@ export default function FeedPage() {
   );
   const goResults = (e) => { e.preventDefault(); document.getElementById("board-title")?.scrollIntoView({ behavior: "smooth", block: "start" }); };
 
-  const spIcon = {
-    all: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg>,
-    dog: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M5 4c-1.7 0-3 2.5-3 5 0 1.3.8 2 1.8 2 .6 0 1.1-.2 1.4-.6C5.1 11 5 11.5 5 12c0 4 3.1 8 7 8s7-4 7-8c0-.5-.1-1-.2-1.6.3.4.8.6 1.4.6 1 0 1.8-.7 1.8-2 0-2.5-1.3-5-3-5-1.3 0-2.3.8-2.9 1.6A7.6 7.6 0 0 0 12 5c-1.1 0-2.2.2-3.1.6C8.3 4.8 7.3 4 5 4Zm4.5 8a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm5 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2ZM12 15c.8 0 1.5.4 1.5.9S12.8 17 12 17s-1.5-.6-1.5-1.1.7-.9 1.5-.9Z" /></svg>,
-    cat: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4 3l4.5 4h7L20 3v9a8 8 0 0 1-16 0Zm5.5 9a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm5 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2ZM12 15.2l-1.2 1h2.4Z" /></svg>,
-    other: <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 3c1.1 0 2 1.8 2 4v3.1a4 4 0 0 1 4 0V7c0-2.2.9-4 2-4s2 1.8 2 4v5.6A6 6 0 0 1 12 21a6 6 0 0 1-6-8.4V7c0-2.2.9-4 2-4Z" /></svg>,
-  };
+  const SP_EMOJI = { all: "🐾", dog: "🐶", cat: "🐱", rabbit: "🐰", bird: "🐦", other: "🐹" };
   const spChip = (value, label) => (
-    <button key={value} type="button" className="h-chip" aria-pressed={species === value} onClick={() => setSpecies(value)}>
-      <span className="h-chip-ico">{spIcon[value]}</span>{label}
+    <button key={value} type="button" className={`h-chip sp-${value}`} aria-pressed={species === value} onClick={() => setSpecies(value)}>
+      <span className="h-chip-ico" aria-hidden="true">{SP_EMOJI[value]}</span>{label}
     </button>
   );
 
@@ -130,7 +134,9 @@ export default function FeedPage() {
           {spChip("all", t("all"))}
           {spChip("dog", t("species.dog"))}
           {spChip("cat", t("species.cat"))}
-          {spChip("other", t("species.other"))}
+          {spChip("rabbit", t("sp_rabbit"))}
+          {spChip("bird", t("sp_bird"))}
+          {spChip("other", t("sp_other_more"))}
         </div>
         <div className="h-selects">
           {sel(area, setArea, [["all", t("all_areas")], ...Object.keys(AREAS).map((k) => [k, areaName(k)])], t("all_areas"))}
