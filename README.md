@@ -8,7 +8,7 @@ A lost-and-found pet board for Phuket. Post once, instead of copy-pasting into e
 
 ![Home page](docs/home.jpg)
 
-<img src="docs/home-mobile.jpg" alt="On a phone" width="300">
+<p><img src="docs/m-home.jpg" alt="Home" width="200"> <img src="docs/m-cards.jpg" alt="Posts" width="200"> <img src="docs/m-new.jpg" alt="Report" width="200"> <img src="docs/m-map.jpg" alt="Map" width="200"></p>
 
 | Report a pet | Map |
 |---|---|

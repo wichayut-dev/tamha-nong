@@ -8,7 +8,7 @@
 
 ![หน้าแรก](docs/home.jpg)
 
-<img src="docs/home-mobile.jpg" alt="บนมือถือ" width="300">
+<p><img src="docs/m-home.jpg" alt="หน้าแรก" width="200"> <img src="docs/m-cards.jpg" alt="ประกาศ" width="200"> <img src="docs/m-new.jpg" alt="ลงประกาศ" width="200"> <img src="docs/m-map.jpg" alt="แผนที่" width="200"></p>
 
 | ลงประกาศ | แผนที่ |
 |---|---|
