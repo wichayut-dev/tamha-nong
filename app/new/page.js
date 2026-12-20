@@ -26,6 +26,7 @@ export default function NewPostPage() {
   const [photo, setPhoto] = useState(null);
   // สถานะการตรวจรูป: checking = กำลังตรวจ, ok/warn/blocked = ผลตรวจ, unknown = ตรวจไม่ได้
   const [photoCheck, setPhotoCheck] = useState("");
+  const [photoDebug, setPhotoDebug] = useState(null);
   const [photoOk, setPhotoOk] = useState(false); // ผู้ใช้ยืนยันเองเมื่อระบบตรวจไม่ได้
   const [photoReview, setPhotoReview] = useState("");  // ผลตรวจที่จะส่งให้ฐานข้อมูล
   const [pending, setPending] = useState(false);       // ลงแล้วแต่รอผู้ดูแลตรวจรูป
@@ -48,6 +49,8 @@ export default function NewPostPage() {
       setPhotoReview(r === null ? "unknown" : r.verdict);
       setPhotoCheck(r === null ? "unknown" : r.verdict === "block" ? "blocked" : r.verdict);
       if (r && r.verdict !== "ok") setPhotoWarn(true);
+      // เปิด /new?debug=1 เพื่อดูคะแนนตรวจรูปแต่ละมุม (ใช้ปรับเกณฑ์)
+      if (r && typeof location !== "undefined" && /[?&]debug=1/.test(location.search)) setPhotoDebug(r);
     });
     return () => { alive = false; };
   }, [photo, f.species]);
@@ -187,6 +190,7 @@ export default function NewPostPage() {
         </div>
         {photoCheck === "checking" && <p className="photo-state" role="status">{t("photo_checking")}</p>}
         {photoCheck === "ok" && <p className="photo-state ok" role="status">{t("photo_ok")}</p>}
+        {photoDebug && <pre style={{ fontSize: 11, whiteSpace: "pre-wrap", margin: "8px 0" }}>{`${photoDebug.verdict} animal=${photoDebug.animal.toFixed(2)} species=${photoDebug.species.toFixed(2)} strong=${photoDebug.strong} detail=${photoDebug.detail}\n` + photoDebug.views.map((v) => v.join(",")).join(" | ")}</pre>}
         {photoWarn && <p className="photo-warn" role="status">{t(photoCheck === "blocked" ? "photo_blocked" : "photo_not_animal")}</p>}
         {(photoCheck === "unknown" || photoCheck === "warn") && (
           <label className="photo-confirm">
