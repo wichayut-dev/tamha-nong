@@ -1670,3 +1670,5 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 :root[data-theme="dark"] .btn.warm, :root[data-theme="dark"] .btn.warm.block { background: var(--lost) !important; color: #fff !important; border-color: var(--lost) !important; }
 :root[data-theme="dark"] .btn.primary { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
 :root[data-theme="dark"] .chip[aria-pressed="true"], :root[data-theme="dark"] .seg button[aria-pressed="true"] { background: #e4eefb !important; color: #0b1626 !important; border-color: #e4eefb !important; }
+/* มือถือ/แท็บเล็ตสั่งพิมพ์จากเว็บไม่ได้ ใช้ "บันทึกเป็นรูป" แทน */
+@media (pointer: coarse), (max-width: 760px) { .print-btn { display: none !important; } }

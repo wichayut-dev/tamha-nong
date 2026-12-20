@@ -114,7 +114,7 @@ export default function Poster() {
       <div className="poster-tools no-print">
         <Link href={`/p/${id}`} className="btn">{t("back_post")}</Link>
         <button className="btn primary" onClick={() => saveImage(id, setSaving)} disabled={saving}>{saving ? t("saving_img") : t("save_img")}</button>
-        <button className="btn" onClick={doPrint}>{t("print")}</button>
+        <button className="btn print-btn" onClick={doPrint}>{t("print")}</button>
       </div>
       {photo && (
         <div className="poster-fit no-print" role="group" aria-label={t("fit_aria")}>
