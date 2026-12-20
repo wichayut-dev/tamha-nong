@@ -12,6 +12,7 @@ import { useToast } from "@/components/Toast";
 import { addSighting, deletePost, getPost, isConfigured, markHome, reportPost, subscribePosts, uploadPhoto } from "@/lib/supabase";
 import { AREAS, STATUS, postBreed, areaName, eventAt, eventVerb, furName, fullDateTime, isSample, cleanDesc, seenAt, getToken, gmapsAreaUrl, gmapsUrl, nearestArea, petTitle, safePhoto, speciesName, lineUrl } from "@/lib/data";
 import { t } from "@/lib/i18n";
+import { checkPhoto } from "@/lib/photo-check";
 import TimeAgo from "@/components/TimeAgo";
 import PushToggle from "@/components/PushToggle";
 import MatchList from "@/components/MatchList";
@@ -33,6 +34,15 @@ export default function PostPage() {
   const [sArea, setSArea] = useState("town");
   const [sNote, setSNote] = useState("");
   const [sPhoto, setSPhoto] = useState(null);
+  const [sCheck, setSCheck] = useState(""); // "", checking, ok, warn, blocked
+  useEffect(() => {
+    if (!sPhoto?.preview || !post) return setSCheck("");
+    let alive = true;
+    setSCheck("checking");
+    Promise.race([checkPhoto(sPhoto.preview, post.species), new Promise((r) => setTimeout(() => r(null), 20000))])
+      .then((r) => { if (alive) setSCheck(!r ? "warn" : r.verdict === "block" ? "blocked" : r.verdict); });
+    return () => { alive = false; };
+  }, [sPhoto, post]);
   const [sLoc, setSLoc] = useState(null);
   const [sWhen, setSWhen] = useState(() => toLocalInput(new Date()));
   const [reason, setReason] = useState("");
@@ -76,11 +86,13 @@ export default function PostPage() {
   const submitSighting = (e) => {
     e.preventDefault();
     run(async () => {
+      if (sPhoto && sCheck === "blocked") throw new Error(t("photo_blocked"));
+      if (sPhoto && sCheck === "checking") throw new Error(t("photo_checking"));
       const url = sPhoto ? await uploadPhoto(sPhoto.blob) : null;
-      await addSighting(post.id, sArea, sNote.trim(), url, sLoc, new Date(sWhen).toISOString());
+      await addSighting(post.id, sArea, sNote.trim(), url, sLoc, new Date(sWhen).toISOString(), sPhoto ? sCheck || "unknown" : null);
       setPanel(null); setSNote(""); setSPhoto(null); setSLoc(null); setSWhen(toLocalInput(new Date()));
       await load();
-    }, sPhoto ? t("sight_sent_review") : t("sight_sent"));
+    }, sPhoto && sCheck !== "ok" ? t("sight_sent_review") : t("sight_sent"));
   };
 
   const submitReport = (e) => {
@@ -172,7 +184,11 @@ export default function PostPage() {
                 <input id="sNote" type="text" maxLength={120} value={sNote} onChange={(e) => setSNote(e.target.value)} />
               </label>
               <ImagePicker id="sPhoto" value={sPhoto} onChange={setSPhoto} label={t("attach_photo")} compact />
-              <button className="btn primary small" type="submit" disabled={busy}>{busy ? t("sending") : t("send")}</button>
+              {sCheck === "checking" && <p className="photo-state" role="status">{t("photo_checking")}</p>}
+              {sCheck === "ok" && <p className="photo-state ok" role="status">{t("photo_ok")}</p>}
+              {sCheck === "warn" && <p className="photo-warn" role="status">{t("sight_photo_warn")}</p>}
+              {sCheck === "blocked" && <p className="photo-warn" role="alert">{t("photo_blocked")}</p>}
+              <button className="btn primary small" type="submit" disabled={busy || sCheck === "checking" || sCheck === "blocked"}>{busy ? t("sending") : t("send")}</button>
             </form>
           )}
 
