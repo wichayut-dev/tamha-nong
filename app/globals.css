@@ -1229,3 +1229,35 @@ select option { background: #0c2a2d; color: var(--ink); }
 .btn.primary, .btn.sea, .btn.warm, button[type=submit].btn, .sticky-submit .btn, .form-page .btn:last-child[type=submit] { background: var(--accent) !important; color: var(--accent-ink) !important; border-color: var(--accent) !important; }
 .x-map .hm-map { height: 260px !important; flex: none; }
 @media (max-width: 860px) { .x-map .hm-map { height: 220px !important; } }
+
+/* v20.1 มือถือ: ตามภาพต้นแบบมือถือ — ค้นหาไม่มีกรอบ ตัวกรองเลื่อนข้าง การ์ดประกาศแนวนอน */
+@media (max-width: 600px) {
+  .x-hero { grid-template-columns: minmax(0, 46%) minmax(0, 1fr); gap: 10px 8px; padding: 10px 0 14px; }
+  .x-hero-art { max-width: 100%; }
+  .x-title { font-size: clamp(30px, 9.4vw, 40px); }
+  .x-tag { font-size: 13px; }
+  .x-cta-d { display: block; font-size: 12px; }
+  .x-cta-card b { font-size: 16.5px; }
+  .x-tools { gap: 14px; margin-bottom: 22px; }
+  .x-search { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; backdrop-filter: none; -webkit-backdrop-filter: none; gap: 12px; }
+  .x-tabs { display: none; }
+  .x-input { border-radius: 999px; background: rgba(255,255,255,.07); border-color: rgba(47,224,197,.25); }
+  .x-go { border-radius: 999px; }
+  .x-filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding: 2px 16px; }
+  .x-filters::-webkit-scrollbar { display: none; }
+  .x-filters > * { flex: none; }
+  .x-map { padding: 8px; border-radius: 20px; }
+  .x-map-head { font-size: 13px; padding: 4px 6px 0; }
+  .x-map .hm-map { height: 190px !important; }
+  .x-grid { grid-template-columns: 1fr; gap: 12px; }
+  .pcard { display: grid; grid-template-columns: 42% minmax(0, 1fr); grid-template-rows: 1fr auto; border-radius: 18px; }
+  .pc-photo { grid-row: 1 / 3; aspect-ratio: auto; min-height: 140px; }
+  .pc-body { padding: 12px 12px 2px; align-content: start; }
+  .pc-body h3 { font-size: 16px; }
+  .pc-body h3 a::after { inset: 0; }
+  .pc-foot { grid-column: 2; flex-direction: column; align-items: stretch; gap: 6px; padding: 4px 12px 12px; }
+  .pc-status { left: 8px; top: 8px; font-size: 12px; padding: 3px 10px; }
+  .pc-seen { left: 8px; bottom: 8px; }
+}
+@media (max-width: 360px) { .x-grid { grid-template-columns: 1fr; } }
+.x-input input, .x-input input:focus { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-inline: 0 !important; }
