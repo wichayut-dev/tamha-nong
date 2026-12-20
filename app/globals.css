@@ -1268,3 +1268,39 @@ select option { background: #0c2a2d; color: var(--ink); }
 .pc-blur { position: absolute; inset: -12px; background-size: cover; background-position: center; filter: blur(16px) brightness(.55) saturate(1.1); }
 .pc-status, .pc-seen, .pc-sample { z-index: 2; }
 @media (max-width: 600px) { .pc-photo { aspect-ratio: auto; min-height: 150px; } }
+
+/* ================================================================
+   v21 — เรียบและจริงจังขึ้น (คำติชม: ดูเป็น AI เกินไป)
+   มุมเหลี่ยม 4px ทั้งเว็บ / ไม่มีแสงเรือง ไม่มีกระจกเบลอ / พื้นสีทึบ เส้นขอบเทาเขียวบาง
+   ================================================================ */
+:root { --glass:#0b2326; --line:#21454a; --accent:#34cdb6; --accent-2:#34cdb6; --sea:#34cdb6; --found:#34cdb6; }
+body { background: #071a1d !important; }
+.x-panel, .x-cta-card, .pcard, .form-page, .panel, .facts, .contact-card, .inline-form, .sheet, .kpi, .login, .notice,
+.place-photo, .poster-cta, .push-card, .bell-panel, .lang-menu, .matches, .x-empty {
+  border-radius: 4px !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important;
+  background: var(--glass) !important; border: 1px solid var(--line) !important;
+}
+.facts { background: transparent !important; border: 0 !important; }
+.x-cta-card:hover, .pcard:hover { transform: none; border-color: var(--accent) !important; box-shadow: none !important; }
+.x-tab, .x-tab.on, .x-input, .x-go, .x-select select, .x-pill, .x-cta-btn, .pc-more, .pc-status, .pc-seen, .pc-sample,
+.nav a, .nav a.cta, .lang-btn, .bell, .btn, .seg button, input:not([type=checkbox]):not([type=radio]), select, textarea,
+.x-map .hm-map, .tab .plus, .skeleton, .pc-photo { border-radius: 4px !important; }
+.pc-photo { border-radius: 0 !important; }
+.x-go, .x-cta-btn, .nav a.cta, .tab .plus { box-shadow: none !important; }
+.x-go:hover, .nav a.cta:hover { background: #4fdcc6 !important; }
+.x-title, .x-title span { text-shadow: none !important; }
+.x-hero-art, .x-cta-ico, .x-cta-card.lost .x-cta-ico, .x-latest-head h2 svg, .logo-mark { filter: none !important; }
+.nav a[aria-current="page"]::after { box-shadow: none; left: 14px; right: 14px; }
+.x-cta-btn::after, .pc-more::after { content: "" !important; }
+.x-tag::before, .x-tag::after { content: "" !important; }
+.x-input:focus-within, input:focus, select:focus, textarea:focus { box-shadow: none !important; border-color: var(--accent) !important; }
+.pcard { background: var(--glass) !important; }
+.pc-blur { filter: blur(14px) brightness(.45) saturate(.9); }
+
+/* ช่องบังคับที่ยังไม่ได้กรอก */
+.f.bad select, select[aria-invalid="true"], input[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--lost) !important; }
+.bad-box { outline: 2px solid var(--lost); outline-offset: 3px; border-radius: 4px; }
+.x-input input:not([type=checkbox]):not([type=radio]) { background: transparent !important; border: 0 !important; box-shadow: none !important; padding-inline: 0 !important; }
+.drop, .drop img, .chip, .picker-map, .picker, .submit-bar, .when input, .x-skel, .mini-map, .hm-map, .token-box, .sight img, .pending-page { border-radius: 4px !important; }
+.drop { border-width: 1px !important; }
+.submit-bar { backdrop-filter: none !important; background: #071a1d !important; border-top: 1px solid var(--line); }

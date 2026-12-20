@@ -7,7 +7,7 @@ import ImagePicker from "@/components/ImagePicker";
 import WhenPicker, { toLocalInput } from "@/components/WhenPicker";
 import SetupNotice from "@/components/SetupNotice";
 import { createPost, isConfigured, uploadPhoto } from "@/lib/supabase";
-import { AREAS, FUR, areaName, furName, jitterAround, nearestArea, saveToken } from "@/lib/data";
+import { AREAS, FUR, areaName, furName, jitterAround, nearestArea, saveToken , BREEDS, breedName } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { checkPhoto } from "@/lib/photo-check";
 
@@ -20,7 +20,7 @@ export default function NewPostPage() {
   const router = useRouter();
   const [photoWarn, setPhotoWarn] = useState(false);
   const [f, setF] = useState({
-    status: "lost", species: "dog", species_other: "", name: "", fur: "golden", area: "town",
+    status: "lost", species: "dog", species_other: "", name: "", fur: "", area: "", breed: "",
     description: "", reward: "", contact_name: "", phone: "", line_id: "", happened_at: "",
   });
   const [photo, setPhoto] = useState(null);
@@ -54,6 +54,7 @@ export default function NewPostPage() {
   const [placePhoto, setPlacePhoto] = useState(null); // รูปสถานที่
   const [loc, setLoc] = useState(null); // หมุดที่ผู้ใช้ปัก
   const [err, setErr] = useState("");
+  const [bad, setBad] = useState(""); // id ของช่องบังคับที่ยังไม่ได้กรอก
   const [step, setStep] = useState(""); // ข้อความสถานะระหว่างบันทึก
 
   // เลือกประเภทจากปุ่มหน้าแรก และเติมข้อมูลติดต่อที่เคยกรอกไว้
@@ -77,11 +78,23 @@ export default function NewPostPage() {
   async function onSubmit(e) {
     e.preventDefault();
     setErr("");
-    if (!f.description.trim()) return setErr(t("err_desc"));
+    // ช่องบังคับ: เลื่อนไปที่ช่องที่ยังไม่ได้กรอก พร้อมกรอบแดง
+    const need = (id, key) => {
+      setBad(id);
+      const el = document.getElementById(id);
+      el?.scrollIntoView({ block: "center", behavior: "smooth" });
+      if (el && "focus" in el) setTimeout(() => el.focus({ preventScroll: true }), 350);
+      setErr(t(key));
+    };
+    setBad("");
+    if (f.status === "lost" && !photo) return need("photo", "err_photo_req");
+    if (!f.fur) return need("fur", "err_fur_req");
+    if (!f.area && !loc) return need("area", "err_area_req");
+    if (!f.description.trim()) return need("description", "err_desc");
     const when = new Date(f.happened_at);
     if (isNaN(when) || when.getTime() > Date.now() + 5 * 60000) return setErr(t(f.status === "lost" ? "err_future_lost" : "err_future_found"));
     if (f.line_id.trim() && !/^[A-Za-z0-9._@-]{1,40}$/.test(f.line_id.trim())) return setErr(t("err_line"));
-    if (!PHONE_RE.test(f.phone.trim())) return setErr(t("err_phone"));
+    if (!PHONE_RE.test(f.phone.trim())) return need("phone", "err_phone");
     try {
       if (photo) {
         setStep(t("step_check_photo"));
@@ -109,7 +122,7 @@ export default function NewPostPage() {
       if (placePhoto) { setStep(t("step_upload_place")); place_photo_url = await uploadPhoto(placePhoto.blob); }
       setStep(t("step_save"));
       const { id, edit_token, pending } = await createPost({
-        ...f, happened_at: when.toISOString(), ...(loc ?? jitterAround(f.area)),
+        ...f, breed: BREEDS[f.species]?.[f.breed] ? f.breed : null, happened_at: when.toISOString(), ...(loc ?? jitterAround(f.area)),
         photo_url, place_photo_url,
         photo_check: photo_url ? (photoReview || "unknown") : "none",
       });
@@ -159,8 +172,10 @@ export default function NewPostPage() {
       </section>
 
       <section className="panel">
-        <h3>{t("photos")}</h3>
-        <ImagePicker id="photo" value={photo} onChange={setPhoto} label={t("add_pet_photo")} />
+        <h3>{t("photos")} {f.status === "lost" ? <span className="req">*</span> : <span className="hint">{t("optional")}</span>}</h3>
+        <div className={bad === "photo" && !photo ? "bad-box" : undefined}>
+          <ImagePicker id="photo" value={photo} onChange={setPhoto} label={t("add_pet_photo")} />
+        </div>
         {photoCheck === "checking" && <p className="photo-state" role="status">{t("photo_checking")}</p>}
         {photoCheck === "ok" && <p className="photo-state ok" role="status">{t("photo_ok")}</p>}
         {photoWarn && <p className="photo-warn" role="status">{t(photoCheck === "blocked" ? "photo_blocked" : "photo_not_animal")}</p>}
@@ -179,12 +194,21 @@ export default function NewPostPage() {
           <label className="f">{t("pet_name")} <span className="hint">{t("pet_name_hint")}</span>
             <input id="name" type="text" maxLength={40} value={f.name} onChange={set("name")} />
           </label>
-          <label className="f">{t("color")}
-            <select id="fur" value={f.fur} onChange={set("fur")}>
+          <label className={`f${bad === "fur" ? " bad" : ""}`}>{t("color")} <span className="req">*</span>
+            <select id="fur" value={f.fur} onChange={(e) => { set("fur")(e); if (bad === "fur") setBad(""); }} aria-invalid={bad === "fur" || undefined}>
+              <option value="" disabled>{t("choose_color")}</option>
               {Object.entries(FUR).map(([k, v]) => <option key={k} value={k}>{furName(k)}</option>)}
             </select>
           </label>
         </div>
+        {BREEDS[f.species] && (
+          <label className="f">{t("breed")} <span className="hint">{t("breed_hint")}</span>
+            <select id="breed" value={BREEDS[f.species][f.breed] ? f.breed : ""} onChange={set("breed")}>
+              <option value="">{t("breed_unknown")}</option>
+              {Object.keys(BREEDS[f.species]).map((k) => <option key={k} value={k}>{breedName(f.species, k)}</option>)}
+            </select>
+          </label>
+        )}
         <div className="f-group">
           <span className="f-label">{t(f.status === "lost" ? "when_lost" : "when_found")}</span>
           <WhenPicker id="happened_at" value={f.happened_at} onChange={(v) => pick("happened_at", v)} />
@@ -199,13 +223,14 @@ export default function NewPostPage() {
           <span className="f-label">{t(f.status === "lost" ? "place_photo_lost" : "place_photo_found")} <span className="hint">{t("place_photo_hint")}</span></span>
           <ImagePicker id="place_photo" value={placePhoto} onChange={setPlacePhoto} label={t("take_place_photo")} compact />
         </div>
-        <label className="f">{t(f.status === "lost" ? "area_lost" : "area_found")} <span className="hint">{loc ? t("area_auto") : t("area_center")}</span>
-          <select id="area" value={f.area} onChange={set("area")}>
+        <label className={`f${bad === "area" ? " bad" : ""}`}>{t(f.status === "lost" ? "area_lost" : "area_found")} <span className="req">*</span> <span className="hint">{loc ? t("area_auto") : t("area_req_hint")}</span>
+          <select id="area" value={f.area} onChange={(e) => { set("area")(e); if (bad === "area") setBad(""); }} aria-invalid={bad === "area" || undefined}>
+            <option value="" disabled>{t("choose_area")}</option>
             {Object.keys(AREAS).map((k) => <option key={k} value={k}>{areaName(k)}</option>)}
           </select>
         </label>
         <label className="f">{t("features")} <span className="req">*</span> <span className="hint">{t(f.status === "lost" ? "features_hint_lost" : "features_hint_found")}</span>
-          <textarea id="description" maxLength={300} value={f.description} onChange={set("description")} />
+          <textarea id="description" maxLength={300} value={f.description} onChange={set("description")} aria-invalid={(bad === "description" && !f.description.trim()) || undefined} />
           <span className="hint" style={{ justifySelf: "end" }}>{f.description.length}/300</span>
         </label>
         {f.status === "lost" && (
@@ -222,7 +247,7 @@ export default function NewPostPage() {
             <input id="contact_name" type="text" maxLength={60} autoComplete="name" value={f.contact_name} onChange={set("contact_name")} />
           </label>
           <label className="f">{t("phone")} <span className="req">*</span>
-            <input id="phone" type="tel" placeholder="08x-xxx-xxxx" maxLength={15} autoComplete="tel" value={f.phone} onChange={set("phone")} />
+            <input id="phone" type="tel" placeholder="08x-xxx-xxxx" maxLength={15} autoComplete="tel" value={f.phone} onChange={set("phone")} aria-invalid={bad === "phone" || undefined} />
           </label>
         </div>
         <label className="f">LINE ID <span className="hint">{t("optional")}</span>

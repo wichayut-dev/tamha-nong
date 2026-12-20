@@ -7,7 +7,7 @@ import dynamic from "next/dynamic";
 const HeroMap = dynamic(() => import("@/components/HeroMap"), { ssr: false, loading: () => <div className="hm-map skeleton" /> });
 import SetupNotice from "@/components/SetupNotice";
 import { isConfigured, listPosts, subscribePosts } from "@/lib/supabase";
-import { AREAS, FUR, areaName, furName, isSample } from "@/lib/data";
+import { AREAS, FUR, areaName, breedName, furName, isSample } from "@/lib/data";
 import { t } from "@/lib/i18n";
 
 export default function FeedPage() {
@@ -52,7 +52,7 @@ export default function FeedPage() {
         (status === "all" || p.status === status) &&
         (species === "all" || p.species === species) &&
         (area === "all" || p.area === area) &&
-        (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other].join(" ").toLowerCase().includes(s))
+        (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other, breedName(p.species, p.breed), p.breed].join(" ").toLowerCase().includes(s))
     );
   }, [posts, status, species, area, q]);
 

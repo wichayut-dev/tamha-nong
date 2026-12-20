@@ -10,7 +10,7 @@ import WhenPicker, { toLocalInput } from "@/components/WhenPicker";
 import SetupNotice from "@/components/SetupNotice";
 import { useToast } from "@/components/Toast";
 import { addSighting, deletePost, getPost, isConfigured, markHome, reportPost, subscribePosts, uploadPhoto } from "@/lib/supabase";
-import { AREAS, STATUS, areaName, eventAt, eventVerb, furName, fullDateTime, isSample, cleanDesc, seenAt, getToken, gmapsAreaUrl, gmapsUrl, nearestArea, petTitle, safePhoto, speciesName } from "@/lib/data";
+import { AREAS, STATUS, breedName, areaName, eventAt, eventVerb, furName, fullDateTime, isSample, cleanDesc, seenAt, getToken, gmapsAreaUrl, gmapsUrl, nearestArea, petTitle, safePhoto, speciesName } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import TimeAgo from "@/components/TimeAgo";
 import PushToggle from "@/components/PushToggle";
@@ -188,6 +188,7 @@ export default function PostPage() {
           <section className="panel">
             <dl className="facts">
               <dt>{t("f_species")}</dt><dd>{speciesName(post)}</dd>
+              {breedName(post.species, post.breed) && <><dt>{t("breed")}</dt><dd>{breedName(post.species, post.breed)}</dd></>}
               <dt>{t("f_color")}</dt><dd>{furName(post.fur) || "-"}</dd>
               <dt>{t("f_area")}</dt><dd>{areaName(post.area)}</dd>
               {eventVerb(post) && <><dt>{t(post.status === "found" ? "f_when_found" : "f_when_lost")}</dt><dd>{fullDateTime(eventAt(post))}</dd></>}
