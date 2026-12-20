@@ -7,7 +7,7 @@ import ImagePicker from "@/components/ImagePicker";
 import WhenPicker, { toLocalInput } from "@/components/WhenPicker";
 import SetupNotice from "@/components/SetupNotice";
 import { createPost, isConfigured, uploadPhoto , uploadPhotoWithThumb } from "@/lib/supabase";
-import { AREAS, FUR, areaName, furName, jitterAround, nearestArea, saveToken , BREEDS, breedName , resizeImage } from "@/lib/data";
+import { AREAS, FUR, areaName, furName, jitterAround, nearestArea, saveToken , BREEDS, breedName, speciesGroup , resizeImage } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { checkPhoto } from "@/lib/photo-check";
 
@@ -135,7 +135,7 @@ export default function NewPostPage() {
       if (placePhoto) { setStep(t("step_upload_place")); place_photo_url = await uploadPhoto(placePhoto.blob); }
       setStep(t("step_save"));
       const { id, edit_token, pending } = await createPost({
-        ...f, breed: BREEDS[f.species]?.[f.breed] ? f.breed : null, happened_at: when.toISOString(), ...(loc ?? jitterAround(f.area)),
+        ...f, breed: BREEDS[speciesGroup(f)]?.[f.breed] ? f.breed : null, happened_at: when.toISOString(), ...(loc ?? jitterAround(f.area)),
         photo_url, place_photo_url,
         photo_check: photo_url ? (photoReview || "unknown") : "none",
       });
@@ -180,6 +180,12 @@ export default function NewPostPage() {
         {f.species === "other" && (
           <label className="f">{t("what_animal")} <span className="hint">{t("what_animal_hint")}</span>
             <input id="species_other" type="text" maxLength={30} value={f.species_other} onChange={set("species_other")} />
+            <span className="quick-sp">
+              {[["rabbit", t("sp_rabbit")], ["bird", t("sp_bird")]].map(([k, label]) => (
+                <button key={k} type="button" className={`chip sp-${k}`} aria-pressed={speciesGroup(f) === k}
+                  onClick={() => setF((v) => ({ ...v, species_other: label, breed: "" }))}>{label}</button>
+              ))}
+            </span>
           </label>
         )}
       </section>
@@ -215,11 +221,11 @@ export default function NewPostPage() {
             </select>
           </label>
         </div>
-        {BREEDS[f.species] && (
+        {BREEDS[speciesGroup(f)] && (
           <label className="f">{t("breed")} <span className="hint">{t("breed_hint")}</span>
-            <select id="breed" value={BREEDS[f.species][f.breed] ? f.breed : ""} onChange={set("breed")}>
+            <select id="breed" value={BREEDS[speciesGroup(f)][f.breed] ? f.breed : ""} onChange={set("breed")}>
               <option value="">{t("breed_unknown")}</option>
-              {Object.keys(BREEDS[f.species]).map((k) => <option key={k} value={k}>{breedName(f.species, k)}</option>)}
+              {Object.keys(BREEDS[speciesGroup(f)]).map((k) => <option key={k} value={k}>{breedName(speciesGroup(f), k)}</option>)}
             </select>
           </label>
         )}

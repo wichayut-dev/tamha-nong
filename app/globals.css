@@ -1713,3 +1713,24 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 .pc-line:hover, .line-btn:hover { filter: brightness(1.06); }
 @media (max-width: 600px) { .pc-line { justify-content: center; } }
 .pc-line { position: relative; z-index: 2; }
+
+/* v30 ชิปชนิดสัตว์มีสีของตัวเอง */
+.h-chip.sp-all { --sp: #1e6fd0; --sp-soft: #e4effc; }
+.h-chip.sp-dog { --sp: #d9700f; --sp-soft: #fdeedd; }
+.h-chip.sp-cat { --sp: #7d4fd1; --sp-soft: #efe8fc; }
+.h-chip.sp-rabbit { --sp: #d6427e; --sp-soft: #fce6ef; }
+.h-chip.sp-bird { --sp: #1d9653; --sp-soft: #e2f5e9; }
+.h-chip.sp-other { --sp: #0e8d9b; --sp-soft: #ddf3f5; }
+:root[data-theme="dark"] .h-chip.sp-all { --sp: #6fb0ff; --sp-soft: #183454; }
+:root[data-theme="dark"] .h-chip.sp-dog { --sp: #ffa552; --sp-soft: #3a2818; }
+:root[data-theme="dark"] .h-chip.sp-cat { --sp: #b592ff; --sp-soft: #2c2245; }
+:root[data-theme="dark"] .h-chip.sp-rabbit { --sp: #ff86b4; --sp-soft: #40202f; }
+:root[data-theme="dark"] .h-chip.sp-bird { --sp: #5fd88f; --sp-soft: #173a27; }
+:root[data-theme="dark"] .h-chip.sp-other { --sp: #5fd3df; --sp-soft: #163a3f; }
+.h-chip .h-chip-ico, .h-chip.sp-all .h-chip-ico { background: var(--sp-soft) !important; color: var(--sp) !important; }
+.h-chip:hover { border-color: var(--sp) !important; }
+.h-chip[aria-pressed="true"] { background: var(--sp) !important; border-color: var(--sp) !important; color: #fff !important; }
+:root[data-theme="dark"] .h-chip[aria-pressed="true"] { color: #0b1626 !important; }
+.h-chip[aria-pressed="true"] .h-chip-ico { background: rgba(255,255,255,.25) !important; color: inherit !important; }
+.quick-sp { display: flex; gap: 8px; margin-top: 8px; }
+:root[data-theme="dark"] .h-chip .h-chip-ico { background: var(--sp-soft) !important; color: var(--sp) !important; } :root[data-theme="dark"] .h-chip[aria-pressed="true"] .h-chip-ico { background: rgba(255,255,255,.3) !important; color: inherit !important; }

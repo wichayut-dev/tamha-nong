@@ -7,18 +7,10 @@ import dynamic from "next/dynamic";
 const HeroMap = dynamic(() => import("@/components/HeroMap"), { ssr: false, loading: () => <div className="hm-map skeleton" /> });
 import SetupNotice from "@/components/SetupNotice";
 import { isConfigured, listPosts, subscribePosts } from "@/lib/supabase";
-import { AREAS, FUR, areaName, breedName, furName, isSample } from "@/lib/data";
+import { AREAS, FUR, areaName, postBreed, speciesGroup, furName, isSample } from "@/lib/data";
 import { t } from "@/lib/i18n";
 
 // แยกกลุ่มสัตว์สำหรับปุ่มกรอง: กระต่าย/นก มาจากชนิด "อื่นๆ" ที่พิมพ์ชื่อสัตว์ไว้
-const RABBIT_RE = /กระต่าย|rabbit|bunny|兔|кролик/i;
-const BIRD_RE = /นก|bird|parrot|鸟|птиц|попуга/i;
-function speciesGroup(p) {
-  if (p.species !== "other") return p.species;
-  const s = p.species_other || "";
-  return RABBIT_RE.test(s) ? "rabbit" : BIRD_RE.test(s) ? "bird" : "other";
-}
-
 export default function FeedPage() {
   const [posts, setPosts] = useState(null);
   const [error, setError] = useState(null);
@@ -62,7 +54,7 @@ export default function FeedPage() {
         (status === "all" || p.status === status) &&
         (species === "all" || speciesGroup(p) === species) &&
         (area === "all" || p.area === area) &&
-        (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other, breedName(p.species, p.breed), p.breed, t("species." + p.species), p.species, FUR[p.fur]?.[0], furName(p.fur)].join(" ").toLowerCase().includes(s))
+        (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other, postBreed(p), p.breed, t("species." + p.species), p.species, FUR[p.fur]?.[0], furName(p.fur)].join(" ").toLowerCase().includes(s))
     );
   }, [posts, status, species, area, q]);
 
