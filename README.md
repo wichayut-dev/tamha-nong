@@ -6,11 +6,13 @@
 
 A lost-and-found pet board for Phuket. Post once, instead of copy-pasting into every Facebook group. The site opens in Thai and can be switched to English, Chinese or Russian for tourists and expats.
 
-![Home page](docs/home-board.jpg)
+![Home page](docs/home.jpg)
 
-| Post a report | Map | QR poster |
+<img src="docs/home-mobile.jpg" alt="On a phone" width="300">
+
+| Post a report | Map | Post page |
 |---|---|---|
-| ![Post a report](docs/new-post-v2.jpg) | ![Map](docs/map-v2.jpg) | ![Poster](docs/poster-v2.jpg) |
+| ![Post a report](docs/new-post.jpg) | ![Map](docs/map.jpg) | ![Post page](docs/detail.jpg) |
 
 ## Why I built this
 
