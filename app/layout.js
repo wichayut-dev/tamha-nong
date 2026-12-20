@@ -13,7 +13,7 @@ const SITE = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRO
 
 export const metadata = {
   metadataBase: new URL(SITE),
-  openGraph: { siteName: "ตามหาน้อง ภูเก็ต", locale: "th_TH", type: "website", images: [{ url: "/og.png", width: 1200, height: 630, alt: "ตามหาน้อง ภูเก็ต" }] },
+  openGraph: { siteName: "ตามหาน้อง ภูเก็ต", locale: "th_TH", type: "website", images: [{ url: "/og-v3.png", width: 1200, height: 630, alt: "ตามหาน้อง ภูเก็ต" }] },
   title: { default: "ตามหาน้อง ภูเก็ต", template: "%s | ตามหาน้อง ภูเก็ต" },
   description: "รวมประกาศสัตว์เลี้ยงหายและพบในภูเก็ตไว้ที่เดียว พร้อมแผนที่ แจ้งได้ทันทีไม่ต้องสมัครสมาชิก",
   applicationName: "ตามหาน้อง",
