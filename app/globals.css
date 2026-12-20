@@ -1765,3 +1765,12 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 }
 :root[data-theme="dark"] .h-banner .h-sea { display: none; }
 @media (max-width: 600px) { :root[data-theme="dark"] .h-banner { background-position: center, 55% 40%, 0 0 !important; } }
+
+/* v35 ฉากกลางวันสำหรับโหมดสว่าง */
+:root:not([data-theme="dark"]) .h-banner {
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,.32) 45%, rgba(255,255,255,.18) 100%),
+    url("/banner-day.webp") center 22% / cover no-repeat, #79c2ef !important;
+}
+:root:not([data-theme="dark"]) .h-banner .h-sea { display: none; }
+@media (max-width: 600px) { .h-banner { background-position: center, 55% 30%, 0 0 !important; } }
