@@ -50,6 +50,8 @@ export default function NewPostPage() {
       setPhotoCheck(r === null ? "unknown" : r.verdict === "block" ? "blocked" : r.verdict);
       if (r && r.verdict !== "ok") setPhotoWarn(true);
       // เปิด /new?debug=1 เพื่อดูคะแนนตรวจรูปแต่ละมุม (ใช้ปรับเกณฑ์)
+      if (r && /[?&]debug=1/.test(window.location.search)) setPhotoDebug(r);
+      // เปิด /new?debug=1 เพื่อดูคะแนนตรวจรูปแต่ละมุม (ใช้ปรับเกณฑ์)
       if (r && typeof location !== "undefined" && /[?&]debug=1/.test(location.search)) setPhotoDebug(r);
     });
     return () => { alive = false; };
