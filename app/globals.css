@@ -1630,3 +1630,21 @@ select option, select optgroup, .x-select option { background: var(--surface) !i
   .pc-photo { min-height: 0; aspect-ratio: 1 / 1; }
 }
 .h-chip.sp-all .h-chip-ico { background: #e6f0fc !important; }
+.h-alerts { margin: -6px 0 16px; max-width: 640px; }
+@media (max-width: 600px) {
+  .h-alerts { margin: -4px 0 12px; }
+  .h-banner { grid-template-columns: 30% minmax(0, 1fr); padding: 10px 12px 12px; gap: 6px 10px; }
+  .h-art { max-width: 110px; }
+  .h-title { font-size: 28px; }
+  .h-tag { display: none; }
+  .h-island { height: 52%; }
+  .h-cta { padding: 8px; gap: 6px; }
+  .h-cta b { display: none; }
+  .h-btn { padding: 9px 6px; font-size: 13.5px; }
+  .h-chips { flex-wrap: wrap !important; overflow: visible !important; margin-inline: 0 !important; padding: 0 !important; width: auto !important; gap: 6px; }
+  .h-chip { padding: 4px 10px 4px 4px; font-size: 13px; gap: 6px; }
+  .h-chip-ico { width: 26px; height: 26px; font-size: 17px; }
+  .h-main { display: flex; flex-direction: column; }
+  .h-side { order: -1; }
+  .x-map .hm-map { height: 180px !important; }
+}

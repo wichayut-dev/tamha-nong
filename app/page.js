@@ -61,7 +61,7 @@ export default function FeedPage() {
         (status === "all" || p.status === status) &&
         (species === "all" || speciesGroup(p) === species) &&
         (area === "all" || p.area === area) &&
-        (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other, breedName(p.species, p.breed), p.breed].join(" ").toLowerCase().includes(s))
+        (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other, breedName(p.species, p.breed), p.breed, t("species." + p.species), p.species, FUR[p.fur]?.[0], furName(p.fur)].join(" ").toLowerCase().includes(s))
     );
   }, [posts, status, species, area, q]);
 
@@ -98,6 +98,8 @@ export default function FeedPage() {
         </div>
         <button type="submit" className="x-go">{t("btn_search")}</button>
       </form>
+
+      <div className="h-alerts"><AreaAlerts /></div>
 
       <section className="h-banner">
         <svg className="h-sea" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
@@ -183,7 +185,6 @@ export default function FeedPage() {
           <HeroMap posts={posts} />
           <div className="hb-legend"><span><i className="lost" />{t("status.lost")}</span><span><i className="found" />{t("status.found")}</span><span><i className="ring" />{t("legend_new")}</span></div>
         </div>
-        <AreaAlerts />
       </aside>
       </div>
 
