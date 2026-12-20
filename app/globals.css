@@ -1617,3 +1617,16 @@ select option, select optgroup, .x-select option { background: var(--surface) !i
 /* v24 — มุมเหลี่ยมทั้งหมด ไม่มีโค้ง (ยกเว้นจุด/หมุดบนแผนที่ที่ต้องกลม) */
 *:not(.hm-pin):not(.hm-pin *):not(.pin-dot):not(.seen-dot):not(.hb-legend i):not(.badge):not(.tab .plus):not(.leaflet-marker-icon *):not(input[type=radio]):not(input[type=checkbox]) { border-radius: 0 !important; }
 .h-chip-ico { border-radius: 0 !important; }
+@media (max-width: 1099px) {
+  .wordmark h1 { white-space: nowrap; font-size: 20px !important; }
+  .wordmark small { font-size: 12px !important; }
+  .brand .logo-mark { height: 40px !important; }
+  .top-tools { gap: 6px; }
+  .theme-btn, .bell { width: 38px; height: 38px; }
+}
+@media (max-width: 600px) {
+  .pcard { grid-template-rows: auto 1fr; }
+  .pc-body { gap: 4px; }
+  .pc-photo { min-height: 0; aspect-ratio: 1 / 1; }
+}
+.h-chip.sp-all .h-chip-ico { background: #e6f0fc !important; }
