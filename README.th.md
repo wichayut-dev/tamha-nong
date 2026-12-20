@@ -10,9 +10,9 @@
 
 <img src="docs/home-mobile.jpg" alt="บนมือถือ" width="300">
 
-| ลงประกาศ | แผนที่ | หน้าประกาศ |
+| แจ้งน้องหาย | แจ้งเจอน้อง | แผนที่ |
 |---|---|---|
-| ![ลงประกาศ](docs/new-post.jpg) | ![แผนที่](docs/map.jpg) | ![หน้าประกาศ](docs/detail.jpg) |
+| ![แจ้งน้องหาย](docs/new-post.jpg) | ![แจ้งเจอน้อง](docs/new-found.jpg) | ![แผนที่](docs/map.jpg) |
 
 ## ทำไมถึงทำเว็บนี้
 
