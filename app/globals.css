@@ -1613,3 +1613,7 @@ select option, select optgroup, .x-select option { background: var(--surface) !i
 .top .nav a.nav-lost[aria-current="page"] { background: linear-gradient(90deg, #f0607a, #e9465f) !important; color: #fff !important; }
 .top .nav a.nav-found[aria-current="page"] { background: linear-gradient(90deg, #36bd72, #26a65f) !important; color: #fff !important; }
 .top .nav a.nav-lost[aria-current="page"] svg, .top .nav a.nav-found[aria-current="page"] svg { color: #fff !important; }
+
+/* v24 — มุมเหลี่ยมทั้งหมด ไม่มีโค้ง (ยกเว้นจุด/หมุดบนแผนที่ที่ต้องกลม) */
+*:not(.hm-pin):not(.hm-pin *):not(.pin-dot):not(.seen-dot):not(.hb-legend i):not(.badge):not(.tab .plus):not(.leaflet-marker-icon *):not(input[type=radio]):not(input[type=checkbox]) { border-radius: 0 !important; }
+.h-chip-ico { border-radius: 0 !important; }
