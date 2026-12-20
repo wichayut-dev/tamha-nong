@@ -1740,3 +1740,8 @@ button, .btn, a.h-btn, .x-go, .h-chip, .chip, .seg button, .pc-more, .nav a, .ta
 .bi-th { position: relative; width: 44px; height: 44px; background: var(--surface2); }
 .bi-th img, .bi-th > :first-child { width: 44px !important; height: 44px !important; object-fit: cover; display: block; }
 .bi-th .dot { position: absolute; right: -3px; bottom: -3px; width: 12px; height: 12px; border: 2px solid var(--surface); }
+
+/* v32 ไอคอนการ์ตูนในชิปชนิดสัตว์ */
+.h-chip .h-chip-ico img { width: 34px; height: 34px; object-fit: contain; display: block; }
+.h-chip:not(.sp-all) .h-chip-ico { overflow: visible; }
+@media (max-width: 600px) { .h-chip .h-chip-ico img { width: 28px; height: 28px; } }

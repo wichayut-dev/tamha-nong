@@ -77,11 +77,11 @@ export default function FeedPage() {
 
   const SP_ICON = {
     all: <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg>,
-    dog: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M8 6h8c1.7 0 3 1.3 3 3v3.5c0 3-3 5.5-7 5.5s-7-2.5-7-5.5V9c0-1.7 1.3-3 3-3Z" /><path d="M8 6 4.5 7.5C3.6 8 3.4 9.2 3.8 10.5L5 14M16 6l3.5 1.5c.9.5 1.1 1.7.7 3L19 14" /><circle cx="9.5" cy="11" r=".6" fill="currentColor" /><circle cx="14.5" cy="11" r=".6" fill="currentColor" /><path d="M10.5 14.5h3l-1.5 1.7Z" fill="currentColor" /></svg>,
-    cat: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 10V4l4 2.5h6L19 4v6c0 4-3 8-7 8s-7-4-7-8Z" /><circle cx="9.5" cy="11" r=".6" fill="currentColor" /><circle cx="14.5" cy="11" r=".6" fill="currentColor" /><path d="M11 14h2M3 12.5l3 .5M21 12.5l-3 .5" /></svg>,
-    rabbit: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><ellipse cx="9" cy="6" rx="1.8" ry="3.8" /><ellipse cx="15" cy="6" rx="1.8" ry="3.8" /><ellipse cx="12" cy="15.5" rx="6" ry="5" /><circle cx="9.7" cy="14.5" r=".6" fill="currentColor" /><circle cx="14.3" cy="14.5" r=".6" fill="currentColor" /><path d="M11 17h2" /></svg>,
-    bird: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="13.5" r="6.5" /><path d="M12 7c-.2-1.6.6-2.8 2-3.5M12 7c-.8-1.4-1.8-2-3.2-2.2" /><circle cx="9.5" cy="12" r=".7" fill="currentColor" /><circle cx="14.5" cy="12" r=".7" fill="currentColor" /><path d="M10.5 14.5h3L12 16.5Z" fill="currentColor" /><path d="M9.5 20v1.5M14.5 20v1.5" /></svg>,
-    other: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="13.5" r="6" /><circle cx="7" cy="7.5" r="2.5" /><circle cx="17" cy="7.5" r="2.5" /><circle cx="9.7" cy="13" r=".6" fill="currentColor" /><circle cx="14.3" cy="13" r=".6" fill="currentColor" /><path d="M11 15.5h2" /></svg>,
+    dog: <img src="/chips/dog.png" alt="" width="34" height="34" />,
+    cat: <img src="/chips/cat.png" alt="" width="34" height="34" />,
+    rabbit: <img src="/chips/rabbit.png" alt="" width="34" height="34" />,
+    bird: <img src="/chips/bird.png" alt="" width="34" height="34" />,
+    other: <img src="/chips/other.png" alt="" width="34" height="34" />,
   };
   const spChip = (value, label) => (
     <button key={value} type="button" className={`h-chip sp-${value}`} aria-pressed={species === value} onClick={() => setSpecies(value)}>
