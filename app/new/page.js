@@ -27,6 +27,8 @@ export default function NewPostPage() {
   // สถานะการตรวจรูป: checking = กำลังตรวจ, ok/warn/blocked = ผลตรวจ, unknown = ตรวจไม่ได้
   const [photoCheck, setPhotoCheck] = useState("");
   const [photoOk, setPhotoOk] = useState(false); // ผู้ใช้ยืนยันเองเมื่อระบบตรวจไม่ได้
+  const [photoReview, setPhotoReview] = useState("");  // ผลตรวจที่จะส่งให้ฐานข้อมูล
+  const [pending, setPending] = useState(false);       // ลงแล้วแต่รอผู้ดูแลตรวจรูป
   const resultRef = useRef(null);
   useEffect(() => {
     setPhotoWarn(false);
@@ -43,6 +45,7 @@ export default function NewPostPage() {
     resultRef.current = job;
     job.then((r) => {
       if (!alive) return;
+      setPhotoReview(r === null ? "unknown" : r.verdict);
       setPhotoCheck(r === null ? "unknown" : r.verdict === "block" ? "blocked" : r.verdict);
       if (r && r.verdict !== "ok") setPhotoWarn(true);
     });
@@ -93,6 +96,7 @@ export default function NewPostPage() {
           document.getElementById("photo")?.scrollIntoView({ block: "center", behavior: "smooth" });
           setErr(t(key));
         };
+        setPhotoReview(r === null ? "unknown" : r.verdict);
         if (r && r.verdict === "block") { setPhotoWarn(true); return stop("photo_blocked", "blocked"); }
         // ตรวจไม่ได้ (โมเดลโหลดไม่ขึ้น/ช้าเกินไป) ต้องให้เจ้าของประกาศยืนยันเองก่อน
         if (r === null && !photoOk) return stop("photo_confirm_err", "unknown");
@@ -104,9 +108,15 @@ export default function NewPostPage() {
       let place_photo_url = null;
       if (placePhoto) { setStep(t("step_upload_place")); place_photo_url = await uploadPhoto(placePhoto.blob); }
       setStep(t("step_save"));
-      const { id, edit_token } = await createPost({ ...f, happened_at: when.toISOString(), ...(loc ?? jitterAround(f.area)), photo_url, place_photo_url });
+      const { id, edit_token, pending } = await createPost({
+        ...f, happened_at: when.toISOString(), ...(loc ?? jitterAround(f.area)),
+        photo_url, place_photo_url,
+        photo_check: photo_url ? (photoReview || "unknown") : "none",
+      });
       saveToken(id, edit_token);
       try { localStorage.setItem("tamha-contact", JSON.stringify({ contact_name: f.contact_name, phone: f.phone, line_id: f.line_id })); } catch {}
+      // ประกาศที่รอผู้ดูแลตรวจรูปยังเปิดดูไม่ได้ (ถูกซ่อน) จึงบอกผลตรงนี้แทนการพาไปหน้าประกาศ
+      if (pending) { setStep(""); return setPending(true); }
       router.push(`/p/${id}?new=1`);
     } catch (e2) {
       setErr(t("post_fail", { e: e2.message }));
@@ -120,6 +130,15 @@ export default function NewPostPage() {
         <button type="button" key={v} aria-pressed={f[k] === v} onClick={() => pick(k, v)}>{label}</button>
       ))}
     </div>
+  );
+
+  if (pending) return (
+    <section className="form-page pending-page">
+      <h2 className="page-title">{t("pending_title")}</h2>
+      <p>{t("pending_body")}</p>
+      <p className="meta">{t("pending_note")}</p>
+      <a className="btn" href="/">{t("back_home")}</a>
+    </section>
   );
 
   return (

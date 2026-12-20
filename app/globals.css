@@ -1019,3 +1019,5 @@ body { background: var(--bg) !important; }
 .photo-state.ok { color: var(--found); }
 .photo-confirm { display: flex; gap: 8px; align-items: flex-start; margin: 0; padding: 10px 12px; border-left: 3px solid #c98a12; background: rgba(201,138,18,.12); font-size: 13px; line-height: 1.5; cursor: pointer; }
 .photo-confirm input { margin-top: 2px; flex: none; }
+.pending-page { gap: 10px; }
+.pending-page .btn { align-self: flex-start; margin-top: 6px; }
