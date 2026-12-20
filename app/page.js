@@ -25,6 +25,7 @@ export default function FeedPage() {
   const [status, setStatus] = useState("all");
   const [species, setSpecies] = useState("all");
   const [area, setArea] = useState("all");
+  const [showFilters, setShowFilters] = useState(false);
   const [q, setQ] = useState("");
 
   const load = useCallback(() => {
@@ -99,8 +100,6 @@ export default function FeedPage() {
         <button type="submit" className="x-go">{t("btn_search")}</button>
       </form>
 
-      <div className="h-alerts"><AreaAlerts /></div>
-
       <section className="h-banner">
         <svg className="h-sea" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 150 C 180 120 260 70 420 96 S 640 170 760 140 S 980 60 1200 110 V300 H0Z" fill="#9ed3f3" />
@@ -131,6 +130,8 @@ export default function FeedPage() {
         </div>
       </section>
 
+      <div className="h-alerts"><AreaAlerts /></div>
+
       <div className="h-filters">
         <div className="h-chips">
           {spChip("all", t("all"))}
@@ -140,7 +141,11 @@ export default function FeedPage() {
           {spChip("bird", t("sp_bird"))}
           {spChip("other", t("sp_other_more"))}
         </div>
-        <div className="h-selects">
+        <button type="button" className="h-filter-btn" aria-expanded={showFilters} onClick={() => setShowFilters((v) => !v)}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
+          {t("filters")}{(area !== "all" || status !== "all") ? " •" : ""}
+        </button>
+        <div className={`h-selects${showFilters ? " open" : ""}`}>
           {sel(area, setArea, [["all", t("all_areas")], ...Object.keys(AREAS).map((k) => [k, areaName(k)])], t("all_areas"))}
           {sel(status, setStatus, [
             ["all", t("all_status")],

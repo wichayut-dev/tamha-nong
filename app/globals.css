@@ -1649,3 +1649,16 @@ select option, select optgroup, .x-select option { background: var(--surface) !i
   .x-map .hm-map { height: 180px !important; }
 }
 .aa-all { font-weight: 700; border-color: var(--accent) !important; }
+/* v25 มือถือ: ประกาศขึ้นเร็ว */
+.h-filter-btn { display: none; }
+.h-alerts { margin: 16px 0 0; max-width: none; }
+@media (max-width: 600px) {
+  .h-alerts { margin: 12px 0 0; }
+  .h-side { order: 0; }
+  .h-filters { gap: 8px; }
+  .h-filter-btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+  .h-filter-btn svg { width: 16px; height: 16px; }
+  .h-selects { display: none !important; }
+  .h-selects.open { display: flex !important; flex-wrap: wrap !important; width: 100% !important; margin: 0 !important; padding: 0 !important; }
+  .h-alerts .area-alerts p { font-size: 13.5px; }
+}
