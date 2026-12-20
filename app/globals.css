@@ -1837,3 +1837,9 @@ h2, h3, .page-title { font-weight: 700 !important; }
 /* เอาเงาเรืองทั่วเว็บออก */
 .btn, .h-btn, .pc-line, .near-btn, .h-chip, .pcard, .x-panel, .h-cta, .tabs .plus, .fab { box-shadow: none !important; }
 .btn.warm, .btn.primary { box-shadow: none !important; filter: none !important; }
+
+/* v38 การ์ดเต็มคอลัมน์ ไม่มีช่องว่างข้างการ์ด */
+@media (min-width: 601px) {
+  .x-grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)) !important; justify-content: stretch !important; }
+  .x-grid > * { max-width: none !important; width: auto !important; justify-self: stretch !important; }
+}
