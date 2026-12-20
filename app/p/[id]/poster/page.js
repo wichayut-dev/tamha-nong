@@ -31,6 +31,41 @@ function doPrint() {
   window.print();
 }
 
+// บันทึกโปสเตอร์เป็นรูป PNG ใช้ได้ทุกเครื่อง (มือถือ: เปิดเมนูแชร์ → บันทึกรูปภาพ / คอม: ดาวน์โหลดไฟล์)
+const H2I = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+function loadH2I() {
+  if (window.htmlToImage) return Promise.resolve(window.htmlToImage);
+  return new Promise((res, rej) => {
+    const sc = document.createElement("script");
+    sc.src = H2I; sc.onload = () => res(window.htmlToImage); sc.onerror = rej;
+    document.head.appendChild(sc);
+  });
+}
+async function saveImage(id, setSaving) {
+  const el = document.querySelector(".poster");
+  if (!el) return;
+  setSaving(true);
+  try {
+    const h2i = await loadH2I();
+    const opt = { pixelRatio: 2, backgroundColor: "#ffffff", cacheBust: true };
+    await h2i.toBlob(el, opt); // รอบแรกให้รูปโหลดครบ (Safari)
+    const blob = await h2i.toBlob(el, opt);
+    const file = new File([blob], `tamha-nong-${id.slice(0, 8)}.png`, { type: "image/png" });
+    if (navigator.canShare?.({ files: [file] })) {
+      try { await navigator.share({ files: [file] }); return; } catch (e) { if (e?.name === "AbortError") return; }
+    }
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob); a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  } catch (e) {
+    console.error("[tamha-nong] save poster:", e);
+    alert(t("save_img_err"));
+  } finally {
+    setSaving(false);
+  }
+}
+
 export default function Poster() {
   const { id } = useParams();
   const [p, setP] = useState(null);
@@ -40,6 +75,7 @@ export default function Poster() {
   const [pos, setPos] = useState(50);      // ตำแหน่งแนวตั้งเมื่อเลือกเต็มกรอบ
   const [rot, setRot] = useState(0);       // หมุนรูปทีละ 90 องศา (รูปที่ถ่ายมาตะแคง)
   const [rs, setRs] = useState(1);         // ย่อรูปให้พอดีกรอบหลังหมุน
+  const [saving, setSaving] = useState(false);
   const box = useRef(null);
   const nat = useRef(null);
   useEffect(() => {
@@ -77,7 +113,8 @@ export default function Poster() {
     <div className="poster-page">
       <div className="poster-tools no-print">
         <Link href={`/p/${id}`} className="btn">{t("back_post")}</Link>
-        <button className="btn primary" onClick={doPrint}>{t("print")}</button>
+        <button className="btn primary" onClick={() => saveImage(id, setSaving)} disabled={saving}>{saving ? t("saving_img") : t("save_img")}</button>
+        <button className="btn" onClick={doPrint}>{t("print")}</button>
       </div>
       {photo && (
         <div className="poster-fit no-print" role="group" aria-label={t("fit_aria")}>
