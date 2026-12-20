@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Tr from "./Tr";
 import { PetPhoto } from "./PetAvatar";
-import { STATUS, areaName, eventAt, eventVerb, isSample, petTitle } from "@/lib/data";
+import { STATUS, safePhoto, areaName, eventAt, eventVerb, isSample, petTitle } from "@/lib/data";
 import TimeAgo from "./TimeAgo";
 import { t } from "@/lib/i18n";
 
@@ -9,9 +9,11 @@ import { t } from "@/lib/i18n";
 export default function PetCard({ post }) {
   const seen = post.sightings?.[0]?.count ?? 0;
   const href = `/p/${post.id}`;
+  const src = safePhoto(post.photo_url);
   return (
     <article className={`pcard ${post.status}`}>
       <Link href={href} className="pc-photo" tabIndex={-1} aria-hidden="true">
+        {src && <span className="pc-blur" style={{ backgroundImage: `url("${src}")` }} />}
         <PetPhoto post={post} size={96} />
         <span className="pc-status">{STATUS[post.status]}</span>
         {isSample(post) && <span className="pc-sample">{t("sample")}</span>}
