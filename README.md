@@ -23,7 +23,7 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - **No accounts.** Posting should take a minute while you are worried. Each post gets a random edit token that stays in the owner's browser; only its hash is stored.
 - **The browser never writes to tables directly.** Row Level Security blocks it, and every write goes through a database function with rate limits.
 - **Phone alerts without a library.** Web Push encryption (RFC 8291) and VAPID signing (RFC 8292) are written with `node:crypto` and checked against the RFC test vector.
-- **Photo check in the browser, review on the server.** Before upload, TensorFlow.js runs MobileNet on six views of the photo and checks that the chosen species (dog or cat) is clearly in it. The browser's verdict is only a hint: the database hides any post whose photo did not pass until an admin approves it, so a modified client cannot skip the review.
+- **Trust is earned, not claimed.** Before upload, TensorFlow.js runs MobileNet on 15 views of the photo and checks that the chosen species (dog or cat) is clearly in it. Anything the browser sends can be forged, so the database treats that verdict only as a hint: the first post from a new device (by IP) always waits for an admin, and only devices with an approved post get the browser's "ok" trusted. Sighting photos from new devices wait for review too, and auto-hiding from user reports needs 5 different IPs and never applies to posts an admin approved.
 
 ## Features
 
@@ -39,7 +39,7 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - Installable on phones as a PWA
 - 4 languages: Thai, English, 中文, Русский. Text people type in their posts (pet name, description, reward) is machine-translated with the free MyMemory API and cached in the browser
 - Light and dark mode, with a theme toggle that remembers your choice
-- Photo check: TensorFlow.js + MobileNet in the browser flags photos that are not a dog or cat (drawings, people, objects); those posts wait for admin approval, and the admin gets a phone alert
+- Photo check: TensorFlow.js + MobileNet in the browser flags photos that are not a dog or cat (drawings, people, objects); those posts, and every first post from a new device, wait for admin approval, and the admin gets a phone alert
 - Area alerts: pick the areas you care about (or the whole island) and get a phone alert when a pet goes missing or is found there
 - Automatic matching: each new lost or found post is compared with open posts of the opposite type (species, colour, area or distance, date), and likely matches get a phone alert
 - Breed picker (32 dog and cat breeds), required fields checked both in the form and in the database

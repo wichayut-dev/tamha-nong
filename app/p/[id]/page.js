@@ -80,7 +80,7 @@ export default function PostPage() {
       await addSighting(post.id, sArea, sNote.trim(), url, sLoc, new Date(sWhen).toISOString());
       setPanel(null); setSNote(""); setSPhoto(null); setSLoc(null); setSWhen(toLocalInput(new Date()));
       await load();
-    }, t("sight_sent"));
+    }, sPhoto ? t("sight_sent_review") : t("sight_sent"));
   };
 
   const submitReport = (e) => {

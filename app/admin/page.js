@@ -7,7 +7,7 @@ import ImagePicker from "@/components/ImagePicker";
 import { useToast } from "@/components/Toast";
 import {
   supabase, isConfigured, subscribePosts, adminListPosts, adminUpdatePost,
-  adminDeletePost, adminDeleteSighting, adminDeleteReport, uploadPhoto,
+  adminDeletePost, adminDeleteSighting, adminShowSighting, adminDeleteReport, uploadPhoto,
 } from "@/lib/supabase";
 import { AREAS, FUR, STATUS, areaName, petTitle, safePhoto, timeAgo } from "@/lib/data";
 import TimeAgo from "@/components/TimeAgo";
@@ -183,7 +183,8 @@ function Dashboard({ email }) {
             <div className="main">
               <strong>
                 {petTitle(p)}
-                {p.hidden && <span className="pill muted" style={{ marginLeft: 6 }}>ซ่อน</span>}
+                {p.hidden && <span className="pill muted" style={{ marginLeft: 6 }}>{p.pending ? "รอตรวจ" : "ซ่อน"}</span>}
+                {p.sightings?.some((s) => s.hidden) && <span className="flag">รูปเห็นน้องรอตรวจ</span>}
                 {p.reports?.length > 0 && <span className="flag">รายงาน {p.reports.length}</span>}
               </strong>
               <span className="meta">{areaName(p.area)} · <TimeAgo iso={p.created_at} /> · เห็น {p.sightings?.length ?? 0} ครั้ง</span>
@@ -219,6 +220,7 @@ function Dashboard({ email }) {
           onSave={(patch) => act(() => adminUpdatePost(cur.id, patch), "บันทึกแล้ว")}
           onPhoto={(blob) => act(async () => adminUpdatePost(cur.id, { photo_url: blob ? await uploadPhoto(blob) : null }), blob ? "เปลี่ยนรูปแล้ว" : "เอารูปออกแล้ว")}
           onDeleteSighting={(sid) => act(() => adminDeleteSighting(sid), "ลบข้อมูลการพบเห็นแล้ว")}
+          onShowSighting={(sid) => act(() => adminShowSighting(sid), "แสดงการพบเห็นแล้ว")}
           onDeleteReport={(rid) => act(() => adminDeleteReport(rid), "ปิดรายงานแล้ว")}
         />
       )}
@@ -227,7 +229,7 @@ function Dashboard({ email }) {
   );
 }
 
-function Editor({ post, onClose, onSave, onPhoto, onDeleteSighting, onDeleteReport }) {
+function Editor({ post, onClose, onSave, onPhoto, onDeleteSighting, onShowSighting, onDeleteReport }) {
   const [newPhoto, setNewPhoto] = useState(null);
   const [uploading, setUploading] = useState(false);
   const fields = ["name", "status", "species", "species_other", "fur", "area", "description", "reward", "contact_name", "phone", "line_id"];
@@ -313,10 +315,13 @@ function Editor({ post, onClose, onSave, onPhoto, onDeleteSighting, onDeleteRepo
           <h3>การแจ้งว่าเห็น ({post.sightings?.length ?? 0})</h3>
           {post.sightings?.length ? post.sightings.map((s) => (
             <div key={s.id} className="contact-line">
-              <span>{s.note || "แจ้งว่าเห็น"} <span className="meta">· {areaName(s.area)} · <TimeAgo iso={s.created_at} /></span>
+              <span>{s.hidden && <span className="pill muted">รอตรวจ</span>} {s.note || "แจ้งว่าเห็น"} <span className="meta">· {areaName(s.area)} · <TimeAgo iso={s.created_at} /></span>
                 {safePhoto(s.photo_url) && <> · <a href={safePhoto(s.photo_url)} target="_blank" rel="noopener noreferrer" style={{ color: "var(--sea)" }}>ดูรูป</a></>}
               </span>
-              <button type="button" className="btn small danger" onClick={() => onDeleteSighting(s.id)}>ลบ</button>
+              <span style={{ display: "flex", gap: 6 }}>
+                {s.hidden && <button type="button" className="btn small" onClick={() => onShowSighting(s.id)}>แสดง</button>}
+                <button type="button" className="btn small danger" onClick={() => onDeleteSighting(s.id)}>ลบ</button>
+              </span>
             </div>
           )) : <span className="meta">ยังไม่มี</span>}
         </section>
