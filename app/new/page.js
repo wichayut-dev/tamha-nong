@@ -52,9 +52,6 @@ export default function NewPostPage() {
       setPhotoReview(r === null ? "unknown" : r.verdict);
       setPhotoCheck(r === null ? "unknown" : r.verdict === "block" ? "blocked" : r.verdict);
       if (r && r.verdict !== "ok") setPhotoWarn(true);
-      if (r && r.verdict !== "block" && r.focus) {
-        cropToBlob(photo.preview, r.focus).then((blob) => { if (alive) setCrop({ blob, url: URL.createObjectURL(blob) }); }).catch(() => {});
-      }
       // เปิด /new?debug=1 เพื่อดูคะแนนตรวจรูปแต่ละมุม (ใช้ปรับเกณฑ์)
       if (r && /[?&]debug=1/.test(window.location.search)) setPhotoDebug(r);
       // เปิด /new?debug=1 เพื่อดูคะแนนตรวจรูปแต่ละมุม (ใช้ปรับเกณฑ์)
@@ -203,16 +200,6 @@ export default function NewPostPage() {
         </div>
         {photoCheck === "checking" && <p className="photo-state" role="status">{t("photo_checking")}</p>}
         {photoCheck === "ok" && <p className="photo-state ok" role="status">{t("photo_ok")}</p>}
-        {crop && (
-          <div className="crop-note">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={useCrop ? crop.url : photo.preview} alt="" width="96" height="72" />
-            <div>
-              <p>{t("crop_note")}</p>
-              <button type="button" className="btn small" onClick={() => setUseCrop((v) => !v)}>{useCrop ? t("crop_off") : t("crop_on")}</button>
-            </div>
-          </div>
-        )}
         {photoDebug && <pre style={{ fontSize: 11, whiteSpace: "pre-wrap", margin: "8px 0" }}>{`focus=${JSON.stringify(photoDebug.focus)} ${photoDebug.verdict} animal=${photoDebug.animal.toFixed(2)} species=${photoDebug.species.toFixed(2)} strong=${photoDebug.strong} detail=${photoDebug.detail}\n` + photoDebug.views.map((v) => v.join(",")).join(" | ")}</pre>}
         {photoWarn && <p className="photo-warn" role="status">{t(photoCheck === "blocked" ? "photo_blocked" : "photo_not_animal")}</p>}
         {(photoCheck === "unknown" || photoCheck === "warn") && (
