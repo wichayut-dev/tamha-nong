@@ -11,7 +11,10 @@ export default function PetCard({ post }) {
   const href = `/p/${post.id}`;
   const src = thumbPhoto(post);
   const line = lineUrl(post.line_id);
-  const kind = [postBreed(post), furName(post.fur)].filter(Boolean).join(" · ");
+  const breed = postBreed(post);
+  const fur = furName(post.fur);
+  const whereLabel = post.status === "lost" ? t("ps_where_lost") : post.status === "found" ? t("ps_where_found") : "";
+  const sep = /[:：]$/.test(whereLabel) ? " " : " : ";
   return (
     <article className={`pcard ${post.status}`}>
       <span className="pc-pin" aria-hidden="true" />
@@ -29,19 +32,20 @@ export default function PetCard({ post }) {
           {eventVerb(post) && <span className="pill-time">{eventVerb(post)} <TimeAgo iso={eventAt(post)} /></span>}
           {seen > 0 && post.status !== "home" && <span className="pill-seen">{t("card_seen", { n: seen })}</span>}
         </div>
-        {kind && <div className="pc-meta pc-kind"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg><Tr>{kind}</Tr></span></div>}
+        {breed && <div className="pc-meta"><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg><b>{t("lbl_breed")} :</b> <Tr>{breed}</Tr></span></div>}
+        {fur && <div className="pc-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2-.6-1.2.2-2.5 1.6-2.5H17a4 4 0 0 0 4-4c0-5-4-9.5-9-9.5Z" /><circle cx="7.5" cy="11" r="1" fill="currentColor" /><circle cx="10" cy="7" r="1" fill="currentColor" /><circle cx="15" cy="7.5" r="1" fill="currentColor" /></svg><Tr>{fur}</Tr></span></div>}
         <div className="pc-meta">
           <span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M12 21s-6-5.5-6-11a6 6 0 0 1 12 0c0 5.5-6 11-6 11z" /><circle cx="12" cy="10" r="2.2" /></svg>
-            {areaName(post.area)}
+            {whereLabel && <b>{whereLabel}{sep}</b>}{areaName(post.area)}
           </span>
         </div>
-        {post.reward && post.status === "lost" && <div className="pc-reward">{t("card_reward", { r: "" }).trim()} <Tr>{rewardText(post.reward)}</Tr></div>}
+        {post.reward && post.status === "lost" && <div className="pc-reward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="8" width="18" height="4" /><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0" /></svg>{t("card_reward", { r: "" }).trim()} <Tr>{rewardText(post.reward)}</Tr></div>}
       </div>
       <div className="pc-foot">
         <a className="pc-phone" href={`tel:${post.phone}`}>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" /></svg>
-          {post.phone}
+          {t("call")} {post.phone}
         </a>
         {line && (
           <a className="pc-line" href={line} target="_blank" rel="noopener noreferrer" aria-label={`LINE ${post.line_id}`}>

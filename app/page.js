@@ -26,6 +26,13 @@ export default function FeedPage() {
   }, []);
 
   useEffect(() => {
+    try { const v = new URLSearchParams(window.location.search).get("q"); if (v) setQ(v); } catch {}
+    const onSearch = (e) => setQ(e.detail ?? "");
+    window.addEventListener("tamha:search", onSearch);
+    return () => window.removeEventListener("tamha:search", onSearch);
+  }, []);
+
+  useEffect(() => {
     if (!isConfigured) return;
     load();
     const off = subscribePosts(load); // ประกาศใหม่ขึ้นเองโดยไม่ต้องรีเฟรช
@@ -93,11 +100,11 @@ export default function FeedPage() {
 
   const SP_ICON = {
     all: <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg>,
-    dog: <img src="/chips/dog.png" alt="" width="34" height="34" />,
-    cat: <img src="/chips/cat.png" alt="" width="34" height="34" />,
-    rabbit: <img src="/chips/rabbit.png" alt="" width="34" height="34" />,
-    bird: <img src="/chips/bird.png" alt="" width="34" height="34" />,
-    other: <img src="/chips/other.png" alt="" width="34" height="34" />,
+    dog: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M6 9c-2 0-3 1.5-3 4 0 1.5.8 2.500 2 2.500M18 9c2 0 3 1.500 3 4 0 1.500-.8 2.500-2 2.500" /><path d="M8 6.500h8c1.700 0 3 1.500 3 3.500v3c0 3.500-3 6-7 6s-7-2.500-7-6v-3c0-2 1.300-3.500 3-3.500Z" /><circle cx="9.500" cy="11.500" r=".8" fill="currentColor" /><circle cx="14.500" cy="11.500" r=".8" fill="currentColor" /><path d="M10.500 15h3l-1.500 1.500Z" /></svg>,
+    cat: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 4v8c0 4 3 7 7 7s7-3 7-7V4l-4 3.200H9Z" /><circle cx="9.500" cy="12" r=".8" fill="currentColor" /><circle cx="14.500" cy="12" r=".8" fill="currentColor" /><path d="M11 15h2l-1 1Z" /><path d="M3 14h3M18 14h3" /></svg>,
+    rabbit: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M9 11C7.500 8 7.500 3 9.500 3s2 4 1.500 8M15 11c1.500-3 1.500-8-.5-8s-2 4-1.500 8" /><ellipse cx="12" cy="16" rx="6" ry="5" /><circle cx="10" cy="15.500" r=".8" fill="currentColor" /><circle cx="14" cy="15.500" r=".8" fill="currentColor" /></svg>,
+    bird: <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 16c3 0 4-5 8-6.500 2-.7 4 .2 5 2l3 1-3 1c0 4-4 7-8 7-3 0-5-2-5-4.500Z" /><circle cx="15.500" cy="11.800" r=".8" fill="currentColor" /><path d="M8 20l-1 2M12 20.500l-.5 2" /></svg>,
+    other: <svg viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="10" r="2.100" /><circle cx="10" cy="5.800" r="2.100" /><circle cx="14" cy="5.800" r="2.100" /><circle cx="18" cy="10" r="2.100" /><path d="M12 11c-3 0-6 4-6 6.500C6 19 7 20 8.500 20c1.300 0 2.200-.8 3.500-.8s2.200.8 3.500.8c1.500 0 2.500-1 2.500-2.500C18 15 15 11 12 11Z" /></svg>,
   };
   const spChip = (value, label) => (
     <button key={value} type="button" className={`h-chip sp-${value}`} aria-pressed={species === value} onClick={() => setSpecies(value)}>
@@ -118,6 +125,7 @@ export default function FeedPage() {
       <section className="h-banner">
         <div className="h-text">
           <h1 className="h-title">{t("hero_tag2").split(" ").map((w, i) => <Fragment key={i}><span className="h-w">{w}</span>{" "}</Fragment>)}</h1>
+          <p className="h-sub">{t("hero_sub")}</p>
         </div>
         {!posts ? <p className="h-stat">{t("loading")}</p> : counts.real ? (
           <ul className="h-nums">
@@ -142,12 +150,18 @@ export default function FeedPage() {
 
       <div className="h-filters">
         <div className="h-chips">
+          <span className="h-filters-label">{t("filter_species")}</span>
           {spChip("all", t("all"))}
           {spChip("dog", t("species.dog"))}
           {spChip("cat", t("species.cat"))}
           {spChip("rabbit", t("sp_rabbit"))}
           {spChip("bird", t("sp_bird"))}
           {spChip("other", t("sp_other_more"))}
+          <span className="h-div" aria-hidden="true" />
+          <button type="button" className={`near-btn${me ? " on" : ""}`} onClick={findMe} disabled={locBusy} aria-pressed={!!me}>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7" /></svg>
+              {locBusy ? t("near_finding") : me ? t("near_on") : t("near_me")}
+          </button>
         </div>
         <button type="button" className="h-filter-btn" aria-expanded={showFilters} onClick={() => setShowFilters((v) => !v)}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" /></svg>
@@ -172,10 +186,6 @@ export default function FeedPage() {
             {t("latest")}
           </h2>
           <span className="x-head-r">
-            <button type="button" className={`near-btn${me ? " on" : ""}`} onClick={findMe} disabled={locBusy} aria-pressed={!!me}>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="12" cy="12" r="3" /><path d="M12 2v3M12 19v3M2 12h3M19 12h3" /><circle cx="12" cy="12" r="7" /></svg>
-              {locBusy ? t("near_finding") : me ? t("near_on") : t("near_me")}
-            </button>
             <span className="meta">{posts ? t("n_posts", { n: shown.length }) : t("loading")}</span>
           </span>
         </div>

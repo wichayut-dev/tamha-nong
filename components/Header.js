@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Bell } from "./Notifications";
 import { LangSwitch } from "./LangProvider";
@@ -27,6 +27,15 @@ const pickType = (type) => { try { window.dispatchEvent(new CustomEvent("tamha:p
 
 export default function Header() {
   const path = usePathname();
+  const router = useRouter();
+  const [hq, setHq] = useState("");
+  const submitSearch = (e) => {
+    e.preventDefault();
+    const v = hq.trim();
+    try { window.dispatchEvent(new CustomEvent("tamha:search", { detail: v })); } catch {}
+    if (path !== "/") router.push(v ? `/?q=${encodeURIComponent(v)}` : "/");
+    else document.getElementById("board-title")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const isAdmin = path.startsWith("/admin");
   const cur = (href) => (path === href ? "page" : undefined);
   // ไฮไลต์เมนูแจ้งหาย/แจ้งพบตามประเภทที่กำลังกรอกอยู่ในหน้าลงประกาศ
@@ -57,6 +66,12 @@ export default function Header() {
             <Link href="/new?type=lost" className="nav-lost" aria-current={ptype === "lost" ? "page" : undefined} onClick={() => pickType("lost")}>{I.lost}{t("cta_lost_t")}</Link>
             <Link href="/new?type=found" className="nav-found" aria-current={ptype === "found" ? "page" : undefined} onClick={() => pickType("found")}>{I.found}{t("cta_found_t")}</Link>
           </nav>
+        )}
+        {!isAdmin && (
+          <form className="top-search" role="search" onSubmit={submitSearch}>
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+            <input type="search" value={hq} onChange={(e) => setHq(e.target.value)} placeholder={t("search_ph")} aria-label={t("search_aria")} />
+          </form>
         )}
         {!isAdmin && <div className="top-tools"><ThemeToggle /><LangSwitch /><Bell /></div>}
         {!isAdmin && (
