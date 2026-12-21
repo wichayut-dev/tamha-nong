@@ -2115,3 +2115,7 @@ html:root:root .h-banner .h-nums li.zero { opacity: .8; }
 .pcard.pcard.pcard.pcard.pcard .pc-photo { aspect-ratio: auto !important; height: auto !important; min-height: 0 !important; display: block !important; }
 .pcard.pcard.pcard.pcard.pcard .pc-photo img, .pcard.pcard.pcard.pcard.pcard .pc-photo img.cut { position: relative; width: 100% !important; height: auto !important; max-height: none !important; object-fit: contain !important; aspect-ratio: auto !important; display: block; }
 .pcard.pcard.pcard.pcard.pcard .pc-blur { display: none !important; }
+
+/* v45 กรอบรูปเท่ากันทุกใบ ซูมเต็มกรอบ (ตัดขอบบ้าง) เอนลงล่างนิดเพราะตัวน้องมักอยู่กลาง-ล่างภาพ */
+.pcard.pcard.pcard.pcard.pcard .pc-photo { aspect-ratio: 4 / 5 !important; overflow: hidden; }
+.pcard.pcard.pcard.pcard.pcard .pc-photo img, .pcard.pcard.pcard.pcard.pcard .pc-photo img.cut { height: 100% !important; object-fit: cover !important; object-position: 50% 65% !important; }
