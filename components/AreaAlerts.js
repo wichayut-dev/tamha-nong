@@ -20,15 +20,21 @@ export default function AreaAlerts() {
     if (!pushSupported()) setSupport(isIos() && !isStandalone() ? "ios" : "no");
   }, []);
 
-  const toggle = (k) => setPick((p) => (p.includes(k) ? p.filter((x) => x !== k) : [...p, k]));
+  // กดเลือกแล้วบันทึกทันที ไม่ต้องกดปุ่มบันทึก (เรียกในจังหวะที่กด เบราว์เซอร์จึงยอมให้ขออนุญาตแจ้งเตือน)
+  const all = Object.keys(AREAS);
+  const toggle = (k) => {
+    const next = k === "*" ? (pick.length === all.length ? [] : all) : (pick.includes(k) ? pick.filter((x) => x !== k) : [...pick, k]);
+    setPick(next);
+    save(next);
+  };
 
-  async function save() {
+  async function save(list) {
     setBusy(true);
     setMsg("");
     try {
-      const r = await setAreaAlerts(pick);
-      if (r === "on") { setSaved(pick); setOpen(false); }
-      else setMsg(t(r === "denied" ? "push_denied" : "push_err"));
+      const r = await setAreaAlerts(list);
+      if (r === "on" || (r === "off" && !list.length)) { setSaved(list); setMsg(t(list.length ? "aa_saved" : "aa_stopped")); }
+      else { setPick(saved); setMsg(t(r === "denied" ? "push_denied" : "push_err")); }
     } catch (e) {
       console.error("[tamha-nong] area alerts:", e);
       setMsg(t("push_err"));
@@ -60,7 +66,7 @@ export default function AreaAlerts() {
         <div className="aa-pick">
           <div className="aa-areas" role="group" aria-label={t("aa_pick")}>
             <button type="button" className="chip aa-all" aria-pressed={pick.length === Object.keys(AREAS).length}
-              onClick={() => setPick((p) => (p.length === Object.keys(AREAS).length ? [] : Object.keys(AREAS)))}>
+              onClick={() => toggle("*")}>
               {t("aa_all")}
             </button>
             {Object.keys(AREAS).map((k) => (
@@ -70,14 +76,12 @@ export default function AreaAlerts() {
             ))}
           </div>
           <div className="aa-act">
-            {(pick.length > 0 || saved.length > 0) && (
-              <button type="button" className="btn small primary" onClick={save} disabled={busy}>
-                {busy ? t("sending") : pick.length ? t("aa_save", { n: pick.length }) : t("aa_off")}
-              </button>
+            {saved.length > 0 && (
+              <button type="button" className="btn small ghost" onClick={() => { setPick([]); save([]); }} disabled={busy}>{t("aa_off")}</button>
             )}
-            <button type="button" className="btn small ghost" onClick={() => { setPick(saved); setOpen(false); setMsg(""); }}>{t("cancel")}</button>
+            <button type="button" className="btn small" onClick={() => { setOpen(false); setMsg(""); }}>{t("aa_done")}</button>
           </div>
-          {msg && <p className="hint err">{msg}</p>}
+          {msg && <p className={"hint" + (msg === t("aa_saved") || msg === t("aa_stopped") ? "" : " err")} role="status">{busy ? t("sending") : msg}</p>}
         </div>
       )}
     </div>
