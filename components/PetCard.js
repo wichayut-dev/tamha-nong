@@ -51,7 +51,7 @@ export default function PetCard({ post }) {
         )}
         <Link href={href} className="pc-more">{t("view_detail")}</Link>
       </div>
-      <div className="pc-tabs" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i}><span>{post.phone}</span></i>)}</div>
+      <div className="pc-tabs" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>
     </article>
   );
 }

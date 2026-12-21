@@ -1951,3 +1951,27 @@ html:root:root[data-theme="dark"] .h-banner .h-nums li.home b { color: #8fc0ff !
 @media (max-width: 360px) { .x-grid { grid-template-columns: 1fr !important; } }
 @media (prefers-reduced-motion: reduce) { .pcard.pcard.pcard.pcard.pcard { transition: none; } .pcard.pcard.pcard.pcard.pcard:hover { transform: none; } }
 .pcard.pcard.pcard.pcard.pcard .pc-body { align-content: start; }
+
+/* v40 การ์ดใบปลิว: เห็นสัตว์ทั้งตัว ตัวอักษรใหญ่ขึ้น แถบฉีกเรียบๆ */
+.pcard.pcard.pcard.pcard.pcard .pc-photo { aspect-ratio: 1 / 1 !important; min-height: 0 !important; background: #f4f6f8; }
+.pcard.pcard.pcard.pcard.pcard .pc-photo img, .pcard.pcard.pcard.pcard.pcard .pc-photo img.cut { object-fit: contain !important; object-position: center !important; }
+.pcard.pcard.pcard.pcard.pcard .pc-blur { inset: -14px; filter: blur(16px) saturate(1.05); opacity: .55; }
+.pcard.pcard.pcard.pcard.pcard .pc-body h3 { font-size: 22px !important; }
+.pcard.pcard.pcard.pcard.pcard .pc-pills { gap: 6px; }
+.pcard.pcard.pcard.pcard.pcard .pc-pills > span { font-size: 13.5px; padding: 3px 9px; }
+.pcard.pcard.pcard.pcard.pcard .pc-meta { font-size: 15px; gap: 4px 14px; }
+.pcard.pcard.pcard.pcard.pcard .pc-meta svg { width: 16px; height: 16px; }
+.pcard.pcard.pcard.pcard.pcard .pc-reward { font-size: 15px; }
+.pcard.pcard.pcard.pcard.pcard .pc-phone { font-size: 18px !important; }
+.pcard.pcard.pcard.pcard.pcard .pc-tabs { height: 26px; }
+.pcard.pcard.pcard.pcard.pcard .pc-tabs i { clip-path: polygon(0 0, 100% 0, 100% 80%, 50% 100%, 0 80%); }
+@media (max-width: 600px) {
+  .pcard.pcard.pcard.pcard.pcard .pc-body h3 { font-size: 17px !important; }
+  .pcard.pcard.pcard.pcard.pcard .pc-pills > span { font-size: 12px; padding: 2px 7px; }
+  .pcard.pcard.pcard.pcard.pcard .pc-meta { font-size: 13.5px; }
+  .pcard.pcard.pcard.pcard.pcard .pc-reward { font-size: 12.5px; }
+  .pcard.pcard.pcard.pcard.pcard .pc-phone { font-size: 14px !important; }
+  .pcard.pcard.pcard.pcard.pcard .pc-tabs { height: 22px; }
+}
+.pcard.pcard.pcard.pcard.pcard .pc-foot { min-height: 84px; align-content: center; }
+@media (max-width: 600px) { .pcard.pcard.pcard.pcard.pcard .pc-foot { min-height: 66px; } }
