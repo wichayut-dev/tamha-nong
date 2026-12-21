@@ -2094,3 +2094,19 @@ html:root:root[data-theme="dark"] .h-banner .h-nums li.home b { color: #8fc0ff !
   .pcard.pcard.pcard.pcard.pcard .pc-tabs { height: 24px; margin: 0 -9px; }
   .pcard.pcard.pcard.pcard.pcard:nth-child(odd) .pc-pin { left: -14px; width: 60px; height: 20px; }
 }
+
+/* v43 ตัวเลขสรุปมีสีตามป้ายบนการ์ด + กล่องแจ้งรูปที่ครอป */
+html:root:root .h-banner .h-nums li { border-top-width: 4px !important; }
+html:root:root .h-banner .h-nums li.lost { border-top-color: #e2472a !important; }
+html:root:root .h-banner .h-nums li.found { border-top-color: #1e8a4c !important; }
+html:root:root .h-banner .h-nums li.home { border-top-color: #2d6cb5 !important; }
+html:root:root .h-banner .h-nums li.lost span { color: #c93a1f; }
+html:root:root .h-banner .h-nums li.found span { color: #1a7a43; }
+html:root:root .h-banner .h-nums li.home span { color: #2b64a8; }
+html:root:root[data-theme="dark"] .h-banner .h-nums li.lost span { color: #ff9a85; }
+html:root:root[data-theme="dark"] .h-banner .h-nums li.found span { color: #6fe0a2; }
+html:root:root[data-theme="dark"] .h-banner .h-nums li.home span { color: #9cc8ff; }
+html:root:root .h-banner .h-nums li.zero { opacity: .8; }
+.crop-note { display: flex; gap: 12px; align-items: center; margin: 8px 0; padding: 10px; border: 1px solid var(--line); background: var(--surface); }
+.crop-note img { width: 96px; height: 72px; object-fit: cover; flex: none; border: 1px solid var(--line); }
+.crop-note p { margin: 0 0 6px; font-size: 13.5px; color: var(--muted); }
