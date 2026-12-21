@@ -2127,3 +2127,11 @@ html:root:root .h-banner .h-nums li span { display: inline-block; margin-top: 6p
 html:root:root .h-banner .h-nums li.lost span { background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #d9401a 0%, #ef5a26 45%, #dd451c 100%); }
 html:root:root .h-banner .h-nums li.found span { background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #228a36 0%, #34a845 45%, #26913a 100%); }
 html:root:root .h-banner .h-nums li.home span { background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #2461ae 0%, #3a7dcf 45%, #2a68b6 100%); }
+
+/* v47 ป้าย "หาย/ตามหา" เป็นสีแดงจริง ไม่อมส้ม */
+.pcard.pcard.pcard.pcard.pcard .pc-band span, html:root:root .h-banner .h-nums li.lost span { background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #c81e1e 0%, #e03131 45%, #c62020 100%); }
+.pcard.pcard.pcard.pcard.pcard.found .pc-band span { background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #228a36 0%, #34a845 45%, #26913a 100%); }
+.pcard.pcard.pcard.pcard.pcard.home .pc-band span { background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #2461ae 0%, #3a7dcf 45%, #2a68b6 100%); }
+html:root:root .h-banner .h-nums li.lost { border-top-color: #d42828 !important; }
+html:root:root .h-banner .h-nums li.lost b { color: #d42828 !important; }
+html:root:root[data-theme="dark"] .h-banner .h-nums li.lost b { color: #ff7070 !important; }
