@@ -2039,3 +2039,58 @@ html:root:root[data-theme="dark"] .h-banner .h-nums li.home b { color: #8fc0ff !
 @media (min-width: 1100px) { html:root:root .x-grid { grid-template-columns: repeat(auto-fill, minmax(265px, 1fr)) !important; } }
 @media (max-width: 600px) { .pcard.pcard.pcard.pcard.pcard .pc-reward { white-space: normal; font-size: 11.5px; padding: 3px 8px; text-align: center; } .pcard.pcard.pcard.pcard.pcard .pc-reward svg { display: none; } }
 @media (min-width: 1100px) { html:root:root .h-chip { padding: 5px 18px 5px 8px !important; } html:root:root .h-chip .h-chip-ico img { width: 30px; height: 30px; } }
+
+/* ================================================================
+   v42 — ใบปลิวตามภาพต้นแบบ: กระดาษฉีกขาด ป้ายพู่กัน เทปกาว เข็มหมุด แถบฉีกเบอร์โทร
+   ================================================================ */
+.pcard.pcard.pcard.pcard.pcard { background: transparent !important; border: 0 !important; box-shadow: none !important; isolation: isolate; padding: 28px 16px 0 !important;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)) drop-shadow(0 9px 8px rgba(20,35,60,.22)); }
+.pcard.pcard.pcard.pcard.pcard:hover { box-shadow: none !important; border: 0 !important; filter: drop-shadow(0 1px 1px rgba(0,0,0,.18)) drop-shadow(0 13px 10px rgba(20,35,60,.26)); }
+/* แผ่นกระดาษ: ขอบบนล่างฉีกไม่เรียบ */
+.pcard.pcard.pcard.pcard.pcard::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #fffefb 0%, #fbfaf6 100%);
+  clip-path: polygon(0 1.5%, 5% 0, 13% 1%, 24% 0, 37% .8%, 51% 0, 64% 1%, 78% 0, 90% .8%, 100% 0,
+    100% calc(100% - 7px), 97% 100%, 93% calc(100% - 6px), 89% calc(100% - 1px), 84% calc(100% - 8px), 79% 100%, 74% calc(100% - 5px), 69% calc(100% - 9px), 64% calc(100% - 2px), 59% calc(100% - 7px), 54% 100%, 49% calc(100% - 6px), 44% calc(100% - 9px), 39% calc(100% - 1px), 34% calc(100% - 7px), 29% 100%, 24% calc(100% - 5px), 19% calc(100% - 8px), 14% calc(100% - 2px), 9% calc(100% - 7px), 4% 100%, 0 calc(100% - 5px)); }
+/* เทปกาวมุมซ้ายบน (ใบคี่) / เข็มหมุด (ใบคู่) */
+.pcard.pcard.pcard.pcard.pcard:nth-child(odd) .pc-pin { top: 2px; left: -18px; width: 78px; height: 26px; margin: 0; transform: rotate(-36deg); border-radius: 0 !important; box-shadow: none; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.25));
+  background: linear-gradient(135deg, rgba(247,236,200,.94), rgba(233,217,168,.92));
+  clip-path: polygon(0 0, 100% 0, 98% 16%, 100% 33%, 98% 50%, 100% 66%, 98% 83%, 100% 100%, 0 100%, 2% 84%, 0 67%, 2% 50%, 0 33%, 2% 17%); }
+.pcard.pcard.pcard.pcard.pcard:nth-child(4n+3) .pc-pin { transform: rotate(-33deg); }
+.pcard.pcard.pcard.pcard.pcard:nth-child(even) .pc-pin { top: -12px; left: 50%; width: 24px; height: 24px; margin-left: -12px; border-radius: 50% !important; clip-path: none;
+  background: radial-gradient(circle at 32% 28%, #e3f0ff 0 7%, #4d97f2 28%, #1c63c9 68%, #134b9e 100%);
+  box-shadow: inset -3px -4px 5px rgba(0,0,0,.32), 4px 8px 5px -3px rgba(0,0,0,.4); }
+.pcard.pcard.pcard.pcard.pcard:nth-child(4n+4) .pc-pin { left: 58%; background: radial-gradient(circle at 32% 28%, #ffe4de 0 7%, #f2604c 28%, #d02a1a 68%, #a31d10 100%); }
+.pcard.pcard.pcard.pcard.pcard:nth-child(even) .pc-pin::after { content: ""; position: absolute; left: 50%; top: 70%; width: 3px; height: 14px; background: linear-gradient(90deg, #8d939b, #d8dce0, #7b8088); transform: translateX(-50%) rotate(-24deg); transform-origin: top; z-index: -1; }
+/* ป้ายพู่กัน */
+.pcard.pcard.pcard.pcard.pcard .pc-band { margin: 2px 0 14px; }
+.pcard.pcard.pcard.pcard.pcard .pc-band span { min-width: 80%; padding: 3px 34px 6px; font-size: 40px; font-weight: 800; line-height: 1.2; letter-spacing: .5px; color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,.18);
+  background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #d9401a 0%, #ef5a26 45%, #dd451c 100%);
+  transform: rotate(-2.5deg) skewX(-4deg);
+  clip-path: polygon(1% 18%, 5% 8%, 11% 14%, 19% 5%, 31% 11%, 45% 3%, 59% 10%, 73% 4%, 87% 11%, 96% 6%, 99% 18%, 100% 36%, 97% 50%, 100% 64%, 98% 82%, 99% 93%, 91% 97%, 77% 92%, 63% 99%, 48% 93%, 34% 100%, 20% 94%, 8% 99%, 3% 91%, 0 78%, 2% 60%, 0 45%, 3% 31%); }
+.pcard.pcard.pcard.pcard.pcard.found .pc-band span { background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #228a36 0%, #34a845 45%, #26913a 100%); }
+.pcard.pcard.pcard.pcard.pcard.home .pc-band span { background: repeating-linear-gradient(177deg, rgba(255,255,255,.13) 0 1.5px, rgba(255,255,255,0) 1.5px 6px), linear-gradient(96deg, #2461ae 0%, #3a7dcf 45%, #2a68b6 100%); font-size: 26px; padding-top: 8px; }
+/* รูป: กรอบขาว ขอบบางเงาเบา */
+.pcard.pcard.pcard.pcard.pcard .pc-photo { aspect-ratio: 4 / 3 !important; border: 4px solid #fff; outline: 1px solid #e3e5e8; box-shadow: 0 2px 5px rgba(0,0,0,.22); background: #f1f3f5; }
+/* ข้อความ */
+.pcard.pcard.pcard.pcard.pcard .pc-body { padding: 14px 2px 10px !important; gap: 6px !important; }
+.pcard.pcard.pcard.pcard.pcard .pc-body h3 { font-size: 20px !important; font-weight: 700 !important; line-height: 1.3 !important; }
+.pcard.pcard.pcard.pcard.pcard .pc-body h3 b { font-weight: 700; }
+.pcard.pcard.pcard.pcard.pcard .pc-meta b { font-weight: 700; margin-right: 2px; }
+.pcard.pcard.pcard.pcard.pcard .pc-reward { background: linear-gradient(180deg, #f4662b, #e24a17) !important; padding: 7px 14px; font-size: 15.5px; font-weight: 700; box-shadow: 0 2px 3px rgba(190,60,10,.35); }
+.pcard.pcard.pcard.pcard.pcard .pc-reward svg { width: 20px; height: 20px; }
+/* เส้นประ + แถบฉีก */
+.pcard.pcard.pcard.pcard.pcard .pc-foot { border-top: 2px dashed #aab1bb; margin: 6px -16px 0 !important; padding: 12px 16px 6px !important; }
+.pcard.pcard.pcard.pcard.pcard .pc-phone { font-size: 19px !important; font-weight: 700; }
+.pcard.pcard.pcard.pcard.pcard .pc-tabs { height: 34px; margin: 0 -16px; }
+.pcard.pcard.pcard.pcard.pcard .pc-tabs i { border-left: 1px dashed #b6bcc5; background: transparent; clip-path: none; }
+.pcard.pcard.pcard.pcard.pcard .pc-tabs i:first-child { border-left: 0; }
+@media (max-width: 600px) {
+  .pcard.pcard.pcard.pcard.pcard { padding: 22px 9px 0 !important; }
+  .pcard.pcard.pcard.pcard.pcard .pc-band span { font-size: 26px; padding: 2px 18px 4px; min-width: 76%; }
+  .pcard.pcard.pcard.pcard.pcard.home .pc-band span { font-size: 17px; }
+  .pcard.pcard.pcard.pcard.pcard .pc-body h3 { font-size: 15.5px !important; }
+  .pcard.pcard.pcard.pcard.pcard .pc-reward { font-size: 11.5px; padding: 4px 8px; }
+  .pcard.pcard.pcard.pcard.pcard .pc-foot { margin: 4px -9px 0 !important; padding: 8px 8px 4px !important; }
+  .pcard.pcard.pcard.pcard.pcard .pc-phone { font-size: 14px !important; }
+  .pcard.pcard.pcard.pcard.pcard .pc-tabs { height: 24px; margin: 0 -9px; }
+  .pcard.pcard.pcard.pcard.pcard:nth-child(odd) .pc-pin { left: -14px; width: 60px; height: 20px; }
+}
