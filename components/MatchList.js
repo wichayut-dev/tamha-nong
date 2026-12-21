@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import PetCard from "./PetCard";
-import { findMatches } from "@/lib/match";
+import { findMatches, rankByLook } from "@/lib/match";
 import { t } from "@/lib/i18n";
 
 // แสดงประกาศฝั่งตรงข้ามที่น่าจะเป็นน้องตัวเดียวกัน (น้องหาย <-> เจอน้อง)
@@ -10,7 +10,11 @@ export default function MatchList({ post }) {
   useEffect(() => {
     let alive = true;
     if (!post || post.status === "home") return setRows([]);
-    findMatches(post).then((r) => { if (alive) setRows(r); });
+    findMatches(post).then((r) => {
+      if (!alive) return;
+      setRows(r.slice(0, 4));
+      rankByLook(post, r).then((x) => { if (alive) setRows(x); });
+    });
     return () => { alive = false; };
   }, [post]);
 
