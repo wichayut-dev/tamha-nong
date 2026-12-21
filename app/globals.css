@@ -2143,3 +2143,9 @@ html:root:root[data-theme="dark"] .h-banner .h-nums li.lost b { color: #ff7070 !
 .pcard.pcard.pcard.pcard.pcard:nth-child(n) .pc-pin::after { display: none !important; }
 @media (max-width: 600px) { .pcard.pcard.pcard.pcard.pcard:nth-child(n) .pc-pin { left: -14px; width: 60px; height: 20px; } }
 .pcard.pcard.pcard.pcard.pcard:nth-child(n) .pc-pin { transform: rotate(-36deg) !important; }
+
+/* v49 หน้าประกาศ: ป้ายสถานะอยู่บนรูป, เลิกแถบเบลอข้างรูป ใช้พื้นเรียบแทน */
+.detail .photo > .pill, .photo > .pill { position: absolute; z-index: 3 !important; top: 12px; left: 12px; }
+.photo > .pc-blur { display: none !important; }
+.detail .photo, .photo:has(> img) { background: #eef3f8 !important; }
+:root[data-theme="dark"] .detail .photo, :root[data-theme="dark"] .photo:has(> img) { background: #0d1a2c !important; }
