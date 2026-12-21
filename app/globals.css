@@ -2135,3 +2135,11 @@ html:root:root .h-banner .h-nums li.home span { background: repeating-linear-gra
 html:root:root .h-banner .h-nums li.lost { border-top-color: #d42828 !important; }
 html:root:root .h-banner .h-nums li.lost b { color: #d42828 !important; }
 html:root:root[data-theme="dark"] .h-banner .h-nums li.lost b { color: #ff7070 !important; }
+
+/* v48 เลิกใช้หมุดกลม ทุกการ์ดใช้เทปมุมซ้ายแบบเดียวกัน */
+.pcard.pcard.pcard.pcard.pcard:nth-child(n) .pc-pin { top: 2px; left: -18px; width: 78px; height: 26px; margin: 0; transform: rotate(-36deg); border-radius: 0 !important; box-shadow: none; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.25));
+  background: linear-gradient(135deg, rgba(247,236,200,.94), rgba(233,217,168,.92));
+  clip-path: polygon(0 0, 100% 0, 98% 16%, 100% 33%, 98% 50%, 100% 66%, 98% 83%, 100% 100%, 0 100%, 2% 84%, 0 67%, 2% 50%, 0 33%, 2% 17%); }
+.pcard.pcard.pcard.pcard.pcard:nth-child(n) .pc-pin::after { display: none !important; }
+@media (max-width: 600px) { .pcard.pcard.pcard.pcard.pcard:nth-child(n) .pc-pin { left: -14px; width: 60px; height: 20px; } }
+.pcard.pcard.pcard.pcard.pcard:nth-child(n) .pc-pin { transform: rotate(-36deg) !important; }
