@@ -116,31 +116,23 @@ export default function FeedPage() {
       </form>
 
       <section className="h-banner">
-        <svg className="h-sea" viewBox="0 0 1200 300" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M0 150 C 180 120 260 70 420 96 S 640 170 760 140 S 980 60 1200 110 V300 H0Z" fill="#9ed3f3" />
-          <path d="M0 200 C 200 175 360 220 560 196 S 900 170 1200 205 V300 H0Z" fill="#5fb3e6" />
-          <path d="M0 250 C 240 232 420 262 640 246 S 1000 236 1200 256 V300 H0Z" fill="#3f98d8" />
-        </svg>
-        <img className="h-island" src="/phuket-island.svg" alt="" width="600" height="630" />
-        <img className="h-art" src="/hero-art.webp" alt="" width="560" height="554" />
         <div className="h-text">
           <h1 className="h-title">{t("hero_tag2").split(" ").map((w, i) => <Fragment key={i}><span className="h-w">{w}</span>{" "}</Fragment>)}</h1>
-          {!posts ? <p className="h-stat">{t("loading")}</p> : counts.real ? (
-            <ul className="h-nums">
-              <li className={counts.lost ? undefined : "zero"}><b>{counts.lost}</b><span>{t("status.lost")}</span></li>
-              <li className={counts.found ? undefined : "zero"}><b>{counts.found}</b><span>{t("status.found")}</span></li>
-              <li className={counts.home ? undefined : "zero"}><b>{counts.home}</b><span>{t("status.home")}</span></li>
-            </ul>
-          ) : <p className="h-stat">{t(posts.length ? "hb_none_real" : "hb_none")}</p>}
         </div>
+        {!posts ? <p className="h-stat">{t("loading")}</p> : counts.real ? (
+          <ul className="h-nums">
+            <li className={`lost${counts.lost ? "" : " zero"}`}><b>{counts.lost}</b><span>{t("status.lost")}</span></li>
+            <li className={`found${counts.found ? "" : " zero"}`}><b>{counts.found}</b><span>{t("status.found")}</span></li>
+            <li className={`home${counts.home ? "" : " zero"}`}><b>{counts.home}</b><span>{t("status.home")}</span></li>
+          </ul>
+        ) : <p className="h-stat">{t(posts.length ? "hb_none_real" : "hb_none")}</p>}
         <div className="h-cta">
-          <b>{t("cta_head")}</b>
           <Link href="/new?type=lost" className="h-btn lost">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 10v4a1 1 0 0 0 1 1h2l5 4V5L6 9H4a1 1 0 0 0-1 1Z" /><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
             {t("cta_lost_t")}
           </Link>
           <Link href="/new?type=found" className="h-btn found">
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="6" cy="10" r="2.1" /><circle cx="10" cy="5.8" r="2.1" /><circle cx="14" cy="5.8" r="2.1" /><circle cx="18" cy="10" r="2.1" /><path d="M12 11c-3 0-6 4-6 6.5C6 19 7 20 8.5 20c1.3 0 2.2-.8 3.5-.8s2.2.8 3.5.8c1.5 0 2.5-1 2.5-2.5C18 15 15 11 12 11Z" /></svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
             {t("cta_found_t")}
           </Link>
         </div>
