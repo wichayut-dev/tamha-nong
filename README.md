@@ -8,11 +8,17 @@ A lost-and-found pet board for Phuket. Post once, instead of copy-pasting into e
 
 ![Home page](docs/home.jpg)
 
-<p><img src="docs/m-home.jpg" alt="Home" width="200"> <img src="docs/m-cards.jpg" alt="Posts" width="200"> <img src="docs/m-new.jpg" alt="Report" width="200"> <img src="docs/m-map.jpg" alt="Map" width="200"></p>
+<p><img src="docs/m-home.jpg" alt="Home" width="200"> <img src="docs/m-cards.jpg" alt="Posts" width="200"> <img src="docs/m-new.jpg" alt="Report" width="200"> <img src="docs/m-poster.jpg" alt="Printable poster" width="200"></p>
 
-| Report a pet | Map |
+| Notice cards | Dark mode |
 |---|---|
-| ![Report a pet](docs/new-post.jpg) | ![Map](docs/map.jpg) |
+| ![Notice cards](docs/cards.jpg) | ![Dark mode](docs/home-dark.jpg) |
+
+| Report a pet | Notice page |
+|---|---|
+| ![Report a pet](docs/new-post.jpg) | ![Notice page](docs/post.jpg) |
+
+<sub>Screenshots use sample posts, not real people's data.</sub>
 
 ## Why I built this
 
@@ -23,7 +29,7 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - **No accounts.** Posting should take a minute while you are worried. Each post gets a random edit token that stays in the owner's browser; only its hash is stored.
 - **The browser never writes to tables directly.** Row Level Security blocks it, and every write goes through a database function with rate limits.
 - **Phone alerts without a library.** Web Push encryption (RFC 8291) and VAPID signing (RFC 8292) are written with `node:crypto` and checked against the RFC test vector.
-- **Fast for real users, slow for pranksters.** Before upload, TensorFlow.js runs MobileNet on 15 views of the photo and checks that the chosen species (dog or cat) is clearly in it. A first post goes live right away when the photo passes, but the browser's verdict can be forged, so the database adds its own layers: a second post within 24 hours from a device the admin hasn't approved yet waits for review, any text with links, gambling spam or profanity waits for review, the admin gets a push for every post from a new device, and two reports hide a post that no admin has approved. Sighting photos from new devices wait for review too.
+- **Fast for real users, slow for pranksters.** Before upload, TensorFlow.js runs MobileNet on 15 views of the photo and checks that the chosen species (dog or cat) is clearly in it. A new device's first two posts in 24 hours go live right away when the photo passes, but the browser's verdict can be forged, so the database adds its own layers: a third post within 24 hours from a device the admin hasn't approved yet waits for review, any text with links, gambling spam or profanity waits for review (including words split with spaces or dots), the admin gets a push for every post from a new device and has 10 minutes to hide it before area alerts go out, and two reports hide a post that no admin has approved. Sighting and place photos from new devices wait for review too.
 
 ## Features
 
@@ -41,7 +47,7 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - Light and dark mode, with a theme toggle that remembers your choice
 - Photo check: TensorFlow.js + MobileNet in the browser flags photos that are not a dog or cat (drawings, people, objects); those posts wait for admin approval, and the admin gets a phone alert
 - Area alerts: pick the areas you care about (or the whole island) and get a phone alert when a pet goes missing or is found there
-- Automatic matching: each new lost or found post is compared with open posts of the opposite type (species, colour, area or distance, date), and likely matches get a phone alert
+- Automatic matching: each new lost or found post is compared with open posts of the opposite type (species, colour, area or distance, date), and likely matches get a phone alert. On the notice page the matches are re-ranked in the browser by how alike the two photos look (MobileNet) and by breed
 - Breed picker (32 dog and cat breeds), required fields checked both in the form and in the database
 - Search by name, species, breed, colour or area; filter by species, area and status
 - Small thumbnails are generated in the browser for the home page, cutting image traffic about 15–20× for phone photos
@@ -54,7 +60,7 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 Requires Node.js 20 or newer.
 
 1. Create a project at [supabase.com](https://supabase.com) (region: Singapore).
-2. In the SQL Editor, run `supabase/schema.sql`, then `supabase/UPDATE_ALL.sql`.
+2. In the SQL Editor, run `supabase/schema.sql`, then `supabase/UPDATE_ALL.sql`, then files `010` to `023` in order. Put your own `PUSH_SECRET` in `010` and `011`, and your own project ref in `private.photo_ok` in `023`.
 3. Copy `.env.example` to `.env.local` and fill in your Project URL and anon key.
 4. Start the dev server:
 
@@ -100,8 +106,9 @@ public/         icons and sample images
 
 - Row Level Security on every table. The browser can read, but cannot write directly; all writes go through database functions.
 - Edit tokens are random 128-bit values, stored as bcrypt hashes. The real token lives only in the owner's browser.
-- Rate limits per IP on posting, sightings, uploads and token guessing.
-- Only image URLs from the site's own storage are accepted, and only JPG/PNG/WebP up to 5 MB.
+- Rate limits per IP on posting, sightings, reports, uploads and token guessing. IPv6 addresses count per /64 network, so rotating addresses does not help.
+- Only image URLs from this project's own storage are accepted, a file name already used by a post cannot be uploaded to again, and only JPG/PNG/WebP up to 5 MB.
+- No third-party scripts: browser libraries are served from `public/vendor`, and the CSP allows scripts from this site only.
 - Security headers (CSP, X-Frame-Options, nosniff, HSTS) and CSV-injection protection in exports.
 - Never put the `service_role` key in the code or in `.env.local`.
 
@@ -109,5 +116,6 @@ public/         icons and sample images
 
 - Recover edit rights for a post from another device (secret link)
 - Ask owners "found yet?" after a week and close stale posts
-- LINE contact button on cards
+- Alerts through a LINE Official Account
+- Photo check on the server, since the browser's result can be forged
 - CAPTCHA (Cloudflare Turnstile)
