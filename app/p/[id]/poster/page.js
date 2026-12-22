@@ -12,7 +12,7 @@ function loadQr() {
   if (window.qrcode) return Promise.resolve(window.qrcode);
   return new Promise((ok, no) => {
     const s = document.createElement("script");
-    s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js";
+    s.src = "/vendor/qrcode-1.4.4.js";
     s.onload = () => ok(window.qrcode);
     s.onerror = () => no(new Error(t("qr_fail")));
     document.head.appendChild(s);
@@ -32,7 +32,7 @@ function doPrint() {
 }
 
 // บันทึกโปสเตอร์เป็นรูป PNG ใช้ได้ทุกเครื่อง (มือถือ: เปิดเมนูแชร์ → บันทึกรูปภาพ / คอม: ดาวน์โหลดไฟล์)
-const H2I = "https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js";
+const H2I = "/vendor/html-to-image-1.11.11.js";
 function loadH2I() {
   if (window.htmlToImage) return Promise.resolve(window.htmlToImage);
   return new Promise((res, rej) => {

@@ -1,13 +1,15 @@
 /** @type {import('next').NextConfig} */
 const isProd = process.env.NODE_ENV === "production";
-const supa = "https://*.supabase.co wss://*.supabase.co";
+// จำกัดให้ติดต่อได้เฉพาะโปรเจกต์ Supabase ของเรา
+const supaHost = (process.env.NEXT_PUBLIC_SUPABASE_URL || "").match(/^https:\/\/([a-z0-9.-]+)/)?.[1] || "*.supabase.co";
+const supa = `https://${supaHost} wss://${supaHost}`;
 const csp = [
   "default-src 'self'",
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com${isProd ? "" : " 'unsafe-eval'"}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isProd ? "" : " 'unsafe-eval'"}`,
   "style-src 'self' 'unsafe-inline'",
-  "img-src 'self' data: blob: https://*.supabase.co https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com",
+  `img-src 'self' data: blob: https://${supaHost} https://*.tile.openstreetmap.org https://*.basemaps.cartocdn.com`,
   "font-src 'self' data:",
-  `connect-src 'self' ${supa} https://cdn.jsdelivr.net https://unpkg.com https://storage.googleapis.com https://api.mymemory.translated.net${isProd ? "" : " ws: wss: http: https:"}`,
+  `connect-src 'self' ${supa} https://storage.googleapis.com https://api.mymemory.translated.net${isProd ? "" : " ws: wss: http: https:"}`,
   "worker-src 'self' blob:",
   "frame-ancestors 'none'",
   "base-uri 'self'",

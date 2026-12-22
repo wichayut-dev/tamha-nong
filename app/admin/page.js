@@ -7,7 +7,7 @@ import ImagePicker from "@/components/ImagePicker";
 import { useToast } from "@/components/Toast";
 import {
   supabase, isConfigured, subscribePosts, adminListPosts, adminUpdatePost,
-  adminDeletePost, adminDeleteSighting, adminShowSighting, adminDeleteReport, uploadPhoto,
+  adminDeletePost, adminDeleteSighting, adminShowSighting, adminDeleteReport, adminHeldPhotos, adminReviewPlace, uploadPhoto,
 } from "@/lib/supabase";
 import { AREAS, FUR, STATUS, areaName, petTitle, safePhoto, timeAgo } from "@/lib/data";
 import TimeAgo from "@/components/TimeAgo";
@@ -92,7 +92,7 @@ function Dashboard({ email }) {
   const [confirmDel, setConfirmDel] = useState(null);
   const [toast, show] = useToast();
 
-  const load = useCallback(() => adminListPosts().then((d) => { setPosts(d); setErr(null); }).catch((e) => setErr(e.message)), []);
+  const load = useCallback(() => Promise.all([adminListPosts(), adminHeldPhotos()]).then(([d, held]) => { setPosts(d.map((p) => ({ ...p, held_place: held[p.id] ?? null }))); setErr(null); }).catch((e) => setErr(e.message)), []);
   useEffect(() => { load(); return subscribePosts(load); }, [load]);
 
   const counts = useMemo(() => {
@@ -185,6 +185,7 @@ function Dashboard({ email }) {
                 {petTitle(p)}
                 {p.hidden && <span className="pill muted" style={{ marginLeft: 6 }}>{p.pending ? "รอตรวจ" : "ซ่อน"}</span>}
                 {p.sightings?.some((s) => s.hidden) && <span className="flag">รูปเห็นน้องรอตรวจ</span>}
+                {p.held_place && <span className="flag">รูปสถานที่รอตรวจ</span>}
                 {p.reports?.length > 0 && <span className="flag">รายงาน {p.reports.length}</span>}
               </strong>
               <span className="meta">{areaName(p.area)} · <TimeAgo iso={p.created_at} /> · เห็น {p.sightings?.length ?? 0} ครั้ง</span>
@@ -221,6 +222,7 @@ function Dashboard({ email }) {
           onPhoto={(blob) => act(async () => adminUpdatePost(cur.id, { photo_url: blob ? await uploadPhoto(blob) : null }), blob ? "เปลี่ยนรูปแล้ว" : "เอารูปออกแล้ว")}
           onDeleteSighting={(sid) => act(() => adminDeleteSighting(sid), "ลบข้อมูลการพบเห็นแล้ว")}
           onShowSighting={(sid) => act(() => adminShowSighting(sid), "แสดงการพบเห็นแล้ว")}
+          onReviewPlace={(ok) => act(() => adminReviewPlace(cur.id, ok), ok ? "แสดงรูปสถานที่แล้ว" : "ลบรูปสถานที่แล้ว")}
           onDeleteReport={(rid) => act(() => adminDeleteReport(rid), "ปิดรายงานแล้ว")}
         />
       )}
@@ -229,7 +231,7 @@ function Dashboard({ email }) {
   );
 }
 
-function Editor({ post, onClose, onSave, onPhoto, onDeleteSighting, onShowSighting, onDeleteReport }) {
+function Editor({ post, onClose, onSave, onPhoto, onDeleteSighting, onShowSighting, onReviewPlace, onDeleteReport }) {
   const [newPhoto, setNewPhoto] = useState(null);
   const [uploading, setUploading] = useState(false);
   const fields = ["name", "status", "species", "species_other", "fur", "area", "description", "reward", "contact_name", "phone", "line_id"];
@@ -273,6 +275,17 @@ function Editor({ post, onClose, onSave, onPhoto, onDeleteSighting, onShowSighti
             </>
           )}
         </section>
+        {safePhoto(post.held_place) && (
+          <section className="panel">
+            <h3>รูปสถานที่รอตรวจ</h3>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={safePhoto(post.held_place)} alt="รูปสถานที่ที่รอตรวจ" referrerPolicy="no-referrer" style={{ maxWidth: "100%", maxHeight: 320, objectFit: "contain" }} />
+            <div style={{ display: "flex", gap: 6 }}>
+              <button type="button" className="btn small" onClick={() => onReviewPlace(true)}>แสดง</button>
+              <button type="button" className="btn small danger" onClick={() => onReviewPlace(false)}>ลบรูปนี้</button>
+            </div>
+          </section>
+        )}
         <div className="meta">ลงประกาศ {new Date(post.created_at).toLocaleString("th-TH")} · <Link href={`/p/${post.id}`} style={{ color: "var(--sea)" }}>เปิดหน้าประกาศ</Link></div>
 
         <section className="panel">
