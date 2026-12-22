@@ -4,6 +4,8 @@
 
 **Live site: [tamha-nong.vercel.app](https://tamha-nong.vercel.app)**
 
+[![tests](https://github.com/wichayut-dev/tamha-nong/actions/workflows/test.yml/badge.svg)](https://github.com/wichayut-dev/tamha-nong/actions/workflows/test.yml)
+
 A lost-and-found pet board for Phuket. Post once, instead of copy-pasting into every Facebook group. The site opens in Thai and can be switched to English, Chinese or Russian for tourists and expats.
 
 ![Home page](docs/home.jpg)
@@ -33,6 +35,18 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 
 ## Features
 
+- **Report a lost or found pet** with photos and a map pin, no account needed
+- **"I saw this one"**: anyone can report where and when, and the owner's phone gets an alert
+- **Area alerts** by Web Push when a pet goes missing or is found in the areas you pick
+- **Automatic matching** of lost and found posts, re-ranked by how alike the photos look
+- **Photo check in the browser** with TensorFlow.js, at no server cost
+- **Printable A4 poster** with a QR code
+- **4 languages** (Thai, English, 中文, Русский), dark mode, installable as a PWA
+- **Admin page** for review, reports and CSV export
+
+<details>
+<summary>All features</summary>
+
 - Report a lost or found pet with a photo of the animal and of the place (HEIC photos from iPhone are supported)
 - Pin the location on a map: use your current position or paste a Google Maps link
 - "I saw this one" button, so people can report where and when they spotted the pet
@@ -52,6 +66,21 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - Search by name, species, breed, colour or area; filter by species, area and status
 - Small thumbnails are generated in the browser for the home page, cutting image traffic about 15–20× for phone photos
 - Save the poster as an image on phones (share sheet), where printing to PDF is not available
+
+</details>
+
+## How it works
+
+```mermaid
+flowchart LR
+  B["Browser (Next.js PWA)<br/>photo check: TensorFlow.js"] -->|"read: Row Level Security<br/>write: SQL functions + rate limits"| DB[("Supabase PostgreSQL")]
+  B -->|"upload"| ST["Supabase Storage"]
+  DB -->|"new post or sighting<br/>(pg_net + shared secret)"| API["Vercel API route<br/>encrypts the message"]
+  API -->|"Web Push"| P["Google / Apple / Mozilla<br/>push service"]
+  P --> U["Phone, even with the site closed"]
+```
+
+There is no separate backend server. The rules live in the database, so they still hold if someone skips the website and calls the API directly.
 
 **Tech stack:** Next.js 15 · React 19 · Supabase (PostgreSQL, Storage, Realtime, Auth) · Leaflet + OpenStreetMap · Vercel
 
@@ -92,6 +121,15 @@ Import this repo into Vercel, add `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SU
 For phone alerts, also add `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY` (a P-256 key pair; the public key must match `lib/push-client.js`) and `PUSH_SECRET` (any long random string), then run `supabase/010_push.sql` with the same `PUSH_SECRET`. A daily Vercel cron calls `/api/keepalive` so the free Supabase project is not paused.
 Then set your site URL in Supabase → Authentication → URL Configuration → Site URL (only needed for password-reset emails).
 
+## Tests
+
+```bash
+npm test          # Web Push encryption against the RFC 8291 example, push host allowlist, photo similarity
+npm run test:db   # needs a local Postgres 16
+```
+
+`test:db` builds a throwaway database from every SQL file, then attacks it as a visitor holding only the public key: editing other people's posts, swapping photos after approval, rotating IPv6 addresses, spam with split-up words, fake alert sign-ups and more. GitHub Actions runs both, plus a production build, on every push.
+
 ## Project structure
 
 ```
@@ -100,6 +138,7 @@ components/     UI components
 lib/            area data and database helpers
 supabase/       SQL for tables, permissions and upgrades
 public/         icons and sample images
+tests/          unit tests and database attack tests
 ```
 
 ## Security
