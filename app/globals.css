@@ -2204,3 +2204,11 @@ body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-even
 }
 @media (max-width: 600px) { html:root:root .h-panel { justify-content: flex-start !important; } }
 @media (max-width: 900px) and (min-width: 601px) { html:root:root .h-banner .h-nums li { min-width: 88px !important; } html:root:root .h-banner .h-nums li span { padding-inline: 8px; font-size: 13px; } }
+
+/* v51 ป้ายสูงเท่ากันทุกสถานะ รูปจึงเริ่มตรงกันทั้งแถว + ข้อความบนการ์ดที่น้องกลับบ้านแล้ว */
+.pcard.pcard.pcard.pcard.pcard .pc-band { display: flex; justify-content: center; height: 58px; }
+.pcard.pcard.pcard.pcard.pcard .pc-band span, .pcard.pcard.pcard.pcard.pcard.home .pc-band span { display: flex; align-items: center; justify-content: center; height: 100%; box-sizing: border-box; padding-top: 0; padding-bottom: 3px; white-space: nowrap; }
+.pc-safe { margin: 0; text-align: center; font-weight: 700; font-size: 18px; color: #1f5fae; }
+.pc-safe.big { font-size: 20px; padding: 18px; }
+:root[data-theme="dark"] .pc-safe.big { color: #9cc8ff; }
+@media (max-width: 600px) { .pcard.pcard.pcard.pcard.pcard .pc-band { height: 40px; } .pcard .pc-safe { font-size: 14.5px; } }

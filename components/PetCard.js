@@ -47,6 +47,7 @@ export default function PetCard({ post }) {
         {post.reward && post.status === "lost" && <div className="pc-reward"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><rect x="3" y="8" width="18" height="4" /><path d="M5 12v9h14v-9M12 8v13M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0" /></svg>{t("card_reward", { r: "" }).trim()} <Tr>{rewardText(post.reward)}</Tr></div>}
       </div>
       <div className="pc-foot">
+        {post.status === "home" ? <p className="pc-safe">{t("safe_home")}</p> : (<>
         <a className="pc-phone" href={`tel:${post.phone}`}>
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1Z" /></svg>
           {t("call")} {phoneShown}
@@ -57,6 +58,7 @@ export default function PetCard({ post }) {
             LINE
           </a>
         )}
+        </>)}
         <Link href={href} className="pc-more">{t("view_detail")}</Link>
       </div>
       <div className="pc-tabs" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <i key={i} />)}</div>
