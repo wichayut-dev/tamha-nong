@@ -1,5 +1,5 @@
 "use client";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useRef } from "react";
 import Tr from "@/components/Tr";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
@@ -23,6 +23,7 @@ const PostMiniMap = dynamic(() => import("@/components/PostMiniMap"), { ssr: fal
 export default function PostPage() {
   const { id } = useParams();
   const router = useRouter();
+  const zoomRef = useRef(null);
   const [toast, showToast] = useToast();
   const [post, setPost] = useState(undefined);
   const [error, setError] = useState(null);
@@ -120,10 +121,21 @@ export default function PostPage() {
       <div className="detail">
         <div className="media">
           <div className="photo">
-            {safePhoto(post.photo_url) && <span className="pc-blur" style={{ backgroundImage: `url("${safePhoto(post.photo_url)}")` }} />}
             <PetPhoto post={post} size={190} />
+            {safePhoto(post.photo_url) && (
+              <button type="button" className="photo-zoom" onClick={() => zoomRef.current?.showModal()}>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" /></svg>{t("full_photo")}</span>
+              </button>
+            )}
             <span className={`pill ${post.status}`}>{STATUS[post.status]}</span>
           </div>
+          {safePhoto(post.photo_url) && (
+            <dialog ref={zoomRef} className="photo-full" aria-label={t("full_photo")} onClick={() => zoomRef.current?.close()}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={safePhoto(post.photo_url)} alt={petTitle(post)} referrerPolicy="no-referrer" />
+              <button type="button">{t("close")}</button>
+            </dialog>
+          )}
           <div className="mini-wrap">
             <PostMiniMap post={post} />
             {safePhoto(post.place_photo_url) && (
