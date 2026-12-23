@@ -9,7 +9,7 @@ import ImagePicker from "@/components/ImagePicker";
 import WhenPicker, { toLocalInput } from "@/components/WhenPicker";
 import SetupNotice from "@/components/SetupNotice";
 import { useToast } from "@/components/Toast";
-import { addSighting, deletePost, getPost, isConfigured, markHome, reportPost, subscribePosts, uploadPhoto } from "@/lib/supabase";
+import { addSighting, deletePost, editPost, getPost, isConfigured, markHome, reportPost, subscribePosts, uploadPhoto } from "@/lib/supabase";
 import { AREAS, STATUS, postBreed, areaName, eventAt, eventVerb, furName, fullDateTime, isSample, cleanDesc, seenAt, getToken, gmapsAreaUrl, gmapsUrl, nearestArea, petTitle, safePhoto, speciesName, lineUrl, rewardText } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import { checkPhoto } from "@/lib/photo-check";
@@ -221,6 +221,7 @@ export default function PostPage() {
               <dt>{t("f_area")}</dt><dd>{areaName(post.area)}</dd>
               {eventVerb(post) && <><dt>{t(post.status === "found" ? "f_when_found" : "f_when_lost")}</dt><dd>{fullDateTime(eventAt(post))}</dd></>}
               <dt>{t("f_posted")}</dt><dd>{fullDateTime(post.created_at)}</dd>
+              {post.edited_at && <><dt>{t("f_edited")}</dt><dd>{fullDateTime(post.edited_at)}</dd></>}
               {post.reward && <><dt>{t("f_reward")}</dt><dd style={{ color: "var(--lost)" }}><Tr>{rewardText(post.reward)}</Tr></dd></>}
             </dl>
             <a className="btn gmaps" href={gmapsUrl(post.lat, post.lng)} target="_blank" rel="noopener noreferrer">
@@ -253,7 +254,17 @@ export default function PostPage() {
 
           <MatchList post={post} />
 
+          {token && panel === "edit" && post.status !== "home" && (
+            <EditForm post={post} busy={busy} onCancel={() => setPanel(null)}
+              onSave={(f) => run(async () => {
+                if (!(await editPost(post.id, token, f))) throw new Error(t("bad_token"));
+                setPanel(null); await load();
+              }, t("edit_saved"))} />
+          )}
           <div className="btns">
+            {token && post.status !== "home" && panel !== "edit" && (
+              <button className="btn small" onClick={() => setPanel("edit")}>{t("edit_mine")}</button>
+            )}
             {token && post.status !== "home" && (
               <button className="btn homebtn" onClick={onHome} disabled={busy}>{t("mark_home")}</button>
             )}
@@ -311,6 +322,35 @@ export default function PostPage() {
       </div>
       {toast}
     </>
+  );
+}
+
+function EditForm({ post, busy, onCancel, onSave }) {
+  const [f, setF] = useState(() => Object.fromEntries(["name", "description", "contact_name", "phone", "line_id"].map((k) => [k, post[k] ?? ""])));
+  const [err, setErr] = useState("");
+  const set = (k) => (e) => { setF((s) => ({ ...s, [k]: e.target.value })); setErr(""); };
+  function submit(e) {
+    e.preventDefault();
+    if (!f.description.trim()) return setErr(t("err_desc"));
+    if (!/^[0-9+\- ]{9,15}$/.test(f.phone.trim())) return setErr(t("err_phone"));
+    if (f.line_id.trim() && !/^[A-Za-z0-9._@-]{1,40}$/.test(f.line_id.trim())) return setErr(t("err_line"));
+    onSave(f);
+  }
+  return (
+    <form className="inline-form edit-form" onSubmit={submit} noValidate>
+      <h3>{t("edit_mine")}</h3>
+      <label className="f">{t("phone")}<input id="ed-phone" type="tel" maxLength={15} value={f.phone} onChange={set("phone")} /></label>
+      <label className="f">LINE ID <span className="hint">{t("optional")}</span><input id="ed-line" type="text" maxLength={40} value={f.line_id} onChange={set("line_id")} /></label>
+      <label className="f">{t("contact_name")} <span className="hint">{t("optional")}</span><input id="ed-cname" type="text" maxLength={60} value={f.contact_name} onChange={set("contact_name")} /></label>
+      <label className="f">{t("pet_name")} <span className="hint">{t("optional")}</span><input id="ed-name" type="text" maxLength={40} value={f.name} onChange={set("name")} /></label>
+      <label className="f">{t("features")}<textarea id="ed-desc" maxLength={300} value={f.description} onChange={set("description")} /></label>
+      <p className="edit-lock">{t("edit_locked")}</p>
+      {err && <div className="err" role="alert">{err}</div>}
+      <div className="edit-acts">
+        <button type="button" className="btn" disabled={busy} onClick={onCancel}>{t("cancel")}</button>
+        <button type="submit" className="btn primary" disabled={busy}>{busy ? t("sending") : t("edit_save")}</button>
+      </div>
+    </form>
   );
 }
 

@@ -143,3 +143,26 @@ begin
   perform t_ok(n = 2, 'the admin can delete those files');
 end $$;
 reset role; reset session authorization;
+
+-- ===== เจ้าของแก้ประกาศ (025) =====
+do $$ begin perform set_config('request.uid', '', false); end $$;
+set session authorization authenticator;
+set role anon;
+do $$
+declare a record; p record;
+begin
+  perform t_ip('10.0.9.1');
+  select * into a from create_post('lost','dog','เดิม','white','patong',7.89,98.29,'รายละเอียดเดิม','0800000000','5000',t_photo('edit-main'),null,null,null,now(),null,'ok',null);
+  perform t_ok(edit_post(a.id, a.edit_token, 'ใหม่', 'ปลอกคอแดง', 'เก่ง', '081-111-1111', 'keng'), 'the owner can edit their post');
+  select * into p from posts where id = a.id;
+  perform t_ok(p.name = 'ใหม่' and p.phone = '081-111-1111' and p.edited_at is not null, 'the edit is saved and marked');
+  perform t_ok(p.reward = '5000' and p.photo_url = t_photo('edit-main') and p.status = 'lost', 'reward, photo and status stay locked');
+  perform t_ok(not edit_post(a.id, 'wrong', 'x', 'x', null, '0811111111', null), 'a wrong token cannot edit');
+  perform t_ok(t_denied(format('select edit_post(%L,%L,''x'',''เว็บตรง สล็อต'',null,''0811111111'',null)', a.id, a.edit_token)), 'spam text is refused in an edit');
+  perform t_ok(t_denied(format('select edit_post(%L,%L,''x'',''ok'',null,''abc'',null)', a.id, a.edit_token)), 'a bad phone number is refused in an edit');
+  perform t_ok((select description = 'ปลอกคอแดง' from posts where id = a.id), 'a refused edit changes nothing');
+  perform t_ok(t_denied(format('update posts set reward = ''1'' where id = %L', a.id)), 'the reward cannot be changed directly');
+  perform mark_home(a.id, a.edit_token);
+  perform t_ok(not edit_post(a.id, a.edit_token, 'x', 'x', null, '0811111111', null), 'a closed post cannot be edited');
+end $$;
+reset role; reset session authorization;

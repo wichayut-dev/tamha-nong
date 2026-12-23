@@ -61,7 +61,7 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - Phone alerts (Web Push) for the person who posted: when someone taps "I saw this one", their phone gets a notification even if the site is closed. Encryption (RFC 8291) and VAPID signing (RFC 8292) are written with `node:crypto`, with no extra library. On iPhone the site must be added to the Home Screen first (iOS 16.4+)
 - Directions to the pin through Google Maps
 - Printable A4 poster with a QR code
-- Owners can close or delete their own post without creating an account
+- Owners can edit, close or delete their own post without creating an account; the reward, photo, place and time are locked after posting
 - New posts appear on every device instantly; posts older than 60 days are hidden automatically
 - Admin page: edit, hide, delete, review reports, export CSV
 - Installable on phones as a PWA
@@ -97,7 +97,7 @@ There is no separate backend server. The rules live in the database, so they sti
 Requires Node.js 20 or newer.
 
 1. Create a project at [supabase.com](https://supabase.com) (region: Singapore).
-2. In the SQL Editor, run `supabase/schema.sql`, then `supabase/UPDATE_ALL.sql`, then files `010` to `024` in order. Put your own `PUSH_SECRET` in `010` and `011`, and your own project ref in `private.photo_ok` in `024`.
+2. In the SQL Editor, run `supabase/schema.sql`, then `supabase/UPDATE_ALL.sql`, then files `010` to `025` in order. Put your own `PUSH_SECRET` in `010` and `011`, and your own project ref in `private.photo_ok` in `025`.
 3. Copy `.env.example` to `.env.local` and fill in your Project URL and anon key.
 4. Start the dev server:
 

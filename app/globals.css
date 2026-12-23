@@ -2415,3 +2415,8 @@ html:root:root .bulk-go:disabled { opacity: .4; cursor: not-allowed; }
 html:root:root .search > input[type=search] { border: 0 !important; background: transparent !important; box-shadow: none !important; }
 .unused-bar { flex-wrap: wrap; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); }
 .unused-acts { display: flex; gap: 8px; margin-left: auto; }
+
+/* v65 เจ้าของแก้ประกาศ */
+.edit-form h3 { margin: 0; font-size: 19px; }
+.edit-lock { margin: 0; padding: 10px 12px; font-size: 14px; line-height: 1.55; background: var(--bg); border-left: 3px solid var(--accent); }
+.edit-acts { display: flex; gap: 8px; justify-content: flex-end; }
