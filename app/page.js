@@ -1,5 +1,4 @@
 "use client";
-import AreaAlerts from "@/components/AreaAlerts";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, Fragment } from "react";
 import PetCard from "@/components/PetCard";
@@ -194,16 +193,13 @@ export default function FeedPage() {
           <div className="x-grid">{Array.from({ length: 4 }, (_, i) => <div className="skeleton x-skel" key={i} />)}</div>
         ) : posts && shown.length ? (
           <div className="x-grid">
-            {shown.slice(0, 4).map((p) => <PetCard key={p.id} post={p} />)}
-            <div className="h-alerts" key="alerts"><AreaAlerts /></div>
-            {shown.slice(4).map((p) => <PetCard key={p.id} post={p} />)}
+            {shown.map((p) => <PetCard key={p.id} post={p} />)}
           </div>
         ) : posts ? (
           <div className="empty x-empty">
             {posts.length ? <>{t("no_match")}<br />{t("no_match2")}</> : <>{t("no_posts")}<br /><Link href="/new" className="x-go" style={{ marginTop: 14, display: "inline-flex" }}>{t("first_post")}</Link></>}
           </div>
         ) : null}
-        {posts && !shown.length && <div className="h-alerts"><AreaAlerts /></div>}
       </section>
       <aside className="h-side">
         <div className="x-panel x-map" aria-label={t("feed_aria")}>

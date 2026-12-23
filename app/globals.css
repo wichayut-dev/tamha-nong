@@ -2295,3 +2295,16 @@ html:root:root .leaflet-marker-icon .pp::before { content: ""; position: absolut
 html:root:root .map-tab i { border-radius: 50% !important; }
 html:root:root .leaflet-marker-icon .pp-clip { position: absolute; inset: 0; border-radius: 50% !important; overflow: hidden; }
 .map-tab i { clip-path: circle(50%); }
+
+/* v55 รับแจ้งเตือนอยู่ในกระดิ่งปุ่มเดียว หน้าแรกไม่มีแถบคั่น */
+.bell-dot { position: absolute; top: 5px; right: 5px; width: 12px; height: 12px; background: #d42828; border: 2px solid var(--surface); border-radius: 50%; clip-path: circle(50%); }
+html:root:root .area-alerts.in-bell { display: grid; gap: 8px; margin: 10px 0; padding: 12px !important; border: 1px solid var(--line) !important; background: var(--accent-soft, #eaf3fd) !important; box-shadow: none !important; }
+html:root:root[data-theme="dark"] .area-alerts.in-bell { background: #1a2d49 !important; }
+html:root:root .area-alerts.in-bell.on { padding: 8px 12px !important; }
+.in-bell p { margin: 0; } .in-bell .ab-why { font-size: 14.5px; line-height: 1.45; }
+.in-bell .btn.block { width: 100%; min-height: 46px; justify-content: center; }
+.in-bell .hint.ok { color: #1e8a4c; font-weight: 600; } :root[data-theme="dark"] .in-bell .hint.ok { color: #6fe0a2; }
+.ab-on { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 14.5px; }
+.ab-link { justify-self: center; min-height: 36px; padding: 4px 8px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 14.5px; text-decoration: underline; cursor: pointer; flex: none; }
+.bell-dot { width: 10px; height: 10px; border: 0; }
+html:root:root .in-bell .btn.primary.block { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }

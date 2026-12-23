@@ -1,11 +1,11 @@
 "use client";
-// รับแจ้งเตือนเข้ามือถือเมื่อมีน้องหายในพื้นที่ที่เลือก (ไม่ต้องมีบัญชี)
+// ส่วนบนของกระดิ่ง: กดปุ่มเดียวรับแจ้งเตือนทั้งเกาะ หรือเลือกเฉพาะพื้นที่ (ไม่ต้องมีบัญชี)
 import { useEffect, useState } from "react";
 import { AREAS, areaName } from "@/lib/data";
 import { isIos, isStandalone, pushSupported, savedAreas, setAreaAlerts } from "@/lib/push-client";
 import { t } from "@/lib/i18n";
 
-export default function AreaAlerts() {
+export default function AreaAlerts({ onChange }) {
   const [saved, setSaved] = useState([]);
   const [pick, setPick] = useState([]);
   const [open, setOpen] = useState(false);
@@ -33,7 +33,7 @@ export default function AreaAlerts() {
     setMsg("");
     try {
       const r = await setAreaAlerts(list);
-      if (r === "on" || (r === "off" && !list.length)) { setSaved(list); setMsg(t(list.length ? "aa_saved" : "aa_stopped")); }
+      if (r === "on" || (r === "off" && !list.length)) { setSaved(list); onChange?.(list.length > 0); setMsg(t(list.length ? "aa_saved" : "aa_stopped")); }
       else { setPick(saved); setMsg(t(r === "denied" ? "push_denied" : "push_err")); }
     } catch (e) {
       console.error("[tamha-nong] area alerts:", e);
@@ -43,25 +43,29 @@ export default function AreaAlerts() {
     }
   }
 
+  const on = saved.length > 0;
+  const okMsg = msg === t("aa_saved") || msg === t("aa_stopped");
   return (
-    <div className="area-alerts">
-      <div className="aa-row">
-        <svg className="aa-ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-          <path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" />
-        </svg>
-        <p>
-          {saved.length
-            ? t("aa_on", { areas: saved.length === Object.keys(AREAS).length ? t("aa_whole") : saved.map(areaName).join(", ") })
-            : t("aa_title")}
-        </p>
-        {!open && support === "ok" && (
-          <button type="button" className="btn small" onClick={() => setOpen(true)} aria-expanded={open}>
-            {saved.length ? t("aa_edit") : t("aa_pick")}
-          </button>
-        )}
-      </div>
-      {support === "ios" && <p className="hint">{t("push_ios")}</p>}
-      {support === "no" && <p className="hint">{t("push_unsupported")}</p>}
+    <div className={`area-alerts in-bell${on ? " on" : ""}`}>
+      {on ? (
+        <div className="ab-on">
+          <span>{t("bn_on")} <b>{saved.length === all.length ? t("aa_whole") : saved.map(areaName).join(", ")}</b></span>
+          {!open && <button type="button" className="ab-link" onClick={() => setOpen(true)}>{t("aa_edit")}</button>}
+        </div>
+      ) : (
+        <>
+          <p className="ab-why">{t("bn_why")}</p>
+          {support === "ok" && !open && (
+            <>
+              <button type="button" className="btn primary block" onClick={() => toggle("*")} disabled={busy}>{busy ? t("sending") : t("bn_all")}</button>
+              <button type="button" className="ab-link" onClick={() => setOpen(true)}>{t("bn_some")}</button>
+            </>
+          )}
+          {support === "ios" && <p className="hint">{t("push_ios")}</p>}
+          {support === "no" && <p className="hint">{t("push_unsupported")}</p>}
+        </>
+      )}
+      {msg && !busy && <p className={"hint" + (okMsg ? " ok" : " err")} role="status">{msg}</p>}
       {open && (
         <div className="aa-pick">
           <div className="aa-areas" role="group" aria-label={t("aa_pick")}>
@@ -81,7 +85,6 @@ export default function AreaAlerts() {
             )}
             <button type="button" className="btn small" onClick={() => { setOpen(false); setMsg(""); }}>{t("aa_done")}</button>
           </div>
-          {msg && <p className={"hint" + (msg === t("aa_saved") || msg === t("aa_stopped") ? "" : " err")} role="status">{busy ? t("sending") : msg}</p>}
         </div>
       )}
     </div>

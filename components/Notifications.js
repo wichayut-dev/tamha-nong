@@ -6,6 +6,8 @@ import { areaName, getToken, petTitle } from "@/lib/data";
 import { t } from "@/lib/i18n";
 import TimeAgo from "./TimeAgo";
 import { PetPhoto } from "./PetAvatar";
+import AreaAlerts from "./AreaAlerts";
+import { isIos, pushSupported, savedAreas } from "@/lib/push-client";
 
 const Ctx = createContext(null);
 export const useNotifications = () => useContext(Ctx);
@@ -124,6 +126,9 @@ export default function NotificationsProvider({ children }) {
 export function Bell() {
   const ctx = useNotifications();
   const [open, setOpen] = useState(false);
+  // จุดแดงบอกว่ายังไม่ได้เปิดรับแจ้งเตือน (ไม่ขึ้นในเบราว์เซอร์ที่รับแจ้งเตือนไม่ได้)
+  const [hint, setHint] = useState(false);
+  useEffect(() => { setHint(!savedAreas().length && (pushSupported() || isIos())); }, []);
   const ref = useRef(null);
   useEffect(() => {
     if (!open) return;
@@ -132,14 +137,14 @@ export function Bell() {
     return () => document.removeEventListener("pointerdown", onDoc);
   }, [open]);
   if (!ctx) return null;
-  const { items, unread, markAllRead, clear, perm, enableBrowser } = ctx;
+  const { items, unread, markAllRead, clear, perm } = ctx;
 
   return (
     <div className="bell-wrap" ref={ref}>
       <button className="bell" aria-label={t("notifs_aria", { n: unread })} aria-expanded={open}
         onClick={() => { setOpen((o) => !o); if (!open) setTimeout(markAllRead, 1500); }}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
-        {unread > 0 && <span className="badge">{unread > 9 ? "9+" : unread}</span>}
+        {unread > 0 ? <span className="badge">{unread > 9 ? "9+" : unread}</span> : hint && <span className="bell-dot"><span className="sr-only">{t("bn_all")}</span></span>}
       </button>
       {open && (
         <div className="bell-panel" role="dialog" aria-label={t("notifs")}>
@@ -147,9 +152,7 @@ export function Bell() {
             <strong>{t("notifs")}</strong>
             {items.length > 0 && <button className="report-link" onClick={clear}>{t("clear_all")}</button>}
           </div>
-          {perm === "default" && (
-            <button className="btn small primary block" onClick={enableBrowser}>{t("enable_notifs")}</button>
-          )}
+          <AreaAlerts onChange={(on) => setHint(!on)} />
           {perm === "denied" && <span className="hint">{t("notifs_denied")}</span>}
           <div className="bell-list">
             {items.length ? items.map((n) => (
@@ -161,7 +164,7 @@ export function Bell() {
                   <small><TimeAgo iso={n.at} /></small>
                 </div>
               </Link>
-            )) : <div className="empty" style={{ padding: "24px 8px" }}>{t("no_notifs1")}<br />{t("no_notifs2")}</div>}
+            )) : <div className="empty" style={{ padding: "24px 8px" }}>{t("no_notifs1")}</div>}
           </div>
         </div>
       )}
