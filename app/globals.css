@@ -2244,3 +2244,24 @@ html:root:root .h-chip:not(.sp-all) .h-chip-ico { background: transparent !impor
   html:root:root .h-panel .h-div { display: none; }
 }
 @media (max-width: 350px) { html:root:root .h-banner .h-nums li span { font-size: 11px; padding-inline: 6px; white-space: nowrap; } html:root:root .h-banner .h-btn { font-size: 13px; gap: 4px; white-space: nowrap; } }
+
+/* v53 หัวเว็บกระชับ: ตัวเลขเป็นแถบบรรทัดเดียว กล่องรับแจ้งเตือนอยู่ใต้ประกาศ */
+html:root:root .h-latest .h-alerts, html:root:root .x-latest .h-alerts { margin: 22px 0 0; }
+html:root:root .h-banner .h-nums { gap: 0; background: var(--surface); border: 1px solid var(--line); width: fit-content; }
+html:root:root .h-banner .h-nums li, html:root:root .h-banner .h-nums li.zero { display: flex !important; flex-direction: row; align-items: center; justify-content: center; gap: 8px; min-width: 0 !important; padding: 7px 14px !important; border: 0 !important; background: transparent !important; box-shadow: none !important; }
+html:root:root .h-banner .h-nums li + li { border-left: 1px solid var(--line) !important; }
+html:root:root .h-banner .h-nums b { font-size: 24px !important; line-height: 1 !important; }
+html:root:root .h-banner .h-nums li span { margin-top: 0; padding: 2px 12px 3px; font-size: 14px; white-space: nowrap; }
+@media (min-width: 1100px) { html:root:root .h-banner { min-height: 262px !important; padding-top: 14px !important; padding-bottom: 14px !important; gap: 11px !important; background-position: center, center 42% !important; }
+  html:root:root .h-banner .h-sub { max-width: 440px; margin-top: 2px; font-size: 15px; line-height: 1.4; }
+  html:root:root .h-banner .h-btn { padding: 10px 20px !important; } }
+@media (max-width: 600px) {
+  html:root:root .h-banner .h-nums { width: 100%; display: flex; }
+  html:root:root .h-banner .h-nums li, html:root:root .h-banner .h-nums li.zero { flex: 1 1 auto; padding: 6px 4px !important; gap: 5px; }
+  html:root:root .h-banner .h-nums b { font-size: 20px !important; }
+  html:root:root .h-banner .h-nums li span { font-size: 12.5px; padding: 1px 8px 2px; }
+}
+
+/* กล่องรับแจ้งเตือนแทรกหลังการ์ด 4 ใบแรก เต็มแถว (dense = การ์ดถัดไปเติมช่องว่าง ไม่มีรู) */
+html:root:root .x-grid { grid-auto-flow: row dense; }
+html:root:root .x-grid > .h-alerts { grid-column: 1 / -1; margin: 0; align-self: start; }

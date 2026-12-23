@@ -138,8 +138,6 @@ export default function FeedPage() {
         </div>
       </section>
 
-      <div className="h-alerts"><AreaAlerts /></div>
-
       <div className="h-filters h-panel">
         <form className="h-search" role="search" onSubmit={goResults}>
           <div className="x-input">
@@ -194,12 +192,17 @@ export default function FeedPage() {
         {!posts && !error ? (
           <div className="x-grid">{Array.from({ length: 4 }, (_, i) => <div className="skeleton x-skel" key={i} />)}</div>
         ) : posts && shown.length ? (
-          <div className="x-grid">{shown.map((p) => <PetCard key={p.id} post={p} />)}</div>
+          <div className="x-grid">
+            {shown.slice(0, 4).map((p) => <PetCard key={p.id} post={p} />)}
+            <div className="h-alerts" key="alerts"><AreaAlerts /></div>
+            {shown.slice(4).map((p) => <PetCard key={p.id} post={p} />)}
+          </div>
         ) : posts ? (
           <div className="empty x-empty">
             {posts.length ? <>{t("no_match")}<br />{t("no_match2")}</> : <>{t("no_posts")}<br /><Link href="/new" className="x-go" style={{ marginTop: 14, display: "inline-flex" }}>{t("first_post")}</Link></>}
           </div>
         ) : null}
+        {posts && !shown.length && <div className="h-alerts"><AreaAlerts /></div>}
       </section>
       <aside className="h-side">
         <div className="x-panel x-map" aria-label={t("feed_aria")}>
