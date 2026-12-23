@@ -117,7 +117,6 @@ export default function PostPage() {
 
   return (
     <>
-      <button className="back" onClick={() => (history.length > 1 ? router.back() : router.push("/"))}>{t("back")}</button>
       <div className="detail">
         <div className="media">
           <div className="photo">

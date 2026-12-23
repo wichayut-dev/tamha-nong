@@ -2308,3 +2308,10 @@ html:root:root .area-alerts.in-bell.on { padding: 8px 12px !important; }
 .ab-link { justify-self: center; min-height: 36px; padding: 4px 8px; border: 0; background: none; color: var(--accent); font: inherit; font-size: 14.5px; text-decoration: underline; cursor: pointer; flex: none; }
 .bell-dot { width: 10px; height: 10px; border: 0; }
 html:root:root .in-bell .btn.primary.block { background: var(--accent) !important; border-color: var(--accent) !important; color: #fff !important; }
+
+/* v56 แถบกลับ / หน้าแรก ทุกหน้า */
+.page-nav { display: flex; gap: 8px; margin: 0 0 14px; }
+.page-nav button, .page-nav a { display: inline-flex; align-items: center; gap: 6px; min-height: 42px; padding: 6px 14px 6px 10px; border: 1px solid var(--line); background: var(--surface); color: var(--accent); font: inherit; font-size: 15px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.page-nav button:hover, .page-nav a:hover { border-color: var(--accent); }
+.page-nav svg { width: 19px; height: 19px; flex: none; }
+@media print { .page-nav { display: none !important; } }

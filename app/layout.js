@@ -3,6 +3,7 @@ import "./globals.css";
 import Header from "@/components/Header";
 import TabBar from "@/components/TabBar";
 import Footer from "@/components/Footer";
+import PageNav from "@/components/PageNav";
 import NotificationsProvider from "@/components/Notifications";
 import LangProvider from "@/components/LangProvider";
 
@@ -42,7 +43,7 @@ export default function RootLayout({ children }) {
         <LangProvider>
           <NotificationsProvider>
             <Header />
-            <main className="wrap">{children}</main>
+            <main className="wrap"><PageNav />{children}</main>
             <Footer />
             <TabBar />
           </NotificationsProvider>
