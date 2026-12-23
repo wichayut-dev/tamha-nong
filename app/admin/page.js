@@ -7,7 +7,7 @@ import ImagePicker from "@/components/ImagePicker";
 import { useToast } from "@/components/Toast";
 import {
   supabase, isConfigured, subscribePosts, adminListPosts, adminUpdatePost,
-  adminDeletePost, adminDeletePosts, adminDeleteSighting, adminShowSighting, adminDeleteReport, adminHeldPhotos, adminReviewPlace, uploadPhoto,
+  adminDeletePost, adminDeletePosts, adminUnusedPhotos, adminRemovePhotos, postPhotos, adminDeleteSighting, adminShowSighting, adminDeleteReport, adminHeldPhotos, adminReviewPlace, uploadPhoto,
 } from "@/lib/supabase";
 import { AREAS, FUR, STATUS, areaName, petTitle, safePhoto, timeAgo } from "@/lib/data";
 import TimeAgo from "@/components/TimeAgo";
@@ -91,7 +91,21 @@ function Dashboard({ email }) {
   const [editing, setEditing] = useState(null);
   const [confirmDel, setConfirmDel] = useState(null);
   const [bulk, setBulk] = useState(null); // รายการที่กำลังจะลบทั้งหมด (จำไว้ตอนกดปุ่ม)
+  const [unused, setUnused] = useState(0);      // ไฟล์รูปที่ไม่มีประกาศใช้แล้ว
+  const [cleaning, setCleaning] = useState(""); // "" | "ask" | "busy"
   const [toast, show] = useToast();
+
+  const checkUnused = useCallback(() => adminUnusedPhotos().then((a) => setUnused(a.length)).catch(() => setUnused(0)), []);
+  useEffect(() => { checkUnused(); }, [checkUnused]);
+  // ลบประกาศแล้วลบไฟล์รูปตาม ถ้าลบรูปไม่สำเร็จต้องบอก ไม่เงียบ
+  async function removeWithPhotos(list, del) {
+    await del();
+    const urls = list.flatMap(postPhotos);
+    if (!urls.length) return "";
+    try { await adminRemovePhotos(urls); return " พร้อมไฟล์รูป"; }
+    catch { return " แต่ไฟล์รูปยังไม่ถูกลบ"; }
+    finally { checkUnused(); }
+  }
 
   const load = useCallback(() => Promise.all([adminListPosts(), adminHeldPhotos()]).then(([d, held]) => { setPosts(d.map((p) => ({ ...p, held_place: held[p.id] ?? null }))); setErr(null); }).catch((e) => setErr(e.message)), []);
   useEffect(() => { load(); return subscribePosts(load); }, [load]);
@@ -182,6 +196,21 @@ function Dashboard({ email }) {
         </div>
       )}
 
+      {unused > 0 && (
+        <div className="bulk-bar unused-bar">
+          <span>มีไฟล์รูปค้าง <b>{unused >= 1000 ? "1,000+" : unused}</b> ไฟล์ ไม่มีประกาศไหนใช้แล้ว</span>
+          <span className="unused-acts">
+            {cleaning && <button className="btn small" disabled={cleaning === "busy"} onClick={() => setCleaning("")}>ยกเลิก</button>}
+            <button className="btn small danger" disabled={cleaning === "busy"} onClick={async () => {
+              if (!cleaning) return setCleaning("ask");
+              setCleaning("busy");
+              try { show(`ลบรูปค้างแล้ว ${await adminRemovePhotos()} ไฟล์`); } catch (e) { show(e.message); }
+              setCleaning(""); checkUnused();
+            }}>{cleaning === "busy" ? "กำลังลบ…" : cleaning ? "ยืนยันลบ กู้คืนไม่ได้" : "ลบรูปค้าง"}</button>
+          </span>
+        </div>
+      )}
+
       {err && <div className="notice error">{err}</div>}
       {!posts && !err && <div className="empty">กำลังโหลด…</div>}
       {posts && !shown.length && <div className="empty">ไม่มีประกาศในหมวดนี้</div>}
@@ -212,7 +241,7 @@ function Dashboard({ email }) {
               <button className="btn small" onClick={() => act(() => adminUpdatePost(p.id, { hidden: !p.hidden }), p.hidden ? "แสดงประกาศแล้ว" : "ซ่อนประกาศแล้ว")}>{p.hidden ? "แสดง" : "ซ่อน"}</button>
               {confirmDel === p.id ? (
                 <>
-                  <button className="btn small danger" onClick={() => { setConfirmDel(null); act(() => adminDeletePost(p.id), "ลบประกาศแล้ว"); }}>ยืนยันลบ</button>
+                  <button className="btn small danger" onClick={() => { setConfirmDel(null); act(async () => show("ลบประกาศแล้ว" + await removeWithPhotos([p], () => adminDeletePost(p.id)))); }}>ยืนยันลบ</button>
                   <button className="btn small ghost" onClick={() => setConfirmDel(null)}>ยกเลิก</button>
                 </>
               ) : (
@@ -229,7 +258,11 @@ function Dashboard({ email }) {
           onCsv={exportCsv}
           onClose={() => setBulk(null)}
           onConfirm={async () => {
-            try { const n = await adminDeletePosts(bulk.map((p) => p.id)); show(`ลบแล้ว ${n} ประกาศ`); }
+            try {
+              let n = 0;
+              const tail = await removeWithPhotos(bulk, async () => { n = await adminDeletePosts(bulk.map((p) => p.id)); });
+              show(`ลบแล้ว ${n} ประกาศ${tail}`);
+            }
             catch (e) { show(e.message); }
             setBulk(null);
             await load();
@@ -265,7 +298,7 @@ function BulkDelete({ items, onCsv, onClose, onConfirm }) {
     <dialog ref={ref} className="bulk-dlg" aria-labelledby="bulk-t" onCancel={(e) => { if (busy) e.preventDefault(); }} onClose={onClose}>
       <form onSubmit={async (e) => { e.preventDefault(); if (word.trim() !== CONFIRM_WORD || busy) return; setBusy(true); await onConfirm(); }}>
         <h3 id="bulk-t">ลบ {items.length} ประกาศ?</h3>
-        <p>ลบแล้ว<b>กู้คืนไม่ได้</b> การแจ้งว่าเห็นและรายงานของประกาศเหล่านี้จะหายไปด้วย</p>
+        <p>ลบแล้ว<b>กู้คืนไม่ได้</b> ไฟล์รูป การแจ้งว่าเห็น และรายงานของประกาศเหล่านี้จะหายไปด้วย</p>
         <ul>
           {items.slice(0, 5).map((p) => <li key={p.id}>{petTitle(p)} <span className="meta">{areaName(p.area)} · {STATUS[p.status]}</span></li>)}
           {items.length > 5 && <li className="meta">และอีก {items.length - 5} ประกาศ</li>}

@@ -97,7 +97,7 @@ There is no separate backend server. The rules live in the database, so they sti
 Requires Node.js 20 or newer.
 
 1. Create a project at [supabase.com](https://supabase.com) (region: Singapore).
-2. In the SQL Editor, run `supabase/schema.sql`, then `supabase/UPDATE_ALL.sql`, then files `010` to `023` in order. Put your own `PUSH_SECRET` in `010` and `011`, and your own project ref in `private.photo_ok` in `023`.
+2. In the SQL Editor, run `supabase/schema.sql`, then `supabase/UPDATE_ALL.sql`, then files `010` to `024` in order. Put your own `PUSH_SECRET` in `010` and `011`, and your own project ref in `private.photo_ok` in `024`.
 3. Copy `.env.example` to `.env.local` and fill in your Project URL and anon key.
 4. Start the dev server:
 

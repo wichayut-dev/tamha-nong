@@ -2413,3 +2413,5 @@ html:root:root .near-btn.near-m { display: none; }
 html:root:root .bulk-go { background: #c62020 !important; color: #fff !important; border-color: #c62020 !important; }
 html:root:root .bulk-go:disabled { opacity: .4; cursor: not-allowed; }
 html:root:root .search > input[type=search] { border: 0 !important; background: transparent !important; box-shadow: none !important; }
+.unused-bar { flex-wrap: wrap; padding: 10px 12px; background: var(--surface); border: 1px solid var(--line); }
+.unused-acts { display: flex; gap: 8px; margin-left: auto; }

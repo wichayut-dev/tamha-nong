@@ -97,7 +97,7 @@ flowchart LR
 ต้องมี Node.js 20 ขึ้นไป
 
 1. สร้างโปรเจกต์ที่ [supabase.com](https://supabase.com) (Region: Singapore)
-2. SQL Editor → รัน `supabase/schema.sql` ตามด้วย `supabase/UPDATE_ALL.sql` แล้วรันไฟล์ `010` ถึง `023` ตามลำดับ ใส่ `PUSH_SECRET` ของคุณใน `010` และ `011` และใส่รหัสโปรเจกต์ของคุณใน `private.photo_ok` ของ `023`
+2. SQL Editor → รัน `supabase/schema.sql` ตามด้วย `supabase/UPDATE_ALL.sql` แล้วรันไฟล์ `010` ถึง `024` ตามลำดับ ใส่ `PUSH_SECRET` ของคุณใน `010` และ `011` และใส่รหัสโปรเจกต์ของคุณใน `private.photo_ok` ของ `024`
 3. คัดลอก `.env.example` เป็น `.env.local` ใส่ Project URL และ anon key
 4. รัน
 

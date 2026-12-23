@@ -105,3 +105,41 @@ begin
   perform admin_review_place(v, true);
   perform t_ok((select place_photo_url is not null from posts where id = v), 'the admin can approve a place photo');
 end $$;
+reset role; reset session authorization;
+
+-- ===== ลบไฟล์รูปที่ไม่มีประกาศใช้ (024) =====
+insert into storage.objects(bucket_id, name, created_at) values
+  ('pet-photos', '2026-01-02/orphan-old.jpg',   now() - interval '2 days'),
+  ('pet-photos', '2026-01-02/orphan-old-t.jpg', now() - interval '2 days'),
+  ('pet-photos', '2026-01-02/orphan-new.jpg',   now()),
+  ('pet-photos', 'notes/keep-me.txt',           now() - interval '2 days'),
+  ('pet-photos', '2026-01-01/photo-main.jpg',   now() - interval '2 days'),
+  ('pet-photos', '2026-01-01/photo-main-t.jpg', now() - interval '2 days')
+  on conflict (bucket_id, name) do update set created_at = excluded.created_at;
+set session authorization authenticator;
+set role anon;
+do $$ begin
+  perform t_ok(t_denied('select * from admin_unused_photos()'), 'visitor cannot list photo files');
+end $$;
+reset role; set role authenticated;
+do $$
+declare a text[]; n int;
+begin
+  perform set_config('request.uid', '00000000-0000-0000-0000-0000000000bb', false);
+  perform t_ok((select count(*) = 0 from admin_unused_photos()), 'a signed-in non-admin sees no photo files');
+  delete from storage.objects where bucket_id = 'pet-photos'; get diagnostics n = row_count;
+  perform t_ok(n = 0, 'a signed-in non-admin cannot delete photo files');
+  perform set_config('request.uid', '00000000-0000-0000-0000-0000000000aa', false);
+  select array_agg(name) into a from admin_unused_photos();
+  perform t_ok(a @> array['2026-01-02/orphan-old.jpg', '2026-01-02/orphan-old-t.jpg'], 'the admin sees leftover photos with their thumbnails');
+  perform t_ok(not a && array['2026-01-01/photo-main.jpg', '2026-01-01/photo-main-t.jpg'], 'photos still used by a post are never listed');
+  perform t_ok(not a && array['2026-01-02/orphan-new.jpg', 'notes/keep-me.txt'], 'fresh uploads and other files are left alone');
+  select array_agg(name) into a from admin_unused_photos(array[t_photo('photo-main'), 'https://x/pet-photos/2026-01-02/orphan-new.jpg']);
+  perform t_ok(a = array['2026-01-02/orphan-new.jpg'], 'asking by link still skips a photo in use');
+  delete from posts where photo_url = t_photo('photo-main');
+  select array_agg(name) into a from admin_unused_photos(array[t_photo('photo-main')]);
+  perform t_ok(array_length(a, 1) = 2, 'after its post is deleted, the photo and thumbnail can go');
+  delete from storage.objects where bucket_id = 'pet-photos' and name = any(a); get diagnostics n = row_count;
+  perform t_ok(n = 2, 'the admin can delete those files');
+end $$;
+reset role; reset session authorization;
