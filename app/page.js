@@ -2,8 +2,6 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState, Fragment } from "react";
 import PetCard from "@/components/PetCard";
-import dynamic from "next/dynamic";
-const HeroMap = dynamic(() => import("@/components/HeroMap"), { ssr: false, loading: () => <div className="hm-map skeleton" /> });
 import SetupNotice from "@/components/SetupNotice";
 import { isConfigured, listPosts, subscribePosts } from "@/lib/supabase";
 import { AREAS, FUR, areaName, postBreed, speciesGroup, furName, isSample } from "@/lib/data";
@@ -201,19 +199,6 @@ export default function FeedPage() {
           </div>
         ) : null}
       </section>
-      <aside className="h-side">
-        <div className="x-panel x-map" aria-label={t("feed_aria")}>
-          <div className="x-map-head">
-            <span>
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>
-              {t("map_title_h")}
-            </span>
-            <Link href="/map">{t("open_full_map")}</Link>
-          </div>
-          <HeroMap posts={posts} />
-          <div className="hb-legend"><span><i className="lost" />{t("status.lost")}</span><span><i className="found" />{t("status.found")}</span><span><i className="ring" />{t("legend_new")}</span></div>
-        </div>
-      </aside>
       </div>
 
       <ul className="h-trust">
