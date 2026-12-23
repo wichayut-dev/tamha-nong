@@ -1,6 +1,6 @@
 "use client";
 // โปสเตอร์ A4 พร้อม QR Code สำหรับพิมพ์ไปติดตามเสาไฟ/ร้านค้า
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import Tr from "@/components/Tr";
 import { useParams } from "next/navigation";
 import Link from "next/link";
@@ -47,7 +47,7 @@ async function saveImage(id, setSaving) {
   setSaving(true);
   try {
     const h2i = await loadH2I();
-    const opt = { pixelRatio: 2, backgroundColor: "#ffffff", cacheBust: true };
+    const opt = { pixelRatio: Math.max(2, 1588 / el.offsetWidth), backgroundColor: "#ffffff", cacheBust: true };
     await h2i.toBlob(el, opt); // รอบแรกให้รูปโหลดครบ (Safari)
     const blob = await h2i.toBlob(el, opt);
     const file = new File([blob], `tamha-nong-${id.slice(0, 8)}.png`, { type: "image/png" });
@@ -71,21 +71,11 @@ export default function Poster() {
   const [p, setP] = useState(null);
   const [qr, setQr] = useState("");
   const [err, setErr] = useState("");
-  const [fit, setFit] = useState("whole"); // whole = เห็นทั้งตัว, fill = เต็มกรอบ
+  const [fit, setFit] = useState("fill"); // whole = เห็นทั้งตัว, fill = เต็มกรอบ
   const [pos, setPos] = useState(50);      // ตำแหน่งแนวตั้งเมื่อเลือกเต็มกรอบ
   const [rot, setRot] = useState(0);       // หมุนรูปทีละ 90 องศา (รูปที่ถ่ายมาตะแคง)
-  const [rs, setRs] = useState(1);         // ย่อรูปให้พอดีกรอบหลังหมุน
+  const [ratio, setRatio] = useState(0);   // กว้าง/สูง ของรูปจริง
   const [saving, setSaving] = useState(false);
-  const box = useRef(null);
-  const nat = useRef(null);
-  useEffect(() => {
-    const b = box.current, n = nat.current;
-    if (!b || !n || rot % 180 === 0) return setRs(1);
-    const bw = b.clientWidth, bh = b.clientHeight, iw = n.w, ih = n.h;
-    const before = Math.min(bw / iw, bh / ih), after = Math.min(bw / ih, bh / iw);
-    setRs(after / before);
-  }, [rot, fit]);
-
   // เปิดมาจากแอปด้วย ?print=1 → รอรูปและ QR โหลดเสร็จแล้วสั่งพิมพ์ให้เลย
   useEffect(() => {
     if (!p || !qr) return;
@@ -108,6 +98,9 @@ export default function Poster() {
   if (!p) return <div className="skeleton" style={{ height: 600 }} />;
   const lost = p.status !== "found";
   const photo = safePhoto(p.photo_url);
+  const side = rot % 180 !== 0;
+  const tall = !!photo && ratio > 0 && (side ? 1 / ratio : ratio) < 0.95; // รูปแนวตั้ง → รูปซ้าย ข้อมูลขวา
+  const at = { 0: `50% ${pos}%`, 90: `${pos}% 50%`, 180: `50% ${100 - pos}%`, 270: `${100 - pos}% 50%` }[rot];
 
   return (
     <div className="poster-page">
@@ -131,18 +124,19 @@ export default function Poster() {
       )}
       <p className="hint no-print print-btn">{t("print_hint")}</p>
 
-      <article className={`poster ${lost ? "is-lost" : "is-found"}`}>
+      <article className={`poster ${lost ? "is-lost" : "is-found"} ${tall ? "tall" : ""}`}>
         <header className="ps-head">
           <h1>{t(lost ? "ps_lost" : "ps_found")}</h1>
           <p>{t(lost ? "ps_lost_sub" : "ps_found_sub", { species: speciesName(p), species_lc: speciesName(p).toLocaleLowerCase() })}</p>
         </header>
-        <div className={`ps-photo fit-${fit}`} ref={box}>
+        <div className={`ps-photo fit-${fit}`}>
           {photo ? (
             <>
               <img className="ps-bg" src={photo} alt="" aria-hidden="true" />
-              <img className="ps-fg" src={photo} alt={petTitle(p)}
-                onLoad={(e) => { nat.current = { w: e.currentTarget.naturalWidth, h: e.currentTarget.naturalHeight }; setRot((r) => r); }}
-                style={{ ...(fit === "fill" ? { objectPosition: `50% ${pos}%` } : {}), transform: rot ? `rotate(${rot}deg) scale(${fit === "whole" ? rs : 1})` : undefined }} />
+              <img className={`ps-fg ${side ? "side" : ""}`} src={photo} alt={petTitle(p)}
+                ref={(el) => { if (el?.naturalWidth) setRatio(el.naturalWidth / el.naturalHeight); }}
+                onLoad={(e) => setRatio(e.currentTarget.naturalWidth / e.currentTarget.naturalHeight)}
+                style={{ objectFit: fit === "fill" ? "cover" : "contain", objectPosition: fit === "fill" ? at : "50% 50%", transform: `translate(-50%, -50%) rotate(${rot}deg)` }} />
             </>
           ) : <span>{t("no_photo")}</span>}
         </div>
