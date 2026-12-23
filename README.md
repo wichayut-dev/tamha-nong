@@ -10,17 +10,24 @@ A lost-and-found pet board for Phuket. Post once, instead of copy-pasting into e
 
 ![Home page](docs/home.jpg)
 
-<p><img src="docs/m-home.jpg" alt="Home" width="200"> <img src="docs/m-cards.jpg" alt="Posts" width="200"> <img src="docs/m-new.jpg" alt="Report" width="200"> <img src="docs/m-poster.jpg" alt="Printable poster" width="200"></p>
+<p><img src="docs/m-home.jpg" alt="Home" width="200"> <img src="docs/m-cards.jpg" alt="Posts" width="200"> <img src="docs/m-map.jpg" alt="Map" width="200"> <img src="docs/m-poster.jpg" alt="Printable poster" width="200"></p>
 
 | Notice cards | Dark mode |
 |---|---|
 | ![Notice cards](docs/cards.jpg) | ![Dark mode](docs/home-dark.jpg) |
 
-| Report a pet | Notice page |
+| Map | Notice page |
 |---|---|
-| ![Report a pet](docs/new-post.jpg) | ![Notice page](docs/post.jpg) |
+| ![Map with pet photos as pins](docs/map.jpg) | ![Notice page](docs/post.jpg) |
 
-<sub>Screenshots use sample posts, not real people's data.</sub>
+<details>
+<summary>Report form</summary>
+
+![Report a pet](docs/new-post.jpg)
+
+</details>
+
+<sub>Screenshots are from the live site, December 2026. The posts are samples and phone numbers are masked.</sub>
 
 ## Why I built this
 
@@ -38,6 +45,7 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - **Report a lost or found pet** with photos and a map pin, no account needed
 - **"I saw this one"**: anyone can report where and when, and the owner's phone gets an alert
 - **Area alerts** by Web Push when a pet goes missing or is found in the areas you pick
+- **Map with pet photos as pins**, filtered by lost, found or back home
 - **Automatic matching** of lost and found posts, re-ranked by how alike the photos look
 - **Photo check in the browser** with TensorFlow.js, at no server cost
 - **Printable A4 poster** with a QR code
@@ -63,9 +71,9 @@ I wanted one place that fixes those three things: a pin on the map, a one-tap "I
 - Area alerts: pick the areas you care about (or the whole island) and get a phone alert when a pet goes missing or is found there
 - Automatic matching: each new lost or found post is compared with open posts of the opposite type (species, colour, area or distance, date), and likely matches get a phone alert. On the notice page the matches are re-ranked in the browser by how alike the two photos look (MobileNet) and by breed
 - Breed picker (32 dog and cat breeds), required fields checked both in the form and in the database
-- Search by name, species, breed, colour or area; filter by species, area and status
+- Search by name, species, breed, colour or area; filter by species, area and status; sort by distance with "Near me" (your location stays in your browser)
 - Small thumbnails are generated in the browser for the home page, cutting image traffic about 15–20× for phone photos
-- Save the poster as an image on phones (share sheet), where printing to PDF is not available
+- Save the poster as an image on phones (share sheet), where printing to PDF is not available; the layout adapts to portrait and landscape photos
 
 </details>
 
