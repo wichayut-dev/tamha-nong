@@ -7,7 +7,7 @@ import ImagePicker from "@/components/ImagePicker";
 import { useToast } from "@/components/Toast";
 import {
   supabase, isConfigured, subscribePosts, adminListPosts, adminUpdatePost,
-  adminDeletePost, adminDeleteSighting, adminShowSighting, adminDeleteReport, adminHeldPhotos, adminReviewPlace, uploadPhoto,
+  adminDeletePost, adminDeletePosts, adminDeleteSighting, adminShowSighting, adminDeleteReport, adminHeldPhotos, adminReviewPlace, uploadPhoto,
 } from "@/lib/supabase";
 import { AREAS, FUR, STATUS, areaName, petTitle, safePhoto, timeAgo } from "@/lib/data";
 import TimeAgo from "@/components/TimeAgo";
@@ -90,6 +90,7 @@ function Dashboard({ email }) {
   const [q, setQ] = useState("");
   const [editing, setEditing] = useState(null);
   const [confirmDel, setConfirmDel] = useState(null);
+  const [bulk, setBulk] = useState(null); // รายการที่กำลังจะลบทั้งหมด (จำไว้ตอนกดปุ่ม)
   const [toast, show] = useToast();
 
   const load = useCallback(() => Promise.all([adminListPosts(), adminHeldPhotos()]).then(([d, held]) => { setPosts(d.map((p) => ({ ...p, held_place: held[p.id] ?? null }))); setErr(null); }).catch((e) => setErr(e.message)), []);
@@ -172,6 +173,15 @@ function Dashboard({ email }) {
         <input id="admin-q" type="search" placeholder="ค้นหา: ชื่อน้อง, ชื่อผู้ติดต่อ, เบอร์, LINE, พื้นที่" value={q} onChange={(e) => setQ(e.target.value)} aria-label="ค้นหา" />
       </div>
 
+      {shown.length > 0 && (
+        <div className="bulk-bar">
+          <span className="meta">แสดงอยู่ {shown.length} ประกาศ</span>
+          <button className="btn small danger" onClick={() => setBulk(shown)}>
+            {filter === "all" && !q.trim() ? "ลบทั้งหมด" : "ลบที่แสดงอยู่ทั้งหมด"} ({shown.length})
+          </button>
+        </div>
+      )}
+
       {err && <div className="notice error">{err}</div>}
       {!posts && !err && <div className="empty">กำลังโหลด…</div>}
       {posts && !shown.length && <div className="empty">ไม่มีประกาศในหมวดนี้</div>}
@@ -213,6 +223,19 @@ function Dashboard({ email }) {
         ))}
       </div>
 
+      {bulk && (
+        <BulkDelete
+          items={bulk}
+          onCsv={exportCsv}
+          onClose={() => setBulk(null)}
+          onConfirm={async () => {
+            try { const n = await adminDeletePosts(bulk.map((p) => p.id)); show(`ลบแล้ว ${n} ประกาศ`); }
+            catch (e) { show(e.message); }
+            setBulk(null);
+            await load();
+          }}
+        />
+      )}
       {cur && (
         <Editor
           key={cur.id}
@@ -228,6 +251,35 @@ function Dashboard({ email }) {
       )}
       {toast}
     </>
+  );
+}
+
+// ลบหลายประกาศ: ต้องพิมพ์คำยืนยันก่อน เพราะกู้คืนไม่ได้
+const CONFIRM_WORD = "ลบทั้งหมด";
+function BulkDelete({ items, onCsv, onClose, onConfirm }) {
+  const ref = useRef(null);
+  const [word, setWord] = useState("");
+  const [busy, setBusy] = useState(false);
+  useEffect(() => { ref.current?.showModal(); }, []);
+  return (
+    <dialog ref={ref} className="bulk-dlg" aria-labelledby="bulk-t" onCancel={(e) => { if (busy) e.preventDefault(); }} onClose={onClose}>
+      <form onSubmit={async (e) => { e.preventDefault(); if (word.trim() !== CONFIRM_WORD || busy) return; setBusy(true); await onConfirm(); }}>
+        <h3 id="bulk-t">ลบ {items.length} ประกาศ?</h3>
+        <p>ลบแล้ว<b>กู้คืนไม่ได้</b> การแจ้งว่าเห็นและรายงานของประกาศเหล่านี้จะหายไปด้วย</p>
+        <ul>
+          {items.slice(0, 5).map((p) => <li key={p.id}>{petTitle(p)} <span className="meta">{areaName(p.area)} · {STATUS[p.status]}</span></li>)}
+          {items.length > 5 && <li className="meta">และอีก {items.length - 5} ประกาศ</li>}
+        </ul>
+        <button type="button" className="btn small" onClick={onCsv}>ดาวน์โหลด CSV เก็บไว้ก่อน</button>
+        <label className="f">พิมพ์ “{CONFIRM_WORD}” เพื่อยืนยัน
+          <input id="bulk-word" type="text" autoComplete="off" value={word} onChange={(e) => setWord(e.target.value)} />
+        </label>
+        <div className="bulk-acts">
+          <button type="button" className="btn" disabled={busy} onClick={() => ref.current?.close()}>ยกเลิก</button>
+          <button className="btn bulk-go" disabled={busy || word.trim() !== CONFIRM_WORD}>{busy ? "กำลังลบ…" : `ลบ ${items.length} ประกาศ`}</button>
+        </div>
+      </form>
+    </dialog>
   );
 }
 
