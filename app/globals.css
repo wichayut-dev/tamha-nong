@@ -2320,3 +2320,7 @@ html:root:root .in-bell .btn.primary.block { background: var(--accent) !importan
 html:root:root .detail .photo:has(> img) { aspect-ratio: auto !important; height: auto !important; max-height: none !important; min-height: 200px; }
 html:root:root .detail .photo > img { width: auto !important; height: auto !important; max-width: 100% !important; max-height: max(340px, calc(100svh - 270px)) !important; object-fit: contain !important; }
 @media (min-width: 880px) { html:root:root .detail .photo > img { max-height: max(380px, calc(100vh - 200px)) !important; } }
+/* v58 รูปหน้าประกาศขนาดพอดี: ยังเห็นทั้งใบ แต่ไม่กินทั้งจอ */
+html:root:root .detail .photo:has(> img) { min-height: 0; }
+html:root:root .detail .photo > img { max-height: 300px !important; }
+@media (min-width: 880px) { html:root:root .detail .photo > img { max-height: 440px !important; } }
