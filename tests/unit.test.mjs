@@ -25,3 +25,13 @@ test("photo similarity: same look scores 1, different look scores 0", () => {
   assert.equal(lookSimilarity([1, 0], [0, 1]), 0);
   assert.equal(lookSimilarity(null, [1]), null);
 });
+
+test("photo check: something that is not a dog or cat is refused", async () => {
+  const { decide } = await import("../lib/photo-check.js");
+  const heart = { known: true, flat: false, top1Animal: true, animal: 0.92, pet: 0.02, art: false, strong: 0, veryStrong: false, spec: 0.02 };
+  assert.equal(decide(heart), "block");
+  assert.equal(decide({ ...heart, known: false }), "warn");                               // "other" species still goes to review
+  assert.equal(decide({ ...heart, animal: 0.89, pet: 0.38, spec: 0.38 }), "warn");        // tiny dark real dog: review, not refused
+  assert.equal(decide({ ...heart, animal: 1, pet: 1, spec: 0.03 }), "warn");              // a cat posted as a dog: review, not refused
+  assert.equal(decide({ ...heart, animal: 1, pet: 1, spec: 1, strong: 6 }), "ok");
+});

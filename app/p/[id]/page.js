@@ -41,7 +41,7 @@ export default function PostPage() {
     let alive = true;
     setSCheck("checking");
     Promise.race([checkPhoto(sPhoto.preview, post.species), new Promise((r) => setTimeout(() => r(null), 20000))])
-      .then((r) => { if (alive) setSCheck(!r ? "warn" : r.verdict === "block" ? "blocked" : r.verdict); });
+      .then((r) => { if (alive) setSCheck(!r ? "warn" : r.verdict === "block" ? (r.soft ? "warn" : "blocked") : r.verdict); });
     return () => { alive = false; };
   }, [sPhoto, post]);
   const [sLoc, setSLoc] = useState(null);
