@@ -198,7 +198,7 @@ export default function PostPage() {
               {sCheck === "checking" && <p className="photo-state" role="status">{t("photo_checking")}</p>}
               {sCheck === "ok" && <p className="photo-state ok" role="status">{t("photo_ok")}</p>}
               {sCheck === "warn" && <p className="photo-warn" role="status">{t("sight_photo_warn")}</p>}
-              {sCheck === "blocked" && <p className="photo-warn" role="alert">{t("photo_blocked")}</p>}
+              {sCheck === "blocked" && <p className="photo-warn stop" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5v.1" /></svg><span>{t("photo_blocked")}</span></p>}
               <button className="btn primary small" type="submit" disabled={busy || sCheck === "checking" || sCheck === "blocked"}>{busy ? t("sending") : t("send")}</button>
             </form>
           )}

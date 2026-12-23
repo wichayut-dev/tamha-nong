@@ -2420,3 +2420,10 @@ html:root:root .search > input[type=search] { border: 0 !important; background: 
 .edit-form h3 { margin: 0; font-size: 19px; }
 .edit-lock { margin: 0; padding: 10px 12px; font-size: 14px; line-height: 1.55; background: var(--bg); border-left: 3px solid var(--accent); }
 .edit-acts { display: flex; gap: 8px; justify-content: flex-end; }
+
+/* v66 รูปที่ลงไม่ได้: เตือนสีแดง ให้ต่างจากสีเหลืองที่แปลว่ารอตรวจ */
+.photo-warn.stop { display: flex; align-items: flex-start; gap: 9px; padding: 12px; border: 1px solid #c62020; border-left-width: 4px; background: #fdeaea; color: #a31515; font-size: 15px; font-weight: 600; }
+.photo-warn.stop svg { width: 21px; height: 21px; flex: none; margin-top: 1px; }
+html:root:root .photo-bad label { border-color: #c62020 !important; background: #fdf3f3 !important; }
+html:root:root[data-theme="dark"] .photo-warn.stop { background: #3a161b; color: #ffb3b3; border-color: #f06a6a; }
+html:root:root[data-theme="dark"] .photo-bad label { border-color: #f06a6a !important; background: #2a151b !important; }

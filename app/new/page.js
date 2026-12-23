@@ -124,7 +124,7 @@ export default function NewPostPage() {
           setErr(t(key));
         };
         setPhotoReview(r === null ? "unknown" : r.verdict);
-        if (r && r.verdict === "block") { setPhotoWarn(true); return stop("photo_blocked", "blocked"); }
+        if (r && r.verdict === "block") { setPhotoWarn(true); return stop(f.status === "lost" ? "photo_blocked_lost" : "photo_blocked", "blocked"); }
         // ตรวจไม่ได้ (โมเดลโหลดไม่ขึ้น/ช้าเกินไป) ต้องให้เจ้าของประกาศยืนยันเองก่อน
         if (r === null && !photoOk) return stop("photo_confirm_err", "unknown");
         // รูปน่าสงสัย ลงได้แต่ต้องติ๊กยืนยันก่อน ไม่ใช่เตือนแล้วผ่านเลย
@@ -195,13 +195,14 @@ export default function NewPostPage() {
 
       <section className="panel">
         <h3>{t("photos")} {f.status === "lost" ? <span className="req">*</span> : <span className="hint">{t("optional")}</span>}</h3>
-        <div className={bad === "photo" && !photo ? "bad-box" : undefined}>
+        <div className={bad === "photo" && !photo ? "bad-box" : photoCheck === "blocked" ? "photo-bad" : undefined}>
           <ImagePicker id="photo" value={photo} onChange={setPhoto} label={t("add_pet_photo")} />
         </div>
         {photoCheck === "checking" && <p className="photo-state" role="status">{t("photo_checking")}</p>}
         {photoCheck === "ok" && <p className="photo-state ok" role="status">{t("photo_ok")}</p>}
         {photoDebug && <pre style={{ fontSize: 11, whiteSpace: "pre-wrap", margin: "8px 0" }}>{`focus=${JSON.stringify(photoDebug.focus)} ${photoDebug.verdict} animal=${photoDebug.animal.toFixed(2)} species=${photoDebug.species.toFixed(2)} strong=${photoDebug.strong} detail=${photoDebug.detail}\n` + photoDebug.views.map((v) => v.join(",")).join(" | ")}</pre>}
-        {photoWarn && <p className="photo-warn" role="status">{t(photoCheck === "blocked" ? "photo_blocked" : "photo_not_animal")}</p>}
+        {photoCheck === "blocked" ? <p className="photo-warn stop" role="alert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 7.5v5.5M12 16.5v.1" /></svg><span>{t(f.status === "lost" ? "photo_blocked_lost" : "photo_blocked")}</span></p>
+          : photoWarn && <p className="photo-warn" role="status">{t("photo_not_animal")}</p>}
         {(photoCheck === "unknown" || photoCheck === "warn") && (
           <label className="photo-confirm">
             <input type="checkbox" checked={photoOk} onChange={(e) => setPhotoOk(e.target.checked)} />
