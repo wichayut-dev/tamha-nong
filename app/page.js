@@ -55,13 +55,15 @@ export default function FeedPage() {
   const [me, setMe] = useState(null);
   const [locBusy, setLocBusy] = useState(false);
   useEffect(() => { try { const v = JSON.parse(localStorage.getItem("tamha-me") || "null"); if (v?.lat) setMe(v); } catch {} }, []);
+  const [locErr, setLocErr] = useState(false);
   const findMe = () => {
     if (me) { setMe(null); try { localStorage.removeItem("tamha-me"); } catch {} return; }
-    if (!navigator.geolocation) return;
+    setLocErr(false);
+    if (!navigator.geolocation) return setLocErr(true);
     setLocBusy(true);
     navigator.geolocation.getCurrentPosition(
       (g) => { const v = { lat: g.coords.latitude, lng: g.coords.longitude }; setMe(v); setLocBusy(false); try { localStorage.setItem("tamha-me", JSON.stringify(v)); } catch {} },
-      () => setLocBusy(false),
+      () => { setLocBusy(false); setLocErr(true); },
       { enableHighAccuracy: false, timeout: 10000, maximumAge: 600000 });
   };
 
@@ -182,8 +184,14 @@ export default function FeedPage() {
           </h2>
           <span className="x-head-r">
             <span className="meta">{posts ? t("n_posts", { n: shown.length }) : t("loading")}</span>
+            {/* มือถือ: ปุ่มมีข้อความ อยู่ติดรายการที่มันเรียงให้ */}
+            <button type="button" className={`near-btn near-m${me ? " on" : ""}`} onClick={findMe} disabled={locBusy} aria-pressed={!!me}>
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z" /></svg>
+              {locBusy ? t("near_finding") : t("near_me")}{me && !locBusy ? <b aria-hidden="true">✕</b> : null}
+            </button>
           </span>
         </div>
+        {locErr && <p className="near-err" role="status">{t("near_err")}</p>}
 
         {error && <div className="notice error">{t("load_fail", { e: error })} <button className="btn small" onClick={load}>{t("retry")}</button></div>}
 
