@@ -2380,9 +2380,6 @@ html:root:root .detail .mini-map { box-shadow: 0 2px 10px rgba(20,50,95,.08) !im
 .poster.poster.tall .ps-body h2 { font-size: 5.1cqw !important; flex: none; max-width: 100%; }
 .poster.poster.tall .ps-body ul { margin-top: .4em; min-height: 0; overflow: hidden; }
 .poster.tall .ps-reward { flex: none; }
-/* v62 โทนมืด: ภาพหัวเว็บสว่างขึ้น เข้มเฉพาะหลังตัวหนังสือ */
-@media (min-width: 601px) { html:root:root[data-theme="dark"] .h-banner { background: linear-gradient(90deg, rgba(6,16,32,.08) 25%, rgba(6,16,32,.68) 43%, rgba(6,16,32,.62) 66%, rgba(6,16,32,.14) 90%), url(/hero-phuket.webp) center / cover no-repeat !important; } }
-@media (max-width: 600px) { html:root:root[data-theme="dark"] .h-banner .h-text { background: linear-gradient(90deg, rgba(6,16,32,0) 26%, rgba(6,16,32,.7) 54%), url(/hero-phuket-m.webp) -12px 60% / auto 104% no-repeat; } }
 
 /* v63 มือถือ: "ใกล้ฉัน" เป็นปุ่มมีข้อความ อยู่ข้างหัวข้อประกาศล่าสุด */
 html:root:root .near-btn.near-m { display: none; }
@@ -2427,3 +2424,10 @@ html:root:root .search > input[type=search] { border: 0 !important; background: 
 html:root:root .photo-bad label { border-color: #c62020 !important; background: #fdf3f3 !important; }
 html:root:root[data-theme="dark"] .photo-warn.stop { background: #3a161b; color: #ffb3b3; border-color: #f06a6a; }
 html:root:root[data-theme="dark"] .photo-bad label { border-color: #f06a6a !important; background: #2a151b !important; }
+
+/* v67 โทนมืด: ภาพหัวเว็บหรี่เท่ากันทั้งภาพ ไม่แบ่งครึ่งสว่างครึ่งมืด ตัวหนังสืออ่านชัดด้วยเงาตัวอักษร */
+@media (min-width: 601px) { html:root:root[data-theme="dark"] .h-banner { background: linear-gradient(90deg, rgba(6,16,32,.34), rgba(6,16,32,.46) 50%, rgba(6,16,32,.4)), url(/hero-phuket.webp) center / cover no-repeat !important; } }
+@media (max-width: 600px) { html:root:root[data-theme="dark"] .h-banner .h-text { background: linear-gradient(90deg, rgba(6,16,32,.34), rgba(6,16,32,.46)), url(/hero-phuket-m.webp) -12px 60% / auto 104% no-repeat; } }
+html:root:root[data-theme="dark"] .h-banner h1, html:root:root[data-theme="dark"] .h-banner .h-sub { text-shadow: 0 1px 3px rgba(4,12,26,.85), 0 0 16px rgba(4,12,26,.7); }
+/* ตอนยังไม่มีประกาศ กล่องต้องกว้างเท่ากล่องอื่น */
+.h-main > .x-latest { width: 100%; min-width: 0; }
