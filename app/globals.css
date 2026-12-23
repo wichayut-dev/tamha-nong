@@ -2286,3 +2286,11 @@ html:root:root .map.leaflet-container { border: 1px solid var(--line) !important
 
 .leaflet-marker-icon .pp-tag { position: absolute; left: 50%; top: -17px; transform: translateX(-50%); z-index: 1; padding: 1px 9px 2px; background: var(--c); color: #fff; border: 2px solid #fff; font: 700 13px/1.35 var(--font-body), sans-serif; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.3); }
 .popup .pop-st { align-self: flex-start; width: fit-content; padding: 1px 10px 2px; background: #d42828; color: #fff !important; font-weight: 700; } .popup .pop-st.found { background: #1e8a4c; } .popup .pop-st.home { background: #2d6cb5; }
+/* รูปในหมุดเต็มวง + จุดสีบนปุ่มกรองเป็นวงกลม */
+html:root:root .leaflet-marker-icon .pp { overflow: hidden; padding: 0 !important; }
+html:root:root .leaflet-marker-icon .pp img { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; max-width: none !important; max-height: none !important; margin: 0 !important; padding: 0 !important; object-fit: cover !important; transform: scale(1.35); transform-origin: 50% 45%; }
+html:root:root .leaflet-marker-icon .pp::after, html:root:root .leaflet-marker-icon .pp-tag { z-index: 2; }
+html:root:root .leaflet-marker-icon .pp { overflow: visible; }
+html:root:root .leaflet-marker-icon .pp::before { content: ""; position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
+html:root:root .map-tab i { border-radius: 50% !important; }
+html:root:root .leaflet-marker-icon .pp-clip { position: absolute; inset: 0; border-radius: 50% !important; overflow: hidden; }

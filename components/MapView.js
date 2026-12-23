@@ -18,7 +18,10 @@ function photoIcon(post) {
     img.alt = ""; img.referrerPolicy = "no-referrer"; img.draggable = false;
     img.onerror = () => { if (full && img.src !== new URL(full, location.href).href) img.src = full; else img.remove(); };
     img.src = thumb;
-    el.append(img);
+    const clip = document.createElement("span");
+    clip.className = "pp-clip";
+    clip.append(img);
+    el.append(clip);
   }
   // ป้ายบอกสถานะเหนือรูป: หาย / เจอ / กลับบ้านแล้ว
   const tag = document.createElement("span");
