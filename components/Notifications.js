@@ -13,6 +13,8 @@ const Ctx = createContext(null);
 export const useNotifications = () => useContext(Ctx);
 const KEY = "tamha-notifs";
 // หัวข้อแจ้งเตือนเก็บเป็นคีย์ (tk) เพื่อแปลตามภาษาที่เลือก รายการเก่าที่เก็บไว้เป็นข้อความไทยยังแสดงได้
+const KEEP_MS = 7 * 24 * 3600 * 1000; // เก็บย้อนหลัง 7 วัน
+const postIdOf = (n) => n.post?.id ?? n.href?.split("/p/")[1];
 const nTitle = (n) => (n.tk ? t(n.tk) : n.title);
 
 
@@ -26,7 +28,7 @@ export default function NotificationsProvider({ children }) {
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || "[]");
       saved.forEach((n) => seen.current.add(n.id));
-      setItems(saved);
+      setItems(saved.filter((n) => !(Date.now() - new Date(n.at).getTime() > KEEP_MS)));
     } catch {}
     if ("Notification" in window) setPerm(Notification.permission);
   }, []);
@@ -36,6 +38,31 @@ export default function NotificationsProvider({ children }) {
   }, [items]);
 
   const dismiss = useCallback((id) => setPops((p) => p.filter((x) => x.id !== id)), []);
+
+  // ลบแจ้งเตือนของโพสต์ที่ถูกลบ
+  const dropPosts = useCallback((ids) => {
+    const gone = new Set(ids);
+    if (!gone.size) return;
+    setItems((l) => (l.some((n) => gone.has(postIdOf(n))) ? l.filter((n) => !gone.has(postIdOf(n))) : l));
+    setPops((l) => (l.some((n) => gone.has(postIdOf(n))) ? l.filter((n) => !gone.has(postIdOf(n))) : l));
+  }, []);
+
+  // เช็กว่าโพสต์ในรายการยังอยู่ไหม (ถูกลบหรือถูกซ่อนตอนที่เราไม่ได้เปิดเว็บ) เน็ตมีปัญหา = ไม่ลบอะไร
+  const itemsRef = useRef(items);
+  useEffect(() => { itemsRef.current = items; }, [items]);
+  const prune = useCallback(async () => {
+    const ids = [...new Set(itemsRef.current.map(postIdOf).filter(Boolean))];
+    if (!isConfigured || !ids.length) return;
+    const { data, error } = await supabase.from("posts").select("id").in("id", ids);
+    if (error || !data) return;
+    const alive = new Set(data.map((r) => r.id));
+    dropPosts(ids.filter((id) => !alive.has(id)));
+  }, [dropPosts]);
+  useEffect(() => {
+    const first = setTimeout(prune, 800);
+    window.addEventListener("focus", prune);
+    return () => { clearTimeout(first); window.removeEventListener("focus", prune); };
+  }, [prune]);
 
   const push = useCallback((n) => {
     if (seen.current.has(n.id)) return;
@@ -75,6 +102,7 @@ export default function NotificationsProvider({ children }) {
           body: `${petTitle(p)}, ${areaName(s.area)}${s.note ? ", " + s.note : ""}`,
         });
       })
+      .on("postgres_changes", { event: "DELETE", schema: "public", table: "posts" }, ({ old }) => { if (old?.id) dropPosts([old.id]); })
       .on("postgres_changes", { event: "UPDATE", schema: "public", table: "posts" }, ({ new: p }) => {
         if (p.status !== "home") return;
         push({
@@ -85,7 +113,7 @@ export default function NotificationsProvider({ children }) {
       })
       .subscribe();
     return () => { supabase.removeChannel(ch); };
-  }, [push]);
+  }, [push, dropPosts]);
 
   const enableBrowser = useCallback(async () => {
     if (!("Notification" in window)) return;
@@ -97,8 +125,9 @@ export default function NotificationsProvider({ children }) {
     unread: items.filter((n) => !n.read).length,
     markAllRead: () => setItems((l) => l.map((n) => ({ ...n, read: true }))),
     clear: () => setItems([]),
+    prune,
     perm, enableBrowser,
-  }), [items, perm, enableBrowser]);
+  }), [items, perm, enableBrowser, prune]);
 
   return (
     <Ctx.Provider value={value}>
@@ -137,12 +166,12 @@ export function Bell() {
     return () => document.removeEventListener("pointerdown", onDoc);
   }, [open]);
   if (!ctx) return null;
-  const { items, unread, markAllRead, clear, perm } = ctx;
+  const { items, unread, markAllRead, clear, perm, prune } = ctx;
 
   return (
     <div className="bell-wrap" ref={ref}>
       <button className="bell" aria-label={t("notifs_aria", { n: unread })} aria-expanded={open}
-        onClick={() => { setOpen((o) => !o); if (!open) setTimeout(markAllRead, 1500); }}>
+        onClick={() => { setOpen((o) => !o); if (!open) { prune(); setTimeout(markAllRead, 1500); } }}>
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 8 3 8H3s3-1 3-8" /><path d="M10 20a2 2 0 0 0 4 0" /></svg>
         {unread > 0 ? <span className="badge">{unread > 9 ? "9+" : unread}</span> : hint && <span className="bell-dot"><span className="sr-only">{t("bn_all")}</span></span>}
       </button>
