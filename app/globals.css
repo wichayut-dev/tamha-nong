@@ -2342,3 +2342,5 @@ html:root:root .detail .photo > .pill.found { background: #1e8a4c !important; } 
 html:root:root .detail .mini-map { box-shadow: 0 2px 10px rgba(20,50,95,.08) !important; border: 1px solid var(--line) !important; }
 .mini-legend i { clip-path: circle(50%); }
 @media print { .photo-zoom { display: none; } }
+/* v60 มือถือ: รูปสูงไม่เกินสี่เหลี่ยมจัตุรัส (เท่าขนาดเดิม) */
+@media (max-width: 879px) { html:root:root .detail .photo > img { max-height: min(calc(100vw - 32px), 420px) !important; object-position: 50% 59% !important; } }
