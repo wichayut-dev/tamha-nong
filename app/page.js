@@ -78,7 +78,8 @@ export default function FeedPage() {
         (area === "all" || p.area === area) &&
         (!s || [p.name, p.description, areaName(p.area), furName(p.fur), FUR[p.fur]?.[0], p.contact_name, p.species_other, postBreed(p), p.breed, t("species." + p.species), p.species, FUR[p.fur]?.[0], furName(p.fur)].join(" ").toLowerCase().includes(s))
     ).map((p) => (me ? { ...p, _km: distanceKm(me, p) } : p))
-     .sort((a, b) => (me ? (a._km ?? 1e9) - (b._km ?? 1e9) : 0));
+     // น้องที่กลับบ้านแล้วอยู่ท้ายเสมอ แล้วค่อยเรียงตามระยะทาง (ถ้าเปิด "ใกล้ฉัน")
+     .sort((a, b) => (a.status === "home") - (b.status === "home") || (me ? (a._km ?? 1e9) - (b._km ?? 1e9) : 0));
   }, [posts, status, species, area, q, me]);
 
   if (!isConfigured) return <SetupNotice />;
