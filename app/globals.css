@@ -2294,3 +2294,4 @@ html:root:root .leaflet-marker-icon .pp { overflow: visible; }
 html:root:root .leaflet-marker-icon .pp::before { content: ""; position: absolute; inset: 0; border-radius: 50%; overflow: hidden; }
 html:root:root .map-tab i { border-radius: 50% !important; }
 html:root:root .leaflet-marker-icon .pp-clip { position: absolute; inset: 0; border-radius: 50% !important; overflow: hidden; }
+.map-tab i { clip-path: circle(50%); }
