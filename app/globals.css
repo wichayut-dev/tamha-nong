@@ -2380,3 +2380,6 @@ html:root:root .detail .mini-map { box-shadow: 0 2px 10px rgba(20,50,95,.08) !im
 .poster.poster.tall .ps-body h2 { font-size: 5.1cqw !important; flex: none; max-width: 100%; }
 .poster.poster.tall .ps-body ul { margin-top: .4em; min-height: 0; overflow: hidden; }
 .poster.tall .ps-reward { flex: none; }
+/* v62 โทนมืด: ภาพหัวเว็บสว่างขึ้น เข้มเฉพาะหลังตัวหนังสือ */
+@media (min-width: 601px) { html:root:root[data-theme="dark"] .h-banner { background: linear-gradient(90deg, rgba(6,16,32,.08) 25%, rgba(6,16,32,.68) 43%, rgba(6,16,32,.62) 66%, rgba(6,16,32,.14) 90%), url(/hero-phuket.webp) center / cover no-repeat !important; } }
+@media (max-width: 600px) { html:root:root[data-theme="dark"] .h-banner .h-text { background: linear-gradient(90deg, rgba(6,16,32,0) 26%, rgba(6,16,32,.7) 54%), url(/hero-phuket-m.webp) -12px 60% / auto 104% no-repeat; } }
