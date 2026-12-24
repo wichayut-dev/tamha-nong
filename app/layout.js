@@ -17,6 +17,7 @@ export const metadata = {
   openGraph: { siteName: "ตามหาน้อง ภูเก็ต", locale: "th_TH", type: "website", images: [{ url: "/og-v3.png", width: 1200, height: 630, alt: "ตามหาน้อง ภูเก็ต" }] },
   title: { default: "ตามหาน้อง ภูเก็ต", template: "%s | ตามหาน้อง ภูเก็ต" },
   description: "รวมประกาศสัตว์เลี้ยงหายและพบในภูเก็ตไว้ที่เดียว พร้อมแผนที่ แจ้งได้ทันทีไม่ต้องสมัครสมาชิก",
+  manifest: "/manifest.webmanifest", // ไฟล์อยู่ใน public/ เพื่อให้หน้า /admin ใช้ของตัวเองได้ (app/manifest.js จะทับทุกหน้า)
   applicationName: "ตามหาน้อง",
   appleWebApp: { capable: true, title: "ตามหาน้อง", statusBarStyle: "black-translucent" },
   formatDetection: { telephone: false },
