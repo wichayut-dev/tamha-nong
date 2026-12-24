@@ -11,18 +11,6 @@
   --shadow:0 1px 2px rgba(23,33,58,.05), 0 10px 28px rgba(23,33,58,.08);
   --radius:16px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#0d1324; --surface:#151d33; --surface2:#1b243d; --ink:#e8ecf6; --muted:#9aa5bf; --line:#27314d;
-    --sea:#ffc83d; --sea-ink:#17213a; --sea-soft:#232d4a;
-    --sun:#ffc83d; --sun-ink:#17213a; --sun-soft:#3a3320;
-    --hero:#18234a; --hero-ink:#ffffff; --hero-muted:#a9b4d4;
-    --lost:#ff6b7c; --lost-soft:#3d1d25; --found:#4fd1a0; --found-soft:#15342a; --home:#7aa7ff; --home-soft:#1c2a4a;
-    --shadow:0 1px 2px rgba(0,0,0,.35), 0 10px 28px rgba(0,0,0,.3);
-    color-scheme: dark;
-  }
-}
-
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body {
@@ -276,8 +264,6 @@ body {
 @media (prefers-reduced-motion: no-preference) { .logo-mark { transition: transform .2s; } }
 .logo-mark .pin { fill: #1b2b52; }
 
-@media (prefers-color-scheme: dark) { .logo-mark .pin { fill: #ffc83d; } }
-
 /* ---------- v2.5: editorial hero ---------- */
 
 .eyebrow { display: inline-block; font-size: 12px; font-weight: 600; letter-spacing: .08em; color: var(--sun); margin-bottom: 10px; }
@@ -397,16 +383,6 @@ input[type=datetime-local] { font: inherit; font-size: 16px; color: var(--ink); 
   --shadow:0 1px 2px rgba(0,0,0,.04), 0 8px 24px rgba(0,0,0,.06);
   --radius:24px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#0b0b0c; --surface:#18181a; --surface2:#222224; --ink:#f4f4f5; --muted:#9a9aa0; --line:#2a2a2d;
-    --sea:#f4f4f5; --sea-ink:#111111; --sea-soft:#2a2a2d;
-    --sun:#f4f4f5; --sun-ink:#111111; --sun-soft:#2a2a2d;
-    --hero:#1c1c1f; --hero-ink:#ffffff; --hero-muted:#a1a1a6;
-    --lost:#ff6369; --lost-soft:#3a1c1e; --found:#3ecf8e; --found-soft:#13301f; --home:#7aa7ff; --home-soft:#1a2540;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
-  }
-}
 body { letter-spacing: -.005em; }
 
 /* หัวเว็บ: ขาวสะอาด ไม่มีเส้นหนัก */
@@ -462,8 +438,6 @@ input[type=text], input[type=tel], input[type=search], input[type=email], input[
 
 /* v3.1 — แบนเนอร์สว่าง สะอาด ไม่มีลวดลายตึก/แสงเหลือง */
 :root { --hero:#ffffff; --hero-ink:#111111; --hero-muted:#6b6b70; }
-@media (prefers-color-scheme: dark) { :root { --hero:#18181a; --hero-ink:#f4f4f5; --hero-muted:#a1a1a6; } }
-
 .eyebrow { background: var(--surface2) !important; color: var(--muted) !important; font-weight: 500; }
 
 /* ================================================================
@@ -479,18 +453,6 @@ input[type=text], input[type=tel], input[type=search], input[type=email], input[
   --shadow:0 1px 2px rgba(80,50,30,.05), 0 10px 30px rgba(80,50,30,.08);
   --shadow-lg:0 2px 6px rgba(80,50,30,.06), 0 22px 50px rgba(80,50,30,.14);
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:#16110e; --surface:#211a16; --surface2:#2b231e; --ink:#f7efe7; --muted:#b3a497; --line:#3a2f28;
-    --accent:#ff9a5e; --accent-2:#ffbf80; --accent-soft:#3b2619; --accent-ink:#1e140e;
-    --sea:#f7efe7; --sea-ink:#1e140e; --sea-soft:#2b231e;
-    --hero:#211a16; --hero-ink:#f7efe7; --hero-muted:#b3a497;
-    --lost:#ff7a63; --lost-soft:#3d1f19; --found:#5cc38d; --found-soft:#173022; --home:#7fa8ff; --home-soft:#1b2540;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35);
-    --shadow-lg:0 2px 6px rgba(0,0,0,.4), 0 22px 50px rgba(0,0,0,.5);
-  }
-}
-
 /* โลโก้ + หัวเว็บ */
 .top { background: color-mix(in srgb, var(--bg) 80%, transparent); }
 .nav a[aria-current="page"], .nav a.active { background: var(--surface2); }
@@ -575,7 +537,6 @@ input:focus, select:focus, textarea:focus { outline: 0 !important; box-shadow: 0
 /* v5.2 ปักหมุด + Google Maps + รูปสถานที่ */
 .picker-bar { display: flex; flex-wrap: wrap; gap: 8px; }
 .btn.gmaps { background: #e8f0fe !important; color: #1a56c4 !important; display: inline-flex; align-items: center; gap: 6px; }
-@media (prefers-color-scheme: dark) { .btn.gmaps { background: #1b2a48 !important; color: #8ab4ff !important; } }
 .picker-link { margin-top: 8px; font-size: 14px !important; }
 .place-photo { margin: 12px 0 0; border-radius: 22px; overflow: hidden; background: var(--surface2); box-shadow: var(--shadow); }
 .place-photo img { width: 100%; max-height: 320px; object-fit: cover; display: block; }
@@ -584,7 +545,6 @@ input:focus, select:focus, textarea:focus { outline: 0 !important; box-shadow: 0
 /* v5.3 แผนที่สดบนแบนเนอร์ — โทนเทาอ่อนสบายตา */
 
 .hm-map { height: 290px; width: 100%; background: #f2efe9; cursor: default; }
-@media (prefers-color-scheme: dark) { .hm-map { background: #1f1b18; } }
 .hm-map .leaflet-control-attribution { font-size: 9px; background: rgba(255,255,255,.6); }
 .hm-pin { position: relative; display: block; width: 22px; height: 22px; }
 .hm-pin i { position: absolute; inset: 5px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); cursor: pointer; transition: transform .2s; }
@@ -598,16 +558,12 @@ input:focus, select:focus, textarea:focus { outline: 0 !important; box-shadow: 0
 @media (prefers-reduced-motion: reduce) { .hm-pin.fresh::before { animation: none; } }
 /* แผนที่ OSM ปรับเป็นโทนครีม-เทาอ่อนด้วย filter (ไม่ต้องใช้ API key) */
 .hm-tiles { filter: grayscale(.85) sepia(.25) brightness(1.06) contrast(.9); }
-@media (prefers-color-scheme: dark) { .hm-tiles { filter: grayscale(1) invert(.92) sepia(.2) brightness(.85) contrast(.9); } }
-
 /* v5.6 จัดสมดุล: แบนเนอร์ข้อความ | แผนที่ แบ่งครึ่งเท่ากัน แล้ววงล้อเต็มความกว้างด้านล่าง */
 
 .hm-map { height: 320px; }
 
 /* แผนที่: สีธรรมชาติแบบพาสเทล ทะเลฟ้าอ่อน แผ่นดินเขียวอ่อน (แทนโทนเทาซีเปีย) */
 .hm-tiles { filter: saturate(.6) brightness(1.04) contrast(.95) hue-rotate(-4deg) !important; }
-@media (prefers-color-scheme: dark) { .hm-tiles { filter: invert(.9) hue-rotate(180deg) saturate(.5) brightness(.9) contrast(.9) !important; } }
-
 /* ================= v6: นโยบาย / โปสเตอร์ / ยินยอม ================= */
 .legal { max-width: 720px; margin: 24px auto 40px; background: var(--surface); border-radius: 28px; box-shadow: var(--shadow); padding: clamp(22px, 4vw, 44px); display: grid; gap: 14px; }
 .legal h1 { margin: 0; font-family: var(--font-display), sans-serif; font-weight: 600; font-size: clamp(28px, 4vw, 38px); letter-spacing: -.02em; }
@@ -668,7 +624,6 @@ input:focus, select:focus, textarea:focus { outline: 0 !important; box-shadow: 0
    ================================================================ */
 :root { --accent:#e8692e; --accent-2:#e8692e; --accent-soft:#fdeee5; --radius:14px;
   --shadow:0 1px 2px rgba(60,40,25,.06); --shadow-lg:0 1px 3px rgba(60,40,25,.08), 0 8px 24px -12px rgba(60,40,25,.12); }
-@media (prefers-color-scheme: dark) { :root { --accent:#f08a52; --accent-2:#f08a52; --accent-soft:#3a2418; } }
 body { background: var(--bg) !important; }
 .eyebrow::before { content: none !important; }
 
@@ -713,13 +668,7 @@ body { background: var(--bg) !important; }
   --bg:#f3efe6; --surface:#fffdf9; --surface2:#efe9dd; --ink:#18303a; --muted:#5f7279; --line:#e2dbcd;
   --accent:#0b7f8a; --accent-2:#0b7f8a; --accent-soft:#dff1f0; --sea-deep:#0a5a68; --sand:#f3efe6; --sun:#f2b53b;
 }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#0c1a1f; --surface:#122329; --surface2:#182d34; --ink:#e6f1f2; --muted:#93abb0; --line:#22393f;
-    --accent:#3cc1c9; --accent-2:#3cc1c9; --accent-soft:#143b40; --sea-deep:#0b2f37; --sun:#f2b53b; }
-}
 .top { background: color-mix(in srgb, #bfe6e6 70%, transparent) !important; }
-@media (prefers-color-scheme: dark) { .top { background: color-mix(in srgb, #0f3640 80%, transparent) !important; } }
-
 /* หัวข้อ: คำเน้นเป็นสีทะเล มีขีดเหลืองแดดใต้คำ */
 
  .wordmark h1 em { color: var(--accent) !important; }
@@ -861,10 +810,6 @@ body { background: var(--bg) !important; }
    ================================================================ */
 :root { --bg:#eceeeb; --surface:#ffffff; --surface2:#f3f5f2; --line:#d6dcd8; --ink:#14262c; --muted:#56686d;
   --paper:#fffefb; --paper-ink:#1c2326; --paper-muted:#5b6266; --tape:rgba(246,226,150,.78); }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#101618; --surface:#172124; --surface2:#1d2a2e; --line:#2a383c; --ink:#e7eff0; --muted:#9db0b4;
-    --paper:#f4f1ea; --paper-ink:#1c2326; --paper-muted:#585f62; --tape:rgba(214,196,120,.7); }
-}
 body { background: var(--bg) !important; }
 .top { background: var(--surface) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border-bottom: 1px solid var(--line) !important; }
 
@@ -936,9 +881,6 @@ body { background: var(--bg) !important; }
 /* v16: พื้นหลังโทนหมอกทะเลอันดามัน + บอร์ดไม้ก๊อกติดประกาศ (จุดเด่นจุดเดียวของหน้าแรก) */
 :root { --bg:#e6eeeb; --surface2:#eef3f1; --line:#cfdad6;
   --cork:#c8a676; --cork-dot:#a9824f; --cork-lite:#dcc096; --frame:#7a5636; --frame-hi:#9a7048; }
-@media (prefers-color-scheme: dark) {
-  :root { --bg:#0f1719; --surface2:#1d2a2e; --line:#2a383c; --cork:#6e5639; --cork-dot:#56422a; --cork-lite:#80664a; --frame:#3b2a1b; --frame-hi:#4f3925; }
-}
 .board { position: relative; margin: 8px 0 28px; padding: 22px clamp(14px, 3vw, 28px) 30px; border-radius: 10px;
   background-color: var(--cork);
   background-image:
@@ -960,7 +902,6 @@ body { background: var(--bg) !important; }
   border-radius: 2px; transform: rotate(-1.2deg); box-shadow: 0 1px 1px rgba(0,0,0,.15), 0 10px 20px -8px rgba(0,0,0,.35); }
 .board .empty.board-note::before { content: ""; position: absolute; top: -9px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%;
   background: #d24b3a; box-shadow: inset -3px -3px 0 rgba(0,0,0,.18), 0 3px 4px rgba(0,0,0,.3); }
-@media (prefers-color-scheme: dark) { .board .section-title h2 { color: #f1e6d4; } .board .toolbar .meta { color: #efe2cc; } }
 @media (max-width: 600px) { .board { border-width: 6px; padding: 16px 10px 22px; margin-inline: -6px; } }
 /* v16a: ตัวหนังสือบนบอร์ดต้องเข้มเสมอ ทั้งโหมดสว่างและมืด เพราะปุ่มเป็นพื้นขาว */
 .board .chip { color: #1c2b2f !important; background: rgba(255,255,255,.9) !important; border-color: transparent !important; }
@@ -982,7 +923,6 @@ body { background: var(--bg) !important; }
 .form-page > .panel:first-of-type { border-top: 0 !important; padding-top: 14px !important; }
 .form-page > .panel > h3 { font-family: var(--font-display), sans-serif; font-weight: 500; font-size: 19px; }
 .form-page .page-title { font-size: clamp(28px, 4.4vw, 38px); }
-@media (prefers-color-scheme: dark) { .form-page { background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 14px 30px -14px rgba(0,0,0,.6); } .form-page::before { opacity: .55; } }
 @media (max-width: 600px) { .form-page { margin-inline: -8px; padding-inline: 16px; } }
 
 /* v17: มุมโค้งเหลือสองแบบ: กระดาษ/กรอบเกือบเหลี่ยม 4px และปุ่ม/ช่องกรอก 10px (ป้ายตัวกรองยังเป็นแคปซูล) */
@@ -1037,11 +977,6 @@ body { background: var(--bg) !important; }
   --shadow:0 10px 30px rgba(0,0,0,.35);
   color-scheme: dark;
 }
-@media (prefers-color-scheme: dark) { :root {
-  --bg:#061a1c; --surface:#0c2a2d; --surface2:#113639; --line:#1c4b4f; --ink:#e7faf6; --muted:#8db5b0;
-  --accent:#2fe0c5; --accent-2:#2fe0c5; --accent-soft:#0f3d3b; --sea:#2fe0c5; --sea-ink:#03201d; --sea-soft:#0f3d3b;
-  --lost:#ff7d88; --lost-soft:#3a1a20; --found:#2fe0c5; --found-soft:#0f3d3b; --home:#7db9ff; --home-soft:#16304d;
-} }
 body {
   background:
     radial-gradient(900px 520px at 12% -6%, rgba(47,224,197,.16), transparent 60%),
@@ -1317,11 +1252,6 @@ body { background: #071a1d !important; }
   --lost:#e9465f; --lost-soft:#fde8ec; --found:#26a65f; --found-soft:#e3f6ec; --home:#2f86e0; --home-soft:#e3f0fd;
   --side:236px; color-scheme: light;
 }
-@media (prefers-color-scheme: dark) { :root {
-  --bg:#eef6fd; --surface:#ffffff; --surface2:#f3f8fe; --line:#d9e7f5; --ink:#14325f; --muted:#5d7392;
-  --accent:#1e6fd0; --accent-soft:#e3f0fd; --sea:#1e6fd0; --sea-ink:#fff; --sea-soft:#e3f0fd;
-  --lost:#e9465f; --lost-soft:#fde8ec; --found:#26a65f; --found-soft:#e3f6ec; --home:#2f86e0; --home-soft:#e3f0fd; color-scheme: light;
-} }
 body { background: linear-gradient(180deg, #e6f2fc 0, #f4f9fe 420px, #f4f9fe 100%) !important; color: var(--ink); }
 
 /* ขอบมนนุ่มกลับมา (ทับ v21) */
@@ -2431,3 +2361,10 @@ html:root:root[data-theme="dark"] .photo-bad label { border-color: #f06a6a !impo
 html:root:root[data-theme="dark"] .h-banner h1, html:root:root[data-theme="dark"] .h-banner .h-sub { text-shadow: 0 1px 3px rgba(4,12,26,.85), 0 0 16px rgba(4,12,26,.7); }
 /* ตอนยังไม่มีประกาศ กล่องต้องกว้างเท่ากล่องอื่น */
 .h-main > .x-latest { width: 100%; min-width: 0; }
+
+/* v68 โหมดมืดยึดปุ่มในเว็บอย่างเดียว ไม่ยึดโหมดของเครื่อง */
+html:root:root[data-theme="dark"] .btn.gmaps { background: #1b2a48 !important; color: #8ab4ff !important; }
+/* โหมดมืด: ปุ่มสำคัญต้องเป็นสีเหมือนโหมดสว่าง */
+html:root:root:root:root[data-theme="dark"] .btn.primary { background: var(--accent) !important; color: #fff !important; border-color: var(--accent) !important; }
+html:root:root:root:root[data-theme="dark"] .btn.warm { background: #d93a50 !important; color: #fff !important; border-color: #d93a50 !important; }
+html:root:root:root:root[data-theme="dark"] .btn.line-btn { background: #06a848 !important; color: #fff !important; border-color: #06a848 !important; }
